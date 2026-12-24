@@ -1,0 +1,27 @@
+VIRELTO: HOW TO START
+
+1. In a terminal, run:
+   npx create-next-app@latest virelto --typescript --tailwind --eslint --app --src-dir
+   If it asks anything else, press Enter.
+
+2. Extract this zip. Open the extracted folder, select everything inside it
+   and copy it into the "virelto" folder.
+   If Windows asks about CLAUDE.md, choose Replace.
+
+3. The "virelto" folder should now contain:
+   CLAUDE.md            master prompt (read automatically)
+   PROGRESS.md          progress, changes and decisions
+   MODULE-PROMPTS.md    prompts you paste one by one
+   design/              approved design, photo and logos
+   src/  public/  package.json  and other Next.js files
+
+4. Open the "virelto" folder in VS Code and start Claude Code.
+5. Open MODULE-PROMPTS.md, copy the F1 prompt and paste it into Claude Code.
+
+To see the design, open design/virelto-homepage.html in your browser.
+
+HERO PHOTO
+design/images/hero-call-center.jpg is a preview copy, 1527 px wide.
+Before launch, download the full-size original:
+https://www.pexels.com/photo/people-wearing-headphones-in-the-office-8867233/
+Save it over the same file name in public/images.
