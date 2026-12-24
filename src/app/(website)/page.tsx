@@ -1,19 +1,29 @@
-import Image from "next/image";
+import { ContactSection } from "@/components/website/ContactSection";
+import { BlogSection } from "@/components/website/home/BlogSection";
+import { CrmSection } from "@/components/website/home/CrmSection";
+import { FeaturesSection } from "@/components/website/home/FeaturesSection";
+import { Hero } from "@/components/website/home/Hero";
+import { IndustriesSection } from "@/components/website/home/IndustriesSection";
+import { KeypadSection } from "@/components/website/home/KeypadSection";
+import { SolutionsRow } from "@/components/website/home/SolutionsRow";
+import { TestimonialsSection } from "@/components/website/home/TestimonialsSection";
+import { WhyVirelto } from "@/components/website/home/WhyVirelto";
+import { SimulationSection } from "@/components/website/simulation/SimulationSection";
 
 export default function HomePage() {
   return (
-    <main className="grid min-h-dvh place-items-center p-6">
-      <h1>
-        <Image
-          src="/logo/virelto-logo.svg"
-          alt="VIRELTO Telecom Solutions"
-          width={1332}
-          height={360}
-          preload
-          unoptimized
-          className="h-auto w-full max-w-md"
-        />
-      </h1>
-    </main>
+    <>
+      <Hero />
+      <SimulationSection />
+      <SolutionsRow />
+      <KeypadSection />
+      <WhyVirelto />
+      <FeaturesSection />
+      <IndustriesSection />
+      <CrmSection />
+      <TestimonialsSection />
+      <BlogSection />
+      <ContactSection above="#E7EFFF" />
+    </>
   );
 }
