@@ -10,9 +10,10 @@ import type { AdminRequest } from "@/types/admin";
 
 export const metadata: Metadata = { title: "Dashboard" };
 
-const DAYS = 14;
+/** Ten bars stay wide enough to touch on a phone. */
+const DAYS = 10;
 
-/** Counts requests for the 14 days that end on the newest request. */
+/** Counts requests for the days that end on the newest request. */
 function perDay(requests: AdminRequest[]) {
   const newest = requests.map((item) => item.date).sort().at(-1);
   if (!newest) return [];

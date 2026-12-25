@@ -39,8 +39,9 @@ export function AdminShell({ children }: { children: ReactNode }) {
         <aside
           id="admin-menu"
           className={cn(
-            "fixed inset-y-0 left-0 z-40 flex w-[260px] flex-col overflow-y-auto bg-navy p-4 text-white transition-[transform,visibility] duration-[240ms] ease-brand",
-            !open && "max-[1000px]:invisible max-[1000px]:-translate-x-full",
+            "fixed inset-y-0 left-0 z-40 flex w-[260px] flex-col overflow-y-auto bg-navy p-4 text-white duration-[240ms] ease-brand",
+            // Visibility is not animated on opening, because a hidden button cannot take focus.
+            open ? "transition-transform" : "transition-[transform,visibility] max-[1000px]:invisible max-[1000px]:-translate-x-full",
           )}
         >
           <div className="mb-5 flex items-center justify-between">

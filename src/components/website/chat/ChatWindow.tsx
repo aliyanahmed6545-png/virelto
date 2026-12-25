@@ -93,7 +93,7 @@ export default function ChatWindow({ data, open, onClose }: ChatWindowProps) {
         transition={{ duration: 0.28, ease: [0.2, 0.8, 0.2, 1] }}
         className="fixed bottom-[88px] right-[18px] z-50 flex h-[min(590px,calc(100dvh-110px))] w-[min(384px,calc(100vw-24px))] origin-bottom-right flex-col overflow-hidden rounded-3xl bg-white shadow-[0_30px_80px_#0b153066] max-[480px]:inset-0 max-[480px]:h-dvh max-[480px]:w-full max-[480px]:rounded-none"
       >
-        <header className="flex items-center gap-3 bg-deep px-4 py-3.5 text-white">
+        <div className="flex items-center gap-3 bg-deep px-4 py-3.5 text-white">
           <Logo shape="mark" className="h-[38px] w-[46px] rounded-[10px] bg-white p-1" />
           <div>
             <b>VIRELTO assistant</b>
@@ -102,7 +102,7 @@ export default function ChatWindow({ data, open, onClose }: ChatWindowProps) {
           <button type="button" aria-label="Close chat" onClick={onClose} className="ml-auto grid size-11 place-items-center rounded-[10px] bg-white/13 hover:bg-white/25">
             <X aria-hidden="true" className="size-5" />
           </button>
-        </header>
+        </div>
 
         <div ref={logRef} className="flex flex-1 flex-col gap-[9px] overflow-auto bg-pale p-4">
           <div role="log" aria-live="polite" className="flex flex-col gap-[9px]">

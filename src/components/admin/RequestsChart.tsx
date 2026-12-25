@@ -59,7 +59,7 @@ export function RequestsChart({ days }: { days: Day[] }) {
       <div aria-hidden="true" className="ml-6 mt-2 flex text-[13px] text-muted">
         {days.map((day, i) => (
           <span key={day.label} className="flex-1 whitespace-nowrap text-center">
-            {(days.length - 1 - i) % 4 === 0 ? day.label : ""}
+            {(days.length - 1 - i) % 3 === 0 ? day.label : ""}
           </span>
         ))}
       </div>

@@ -24,7 +24,7 @@ export function FloatingButtons(data: ChatData) {
 
   return (
     <>
-      <div className="fixed bottom-[18px] right-[18px] z-20 grid justify-items-end gap-3 max-[480px]:bottom-3 max-[480px]:right-3 max-[480px]:grid-flow-col">
+      <aside aria-label="Quick contact" className="fixed bottom-[18px] right-[18px] z-20 grid justify-items-end gap-3 max-[480px]:bottom-3 max-[480px]:right-3 max-[480px]:grid-flow-col">
         <a
           href={whatsappUrl(data.whatsapp, WHATSAPP_HELLO)}
           target="_blank"
@@ -48,7 +48,7 @@ export function FloatingButtons(data: ChatData) {
         >
           <Headset aria-hidden="true" strokeWidth={1.8} className="size-7" />
         </button>
-      </div>
+      </aside>
       {started && <ChatWindow data={data} open={open} onClose={close} />}
     </>
   );
