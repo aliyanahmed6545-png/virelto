@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Plus_Jakarta_Sans } from "next/font/google";
-import { siteUrl } from "@/lib/metadata";
+import { siteUrl, socialImage } from "@/lib/metadata";
 import "./globals.css";
 
 const jakarta = Plus_Jakarta_Sans({
@@ -16,7 +16,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: { default: TITLE, template: "%s | VIRELTO" },
   description: DESCRIPTION,
-  openGraph: { title: TITLE, description: DESCRIPTION, siteName: TITLE, type: "website" },
+  openGraph: { title: TITLE, description: DESCRIPTION, siteName: TITLE, type: "website", images: [socialImage] },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

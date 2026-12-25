@@ -2,9 +2,9 @@ import {
   AppWindow, ArrowLeftRight, Ban, Banknote, BellOff, Building, Building2,
   ChartColumn, ChartNoAxesColumnIncreasing, Cloud, CodeXml, CreditCard,
   Disc, Factory, FileText, Funnel, Globe, Grid2x2Plus, Headset, Heart, House,
-  HouseWifi, Info, ListVideo, Mail, MapPin, Megaphone, MessagesSquare, Monitor,
+  HouseWifi, Images, Info, ListVideo, Mail, MapPin, Megaphone, MessagesSquare, Monitor,
   MonitorCheck, MousePointerClick, PhoneOutgoing, Plane, Plug, RotateCw, Search,
-  Server, ShieldCheck, SlidersHorizontal, Smartphone, Sparkles, Star, Sun,
+  Server, Settings, ShieldCheck, SlidersHorizontal, Smartphone, Sparkles, Star, Sun,
   TrendingUp, Type, Users, Voicemail, Wrench, Zap, type LucideIcon,
 } from "lucide-react";
 
@@ -73,6 +73,10 @@ export const icons: Record<string, LucideIcon> = {
   testimonials: Star,
   blog: FileText,
   contact: Mail,
+
+  // Admin only
+  media: Images,
+  settings: Settings,
 };
 
 export function getIcon(name: string): LucideIcon {

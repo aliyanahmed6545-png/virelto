@@ -18,7 +18,7 @@ function Column({ title, children }: { title: string; children: ReactNode }) {
 
 export async function Footer() {
   const [products, settings] = await Promise.all([getProducts(), getSettings()]);
-  const missing = [!settings.address && "Address", !settings.social.length && "Social links"].filter(Boolean);
+  const missing = [!settings.address && "Address", !settings.social.length && "social links"].filter(Boolean);
 
   return (
     <footer className="bg-navy px-[max(5vw,18px)] pb-[110px] text-white">
@@ -53,7 +53,7 @@ export async function Footer() {
               {item.name}
             </a>
           ))}
-          {missing.length > 0 && <p className="text-[15px] text-on-navy">{missing.join(" and ")} to be added</p>}
+          {missing.length > 0 && <p className="text-[15px] text-on-navy">{missing.join(" and ").replace(/^s/, "S")} to be added</p>}
         </Column>
         <p className="col-span-full text-[15px] text-on-navy">© 2026 {settings.companyName}</p>
       </div>

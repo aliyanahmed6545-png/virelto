@@ -6,6 +6,7 @@ import { ArticleCover } from "@/components/website/blog/ArticleCover";
 import { Breadcrumb } from "@/components/website/Breadcrumb";
 import { SwooshBottom } from "@/components/ui/Swoosh";
 import { getArticleBySlug, getArticles } from "@/lib/data/site";
+import { formatDate } from "@/lib/format-date";
 import { pageMetadata } from "@/lib/metadata";
 import type { Article } from "@/types/content";
 
@@ -31,9 +32,7 @@ export default async function ArticlePage({ params }: PageProps<"/blog/[slug]">)
   const article = await getArticleBySlug(slug);
   if (!article) notFound();
   const others = (await getArticles()).filter((item) => item.slug !== slug).slice(0, 2);
-  const date = new Date(`${article.date}T00:00:00Z`).toLocaleDateString("en-GB", {
-    day: "numeric", month: "long", year: "numeric", timeZone: "UTC",
-  });
+  const date = formatDate(article.date, true);
 
   return (
     <article>
