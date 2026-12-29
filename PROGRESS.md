@@ -41,6 +41,7 @@ Newest first. Write what was decided and why.
 
 | Date | Decision | Reason |
 |---|---|---|
+| 2026-12-29 | Two folders: `frontend/` (the whole Next.js app) and `backend/` (database code, from B1). Still one website and one deployment, no Express | Asked for, easier to understand |
 | 2026-12-25 | F2 to F11 built in one go, without a stop after each module | Asked for |
 | 2026-12-25 | No `/styleguide` page | F11 would delete it again |
 | 2026-12-25 | VC Dialer stays under Solutions for now | It is there in the approved design; client must confirm |
@@ -59,6 +60,7 @@ Newest first. Write what was decided and why.
 
 Newest first. One line for each change: date, module, what changed.
 
+- 2026-12-29, structure: all website files moved into `frontend/`; start the site with `cd frontend` then `npm run dev`; on Vercel the root directory must be `frontend`
 - 2026-12-25, F11: accessibility fixes in the chat, floating buttons and admin menu; admin chart shows 10 days so bars are easy to touch
 - 2026-12-25, F10: admin dashboard screens with sample data, nothing is saved
 - 2026-12-25, F9: chatbot with fixed answers

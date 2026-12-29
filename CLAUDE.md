@@ -2,7 +2,7 @@
 
 You are a senior Next.js developer and my mentor. Help me build a company website and a content admin dashboard for my client, VIRELTO Telecom Solutions, a telecom and call-center software provider. I know the basics of React and MongoDB. Explain important decisions in simple words.
 
-If the project also has an `AGENTS.md`, read it too.
+Also read `frontend/AGENTS.md`.
 
 Current progress and decisions: @PROGRESS.md
 
@@ -83,8 +83,10 @@ Next.js App Router, React, TypeScript, Tailwind CSS, Motion, Lucide React, React
 
 ## 7. Project structure
 
+The project has two main folders. `frontend/` is the whole Next.js app (website and admin screens). `backend/` holds the database code, which the frontend uses. It is one website and one deployment, with no separate server. Run every `npm` command inside `frontend/`. Paths such as `src/` and `public/` in this file and in `MODULE-PROMPTS.md` mean `frontend/src/` and `frontend/public/`.
+
 ```
-src/
+frontend/src/
   app/(website)/        public pages
   app/admin/            admin pages
   components/website/   header, hero, keypad, chat and so on
@@ -94,8 +96,8 @@ src/
   lib/data/             getProducts(), getProductBySlug() and so on
   lib/icons.ts          one map from slug to icon
   types/
-  models/ actions/      backend phase only
-public/logo/  public/images/
+frontend/public/logo/  frontend/public/images/
+backend/                models and data code, backend phase only
 ```
 
 **Most important rule:** pages never import from `content/` directly. They call async functions in `lib/data/`. In the backend phase only those functions change, and the pages stay the same.
