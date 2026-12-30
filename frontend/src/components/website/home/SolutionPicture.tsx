@@ -57,9 +57,9 @@ const pictures: Record<string, ReactNode> = {
 };
 
 /** The large animated icon of a solution. A new solution without a drawing gets its icon tile. */
-export function SolutionPicture({ slug }: { slug: string }) {
+export function SolutionPicture({ slug, icon }: { slug: string; icon: string }) {
   const picture = pictures[slug];
-  if (!picture) return <IconTile icon={slug} size="md" className="mb-3.5 max-[1000px]:row-span-2" />;
+  if (!picture) return <IconTile icon={icon} size="md" className="mb-3.5 max-[1000px]:row-span-2" />;
   return (
     <svg
       viewBox="0 0 48 48"

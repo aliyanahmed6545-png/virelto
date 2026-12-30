@@ -7,7 +7,7 @@ export function ActionButton({ danger, className, ...rest }: ComponentProps<"but
     <button
       type="button"
       className={cn(
-        "min-h-11 rounded-[10px] px-3 font-semibold",
+        "min-h-11 rounded-[10px] px-3 font-semibold disabled:opacity-40",
         danger ? "text-bad hover:bg-[#fde7e5]" : "text-deep hover:bg-pale",
         className,
       )}

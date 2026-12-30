@@ -3,7 +3,7 @@
 import { ArrowLeft } from "lucide-react";
 import { useRef, useState, type SubmitEvent } from "react";
 import { Button } from "@/components/ui/Button";
-import type { AdminRecord, FieldConfig, SectionConfig } from "@/types/admin";
+import type { ActionResult, AdminRecord, FieldConfig, LinkOption, SectionConfig } from "@/types/admin";
 import { RecordField } from "./RecordField";
 
 type Values = AdminRecord["values"];
@@ -13,6 +13,8 @@ export const toSlug = (value: string) =>
 
 function emptyValue(field: FieldConfig, nextOrder: number): string | string[] {
   if (field.type === "list") return [""];
+  if (field.type === "conversation") return ["", ""];
+  if (field.type === "links") return [];
   if (field.type === "publish") return "Draft";
   if (field.type === "select") return field.options?.[0] ?? "";
   if (field.name === "order") return String(nextOrder);
@@ -22,19 +24,23 @@ function emptyValue(field: FieldConfig, nextOrder: number): string | string[] {
 interface RecordFormProps {
   config: SectionConfig;
   record: AdminRecord | null;
+  links: LinkOption[];
   takenSlugs: string[];
   nextOrder: number;
-  onSave: (values: Values) => void;
+  /** Closes the form when saving worked. If not, the form stays open and shows why. */
+  onSave: (values: Values) => Promise<ActionResult>;
   onCancel: () => void;
 }
 
 /** Builds the add and edit form from the list of fields in lib/admin/sections.ts. */
-export function RecordForm({ config, record, takenSlugs, nextOrder, onSave, onCancel }: RecordFormProps) {
+export function RecordForm({ config, record, links, takenSlugs, nextOrder, onSave, onCancel }: RecordFormProps) {
   const formRef = useRef<HTMLFormElement>(null);
   const [values, setValues] = useState<Values>(() =>
     Object.fromEntries(config.fields.map((field) => [field.name, record?.values[field.name] ?? emptyValue(field, nextOrder)])),
   );
   const [errors, setErrors] = useState<Record<string, string>>({});
+  const [problem, setProblem] = useState("");
+  const [saving, setSaving] = useState(false);
   // A new item gets its slug from the name until somebody types a slug.
   const [autoSlug, setAutoSlug] = useState(!record);
 
@@ -61,16 +67,21 @@ export function RecordForm({ config, record, takenSlugs, nextOrder, onSave, onCa
     }));
   };
 
-  const save = (event: SubmitEvent) => {
-    event.preventDefault();
-    const found = Object.fromEntries(config.fields.map((field) => [field.name, check(field, values[field.name])]));
+  const showErrors = (found: Record<string, string>) => {
     setErrors(found);
     const bad = config.fields.find((field) => found[field.name]);
-    if (bad) {
-      formRef.current?.querySelector<HTMLElement>(`#field-${bad.name}`)?.focus();
-      return;
-    }
-    onSave(
+    if (bad) formRef.current?.querySelector<HTMLElement>(`#field-${bad.name}`)?.focus();
+    return Boolean(bad);
+  };
+
+  const save = async (event: SubmitEvent) => {
+    event.preventDefault();
+    if (saving) return;
+    setProblem("");
+    const found = Object.fromEntries(config.fields.map((field) => [field.name, check(field, values[field.name])]));
+    if (showErrors(found)) return;
+    setSaving(true);
+    const result = await onSave(
       Object.fromEntries(
         Object.entries(values).map(([key, value]) => [
           key,
@@ -78,6 +89,8 @@ export function RecordForm({ config, record, takenSlugs, nextOrder, onSave, onCa
         ]),
       ),
     );
+    setSaving(false);
+    if (!result.ok && !showErrors(result.errors ?? {})) setProblem(result.message);
   };
 
   return (
@@ -95,15 +108,19 @@ export function RecordForm({ config, record, takenSlugs, nextOrder, onSave, onCa
             field={field}
             value={values[field.name]}
             error={errors[field.name]}
+            links={links.filter((link) => link.slug !== record?.values.slug)}
             onChange={(value) => change(field, value)}
           />
         ))}
       </div>
+      <p role="alert" className="mt-6 rounded-control bg-[#fde7e5] p-3.5 font-semibold text-bad empty:hidden">
+        {problem}
+      </p>
       <div className="mt-8 flex flex-wrap gap-3 border-t border-line pt-6">
-        <Button type="submit" variant="blue">
-          Save changes
+        <Button type="submit" variant="blue" disabled={saving}>
+          {saving ? "Saving..." : "Save changes"}
         </Button>
-        <Button variant="outline" onClick={onCancel}>
+        <Button variant="outline" onClick={onCancel} disabled={saving}>
           Cancel
         </Button>
       </div>

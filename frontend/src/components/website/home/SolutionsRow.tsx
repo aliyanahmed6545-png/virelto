@@ -18,7 +18,7 @@ export async function SolutionsRow() {
                 key={item.slug}
                 className="border-line px-[22px] py-1.5 min-[1001px]:border-l-2 min-[1001px]:first:border-0 min-[1001px]:first:pl-0 max-[1000px]:grid max-[1000px]:grid-cols-[64px_minmax(0,1fr)] max-[1000px]:gap-x-[18px] max-[1000px]:border-b-2 max-[1000px]:px-0 max-[1000px]:py-[18px]"
               >
-                <SolutionPicture slug={item.slug} />
+                <SolutionPicture slug={item.slug} icon={item.icon} />
                 <h3 className="max-[1000px]:self-end">
                   <Link href={`/solutions/${item.slug}`} className="hover:text-deep hover:underline underline-offset-4">
                     {item.name}

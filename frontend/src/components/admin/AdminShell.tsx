@@ -7,7 +7,7 @@ import { createElement, useEffect, useRef, useState, type ReactNode } from "reac
 import { Badge } from "@/components/ui/Badge";
 import { Logo } from "@/components/ui/Logo";
 import { logout } from "@/lib/actions/login";
-import { adminNav } from "@/lib/admin/sections";
+import { adminNav, isSavedPage } from "@/lib/admin/sections";
 import { cn } from "@/lib/cn";
 import { getIcon } from "@/lib/icons";
 import { ToastProvider } from "./Toast";
@@ -90,8 +90,12 @@ export function AdminShell({ children }: { children: ReactNode }) {
           >
             <Menu aria-hidden="true" className="size-5" />
           </button>
-          <Badge tone="orange">Sample data</Badge>
-          <p className="text-sm text-muted max-[640px]:hidden">Changes stay on this screen only. Nothing is saved yet.</p>
+          {!isSavedPage(pathname) && (
+            <>
+              <Badge tone="orange">Sample data</Badge>
+              <p className="text-sm text-muted max-[640px]:hidden">Changes stay on this screen only. Nothing is saved yet.</p>
+            </>
+          )}
           <Link href="/" className="ml-auto flex min-h-11 items-center font-semibold text-deep underline underline-offset-4">
             View website
           </Link>

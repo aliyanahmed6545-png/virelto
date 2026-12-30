@@ -1,4 +1,5 @@
 import * as models from "@backend/models";
+import { countOf } from "@/lib/count-of";
 import type { AboutContent, Article, Integration, MenuGroup, SiteSettings, TeamMember, Testimonial } from "@/types/content";
 import { getFeatures, getIndustries, getProducts, getServices, getSolutions, toLinks } from "./catalog";
 import { contentQuery, inOrder, published, toPlain } from "./query";
@@ -65,7 +66,7 @@ export async function getMenu(): Promise<MenuGroup[]> {
   ]);
   const page = (slug: string, name: string) => ({ slug, icon: slug, name, href: `/${slug}` });
   return [
-    { title: "Products", icon: "products", text: "Eleven tools for calling out", href: "/products", items: toLinks(products, "/products") },
+    { title: "Products", icon: "products", text: `${countOf(products.length, "tool")} for calling out`, href: "/products", items: toLinks(products, "/products") },
     { title: "Features", icon: "features", text: "What agents and managers use on every call", href: "/features", wide: true, items: toLinks(features, "/features") },
     { title: "Industries", icon: "industries", text: "See a sample call for each type of business", href: "/industries", items: toLinks(industries, "/industries") },
     { title: "Solutions", icon: "solutions", text: "Lines, routes and phone systems", href: "/solutions", items: toLinks(solutions, "/solutions") },

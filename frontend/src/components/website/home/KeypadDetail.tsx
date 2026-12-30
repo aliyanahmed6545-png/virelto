@@ -36,8 +36,12 @@ export function KeypadDetail({ product, animate }: { product: KeypadProduct; ani
         <div {...part(3)}>
           <p className="text-lg text-muted">
             <b className="text-ink">Good for:</b> {product.goodFor}
-            <br />
-            <b className="text-ink">Often used in:</b> {product.usedIn}
+            {product.usedIn && (
+              <>
+                <br />
+                <b className="text-ink">Often used in:</b> {product.usedIn}
+              </>
+            )}
           </p>
         </div>
         <div {...part(4)}>

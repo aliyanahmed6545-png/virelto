@@ -5,8 +5,8 @@ Claude Code reads this file at the start of every session and updates it at the 
 ## Now
 
 - **Current module:** B5, manage products, features, solutions and industries
-- **Status:** in progress. B2, B3 and B4 (with "Forgot password") are built and checked, waiting for the owner to say they are tested
-- **Next step:** finish B5
+- **Status:** B2, B3, B4 (with "Forgot password") and B5 are built and checked, waiting for the owner to say they are tested
+- **Next step:** the owner tests B5, then B6, manage inquiries and demo requests
 
 ## Modules
 
@@ -41,6 +41,10 @@ Newest first. Write what was decided and why.
 
 | Date | Decision | Reason |
 |---|---|---|
+| 2026-12-31 | A slug is unique across products, features, solutions, services and industries together | Links between items use only the slug |
+| 2026-12-31 | A new slug changes all links to the item, but the old address gives a 404. The form says so | Redirects were not asked for |
+| 2026-12-31 | Each keypad key has one product. A product without a key is in the menu and on the products page, not on the homepage keypad | The keypad has 11 places and 11 products |
+| 2026-12-31 | A new item starts as a draft with a standard sample screen. Only the sample call of an industry can be edited in the admin | A new page is never empty, and the form stays simple |
 | 2026-12-31 | "Forgot password?" sends a 6-digit code by email. It works once, for 10 minutes, with 3 tries; a new password ends every open login | Asked for |
 | 2026-12-31 | One admin only, no other roles | Chosen by the owner; the simplest and safest |
 | 2026-12-31 | Login with Better Auth. No public sign-up and no public login address, only our own server code can call it | Supports Next.js 16 and MongoDB; less to attack |
@@ -82,6 +86,7 @@ Newest first. Write what was decided and why.
 
 Newest first. One line for each change: date, module, what changed.
 
+- 2026-12-31, B5: products, features, solutions, services and industries are managed in the admin: add, edit, delete, publish, order. Public pages show a change at once. "Eleven products" in the texts now counts by itself
 - 2026-12-31, B4: "Forgot password?" on the login page, new page `/admin/forgot-password`
 - 2026-12-31, B4: real login and log out. Every admin page and data function checks the login, and the rule that hid the admin on the live site is gone. `BETTER_AUTH_SECRET` added to `.env.local`; the `AdminUser` model of B1 is replaced by Better Auth's collections
 - 2026-12-31, B3: contact form, demo form and chatbot save to MongoDB (`inquiries`, `demorequests`), with spam checks. After a saved message the form is empty again. Email to the team works when the Resend settings are filled in
@@ -119,7 +124,7 @@ Newest first. One line for each change: date, module, what changed.
 ## Known problems
 
 - Vercel needs `MONGODB_URI`, its own `BETTER_AUTH_SECRET` and `SITE_URL`, and Atlas must allow its addresses, before the first deployment (B8)
-- Admin screens list published items only and save nothing until B5
+- Integrations, blog, testimonials, team, media and settings in the admin are still samples until B7
 - Node.js on this computer cannot read the DNS settings; `backend/connect.ts` works around it on Windows only
 - `npm audit` shows one moderate warning in `minimatch`; look at it in B8
 - Drive C: is almost full. The project and npm cache are on D:, but Windows and the browser still need space on C:
