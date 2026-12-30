@@ -5,8 +5,8 @@ Claude Code reads this file at the start of every session and updates it at the 
 ## Now
 
 - **Current module:** B2, connect the public pages
-- **Status:** not started. B1 is tested and approved
-- **Next step:** paste the B2 prompt.
+- **Status:** built and checked, waiting for the owner to test it
+- **Next step:** B3, forms, chatbot leads and email
 
 ## Modules
 
@@ -41,6 +41,10 @@ Newest first. Write what was decided and why.
 
 | Date | Decision | Reason |
 |---|---|---|
+| 2026-12-30 | Live pages keep database content for 5 minutes; an admin save (B5) refreshes them at once. On the laptop nothing is kept | Fast pages, and changes made in Atlas still appear |
+| 2026-12-30 | Item pages no longer use `dynamicParams = false`. Unknown addresses still give a real 404 | A product added in the admin gets its page without a new deployment |
+| 2026-12-30 | A build stops when the database does not answer | Better than publishing an empty website |
+| 2026-12-30 | Backend work is on the git branch `backend` | `main` keeps the finished frontend |
 | 2026-12-30 | The database is in the client's own Atlas account from the start (free plan, Mumbai). Cloudinary still moves before launch | The client was present, and nothing has to be moved later |
 | 2026-12-30 | Placeholder team members, placeholder quotes and sample articles are saved as Published | The site looks the same after B2; they are removed in B8 |
 | 2026-12-30 | Made-up admin requests and the media list are not copied to the database | Only real requests and uploads belong there |
@@ -70,6 +74,9 @@ Newest first. Write what was decided and why.
 
 Newest first. One line for each change: date, module, what changed.
 
+- 2026-12-30, B2: public pages read from MongoDB (published items, in display order). All 76 pages compared: same as before. New error screen for when the header and footer cannot load either
+- 2026-12-30, B2: `backend/` gets Mongoose through `frontend/src/lib/mongoose.ts`, so the website has one copy and one connection
+- 2026-12-30, B2: `src/content/` is now only the source for the seed script; editing it does not change the website (chat text and admin samples are still read from there)
 - 2026-12-30, B1: `backend/` has the connection, 14 models, a seed record and the seed script; content copied to Atlas with `npm run db:seed`. The website still shows the content files until B2
 - 2026-12-30, B1: `next.config.ts` and `tsconfig.json` let the website use `backend/`; `mongoose` and `tsx` installed
 - 2026-12-30, setup: project copied to `D:\virelto`, npm cache moved to `D:\npm-cache`, `package-lock.json` repaired (small helper packages only)
@@ -100,6 +107,8 @@ Newest first. One line for each change: date, module, what changed.
 
 ## Known problems
 
+- Vercel needs `MONGODB_URI`, and Atlas must allow its addresses, before the first deployment (B8)
+- Admin screens list published items only and save nothing until B5
 - Node.js on this computer cannot read the DNS settings; `backend/connect.ts` works around it on Windows only
 - `npm audit` shows one moderate warning in `minimatch`; look at it in B8
 - Drive C: is almost full. The project and npm cache are on D:, but Windows and the browser still need space on C:

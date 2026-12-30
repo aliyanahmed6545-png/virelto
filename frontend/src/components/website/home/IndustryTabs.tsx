@@ -121,12 +121,14 @@ export function IndustryTabs({ industries }: { industries: IndustryTab[] }) {
             More for {inText(current.name)}
           </Link>
         </p>
-        <p className="text-[15px]">
-          Suggested:{" "}
-          <Link href={`/products/${current.product}`} className="inline-flex min-h-11 items-center px-1 font-bold text-deep underline underline-offset-4">
-            {current.productName}
-          </Link>
-        </p>
+        {current.productName && (
+          <p className="text-[15px]">
+            Suggested:{" "}
+            <Link href={`/products/${current.product}`} className="inline-flex min-h-11 items-center px-1 font-bold text-deep underline underline-offset-4">
+              {current.productName}
+            </Link>
+          </p>
+        )}
       </div>
     </div>
   );

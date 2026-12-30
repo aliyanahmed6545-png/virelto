@@ -1,5 +1,5 @@
 import dns from "node:dns";
-import mongoose from "mongoose";
+import mongoose from "@/lib/mongoose";
 
 // Next.js reloads files while you work, which would open a new connection each time.
 // globalThis survives a reload, so the one connection is kept there and used again.

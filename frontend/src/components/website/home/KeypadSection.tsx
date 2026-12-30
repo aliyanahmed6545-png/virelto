@@ -5,6 +5,7 @@ import { Keypad } from "./Keypad";
 
 export async function KeypadSection() {
   const products = await getProducts();
+  if (products.length === 0) return null;
   return (
     <section id="products" className="band bg-pale">
       <Container>

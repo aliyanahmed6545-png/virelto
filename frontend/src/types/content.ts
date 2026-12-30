@@ -124,6 +124,14 @@ export interface Article {
   isSample: boolean;
 }
 
+/** The text of the About page. */
+export interface AboutContent {
+  intro: string;
+  mission: string;
+  vision: string;
+  values: { icon: string; title: string; text: string }[];
+}
+
 export interface SiteSettings {
   companyName: string;
   footerText: string;

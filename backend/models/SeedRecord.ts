@@ -1,4 +1,4 @@
-import { Schema } from "mongoose";
+import { Schema } from "@/lib/mongoose";
 import { defineModel, withDates } from "./shared";
 
 /**

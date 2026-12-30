@@ -10,8 +10,7 @@ import { formatDate } from "@/lib/format-date";
 import { pageMetadata } from "@/lib/metadata";
 import type { Article } from "@/types/content";
 
-export const dynamicParams = false;
-
+// These pages are built in advance. An article added later gets its page on the first visit.
 export async function generateStaticParams() {
   return (await getArticles()).map(({ slug }) => ({ slug }));
 }

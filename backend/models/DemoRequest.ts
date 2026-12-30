@@ -1,4 +1,4 @@
-import { Schema } from "mongoose";
+import { Schema } from "@/lib/mongoose";
 import { TIMES, type DemoRequest as DemoFormFields } from "@/lib/validation/requests";
 import { REQUEST_STATUSES, type RequestStatus } from "@/types/admin";
 import { defineModel, optionalText, requiredText, withDates } from "./shared";

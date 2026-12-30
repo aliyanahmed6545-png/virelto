@@ -1,4 +1,4 @@
-import type { Integration, Testimonial } from "@/types/content";
+import type { AboutContent, Integration, Testimonial } from "@/types/content";
 
 /** Empty until VIRELTO confirms which CRMs it supports. Do not guess. */
 export const integrations: Integration[] = [];
@@ -13,7 +13,7 @@ export const testimonials: Testimonial[] = [1, 2, 3].map((n) => ({
 }));
 
 /** Draft text for the About page. No history, numbers or certificates until the client sends them. */
-export const about = {
+export const about: AboutContent = {
   intro:
     "VIRELTO sets up the dialer, the voice routes and the reporting for outbound call centers. One team looks after the dialer and the lines it runs on, so there is one place to call when something needs fixing.",
   mission:

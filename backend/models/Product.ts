@@ -1,4 +1,4 @@
-import { Schema } from "mongoose";
+import { Schema } from "@/lib/mongoose";
 import type { Product as ProductFields } from "@/types/content";
 import { catalogFields, defineModel, optionalText, withDates, type Publishable } from "./shared";
 

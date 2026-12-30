@@ -1,4 +1,4 @@
-import mongoose, { Schema, type Model } from "mongoose";
+import mongoose, { Schema, type Model } from "@/lib/mongoose";
 import type { CatalogItem, Sample } from "@/types/content";
 
 export const PUBLISH_STATUSES = ["Draft", "Published"] as const;

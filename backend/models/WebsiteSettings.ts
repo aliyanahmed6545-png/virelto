@@ -1,5 +1,5 @@
-import { Schema } from "mongoose";
-import type { SiteSettings } from "@/types/content";
+import { Schema } from "@/lib/mongoose";
+import type { AboutContent, SiteSettings } from "@/types/content";
 import { defineModel, optionalText, requiredText, withDates } from "./shared";
 
 interface WebsiteSettingsFields extends SiteSettings {
@@ -7,12 +7,7 @@ interface WebsiteSettingsFields extends SiteSettings {
   logo: string;
   seoTitle: string;
   seoDescription: string;
-  about: {
-    intro: string;
-    mission: string;
-    vision: string;
-    values: { icon: string; title: string; text: string }[];
-  };
+  about: AboutContent;
 }
 
 /** The website has one settings document, and this is always its id. */

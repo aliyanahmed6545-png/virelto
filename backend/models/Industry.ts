@@ -1,4 +1,4 @@
-import { Schema } from "mongoose";
+import { Schema } from "@/lib/mongoose";
 import type { Industry as IndustryFields } from "@/types/content";
 import { catalogFields, defineModel, optionalText, withDates, type Publishable } from "./shared";
 

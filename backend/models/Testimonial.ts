@@ -1,4 +1,4 @@
-import { Schema } from "mongoose";
+import { Schema } from "@/lib/mongoose";
 import type { Testimonial as TestimonialFields } from "@/types/content";
 import { defineModel, optionalText, publishFields, requiredText, withDates, type Publishable } from "./shared";
 

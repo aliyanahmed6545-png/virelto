@@ -2,7 +2,7 @@
 // It is safe to run again: it adds only what it has never added before.
 
 import { createHash } from "node:crypto";
-import mongoose from "mongoose";
+import mongoose from "@/lib/mongoose";
 import { articles } from "@/content/articles";
 import { about, integrations, testimonials } from "@/content/company";
 import { features } from "@/content/features";

@@ -1,4 +1,4 @@
-import { Schema } from "mongoose";
+import { Schema } from "@/lib/mongoose";
 import type { Feature as FeatureFields, FeatureGroup } from "@/types/content";
 import { catalogFields, defineModel, withDates, type Publishable } from "./shared";
 

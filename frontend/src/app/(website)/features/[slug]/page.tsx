@@ -4,9 +4,7 @@ import { DetailPage } from "@/components/website/detail/DetailPage";
 import { getFeatures, getFeatureBySlug } from "@/lib/data/catalog";
 import { pageMetadata } from "@/lib/metadata";
 
-// Only the slugs below exist. Any other address shows the 404 page.
-export const dynamicParams = false;
-
+// These pages are built in advance. An item added later gets its page on the first visit.
 export async function generateStaticParams() {
   return (await getFeatures()).map(({ slug }) => ({ slug }));
 }

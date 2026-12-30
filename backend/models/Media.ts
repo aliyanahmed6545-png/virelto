@@ -1,4 +1,4 @@
-import { Schema } from "mongoose";
+import { Schema } from "@/lib/mongoose";
 import { defineModel, optionalText, requiredText, withDates } from "./shared";
 
 interface MediaFields {

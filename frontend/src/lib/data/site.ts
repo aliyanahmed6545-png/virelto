@@ -1,46 +1,75 @@
-import { articles } from "@/content/articles";
-import { about, integrations, testimonials } from "@/content/company";
-import { settings } from "@/content/settings";
-import { team } from "@/content/team";
-import type { Article, Integration, MenuGroup, SiteSettings, TeamMember, Testimonial } from "@/types/content";
+import * as models from "@backend/models";
+import type { AboutContent, Article, Integration, MenuGroup, SiteSettings, TeamMember, Testimonial } from "@/types/content";
 import { getFeatures, getIndustries, getProducts, getServices, getSolutions, toLinks } from "./catalog";
+import { contentQuery, inOrder, published, toPlain } from "./query";
+
+/** Items without a slug use their database id. */
+const withId = <T>(items: ({ _id: string } & T)[]) => items.map(({ _id, ...values }) => ({ ...values, id: _id }));
+
+const getSettingsDocument = contentQuery("settings", async () => {
+  const [found] = await toPlain<SiteSettings & { about: AboutContent }>(
+    models.WebsiteSettings.find({ _id: models.SETTINGS_ID })
+      .select("-_id companyName footerText whatsapp phone email address social about"),
+  );
+  if (!found) throw new Error("The website settings are not in the database. Run: npm run db:seed");
+  return found;
+});
 
 export async function getSettings(): Promise<SiteSettings> {
-  return settings;
+  const { companyName, footerText, whatsapp, phone, email, address, social } = await getSettingsDocument();
+  return { companyName, footerText, whatsapp, phone, email, address, social };
 }
 
-export async function getIntegrations(): Promise<Integration[]> {
-  return integrations;
+export async function getAbout(): Promise<AboutContent> {
+  return (await getSettingsDocument()).about;
 }
 
-export async function getTestimonials(): Promise<Testimonial[]> {
-  return testimonials;
-}
+export const getIntegrations = contentQuery("integrations", () =>
+  toPlain<Integration>(
+    models.Integration.find(published).sort(inOrder).select("-_id slug name category description logo url"),
+  ),
+);
 
-export async function getTeam(): Promise<TeamMember[]> {
-  return team;
-}
+export const getTestimonials = contentQuery("testimonials", async (): Promise<Testimonial[]> =>
+  withId(
+    await toPlain<{ _id: string } & Omit<Testimonial, "id">>(
+      models.Testimonial.find(published).sort(inOrder).select("quote name role placeholder"),
+    ),
+  ),
+);
 
-export async function getAbout(): Promise<typeof about> {
-  return about;
-}
+export const getTeam = contentQuery("team", async (): Promise<TeamMember[]> =>
+  withId(
+    await toPlain<{ _id: string } & Omit<TeamMember, "id">>(
+      models.TeamMember.find(published).sort(inOrder)
+        .select("name role about photo whatsapp instagram facebook placeholder"),
+    ),
+  ),
+);
 
-export async function getArticles(): Promise<Article[]> {
-  return [...articles].sort((a, b) => b.date.localeCompare(a.date));
-}
+/** Newest first. */
+export const getArticles = contentQuery("blog", () =>
+  toPlain<Article>(
+    models.Blog.find(published).sort({ date: -1, title: 1 })
+      .select("-_id slug title excerpt category cover author date body isSample"),
+  ),
+);
 
 export async function getArticleBySlug(slug: string): Promise<Article | undefined> {
-  return articles.find((article) => article.slug === slug);
+  return (await getArticles()).find((article) => article.slug === slug);
 }
 
 export async function getMenu(): Promise<MenuGroup[]> {
+  const [products, features, industries, solutions, services] = await Promise.all([
+    getProducts(), getFeatures(), getIndustries(), getSolutions(), getServices(),
+  ]);
   const page = (slug: string, name: string) => ({ slug, icon: slug, name, href: `/${slug}` });
   return [
-    { title: "Products", icon: "products", text: "Eleven tools for calling out", href: "/products", items: toLinks(await getProducts(), "/products") },
-    { title: "Features", icon: "features", text: "What agents and managers use on every call", href: "/features", wide: true, items: toLinks(await getFeatures(), "/features") },
-    { title: "Industries", icon: "industries", text: "See a sample call for each type of business", href: "/industries", items: toLinks(await getIndustries(), "/industries") },
-    { title: "Solutions", icon: "solutions", text: "Lines, routes and phone systems", href: "/solutions", items: toLinks(await getSolutions(), "/solutions") },
-    { title: "Services", icon: "services", text: "Websites and search", href: "/services", items: toLinks(await getServices(), "/services") },
+    { title: "Products", icon: "products", text: "Eleven tools for calling out", href: "/products", items: toLinks(products, "/products") },
+    { title: "Features", icon: "features", text: "What agents and managers use on every call", href: "/features", wide: true, items: toLinks(features, "/features") },
+    { title: "Industries", icon: "industries", text: "See a sample call for each type of business", href: "/industries", items: toLinks(industries, "/industries") },
+    { title: "Solutions", icon: "solutions", text: "Lines, routes and phone systems", href: "/solutions", items: toLinks(solutions, "/solutions") },
+    { title: "Services", icon: "services", text: "Websites and search", href: "/services", items: toLinks(services, "/services") },
     {
       title: "Company",
       icon: "company",

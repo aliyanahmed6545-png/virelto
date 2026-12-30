@@ -5,6 +5,7 @@ import { IndustryTabs } from "./IndustryTabs";
 
 export async function IndustriesSection() {
   const [industries, products] = await Promise.all([getIndustries(), getProducts()]);
+  if (industries.length === 0) return null;
   return (
     <section id="industries" className="band bg-orange text-navy">
       <Container>

@@ -20,8 +20,7 @@
     ],
     "paths": {
       "@/*": ["./src/*"],
-      "@backend/*": ["../backend/*"],
-      "mongoose": ["./node_modules/mongoose"]
+      "@backend/*": ["../backend/*"]
     }
   },
   "include": [
