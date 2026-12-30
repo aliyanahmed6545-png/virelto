@@ -23,7 +23,10 @@ export function TeamCard({ member }: { member: TeamMember }) {
   };
 
   return (
-    <div className="h-full [perspective:1200px]" onKeyDown={(event) => event.key === "Escape" && flipped && flip(false)}>
+    <div
+      className={cn("h-full transition-transform duration-[240ms] ease-brand [perspective:1200px]", !flipped && "hover:-translate-y-1")}
+      onKeyDown={(event) => event.key === "Escape" && flipped && flip(false)}
+    >
       <div
         className={cn(
           "grid h-full transition-transform duration-700 ease-brand [transform-style:preserve-3d]",
@@ -47,18 +50,18 @@ export function TeamCard({ member }: { member: TeamMember }) {
               <UserRound aria-hidden="true" strokeWidth={1.2} className="size-1/2" />
             )}
           </div>
-          <div className="mt-4 flex flex-1 items-start justify-between gap-3 px-1.5 pb-1">
-            <div>
-              <h3 className="text-xl">
-                <button ref={openRef} type="button" onClick={() => flip(true)} className="text-left after:absolute after:inset-0 after:rounded-[20px]">
-                  {member.name}
-                  <span className="sr-only">, show details and links</span>
-                </button>
-              </h3>
-              <p className="mt-0.5 text-muted">{member.role}</p>
-            </div>
-            <RefreshCw aria-hidden="true" className="mt-1 size-5 shrink-0 text-deep transition-transform duration-[240ms] group-hover:rotate-90" />
-          </div>
+          <h3 className="mt-4 px-1.5 text-xl">{member.name}</h3>
+          <p className="mb-4 mt-0.5 px-1.5 text-muted">{member.role}</p>
+          {/* The ::after covers the whole card, so a click on the photo works too. */}
+          <button
+            ref={openRef}
+            type="button"
+            onClick={() => flip(true)}
+            className="mt-auto flex min-h-11 w-full items-center justify-center gap-2 rounded-control bg-pale font-bold text-deep transition-colors duration-[240ms] after:absolute after:inset-0 after:rounded-[20px] group-hover:bg-deep group-hover:text-white"
+          >
+            View profile<span className="sr-only"> of {member.name}</span>
+            <RefreshCw aria-hidden="true" className="size-[18px] transition-transform duration-[240ms] ease-brand group-hover:rotate-180" />
+          </button>
         </div>
 
         <div inert={!flipped} className={cn(face, "bg-navy p-6 text-white [transform:rotateY(180deg)]")}>

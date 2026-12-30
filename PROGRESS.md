@@ -64,6 +64,7 @@ Newest first. Write what was decided and why.
 
 Newest first. One line for each change: date, module, what changed.
 
+- 2026-12-30, team: cards show a "View profile" button and lift a little on hover, so visitors see they can be clicked
 - 2026-12-30, header: "About us" link added before Contact, removed from the Company menu
 - 2026-12-30, team: "Meet the team" on `/about` with placeholders, admin screen `/admin/team`; B1 must also add TeamMember and Service models, B7 real photo uploads
 - 2026-12-30, services: menu, `/services`, two detail pages, footer link, demo form choices and admin screen added; demo button removed from the header
