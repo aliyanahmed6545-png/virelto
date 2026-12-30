@@ -44,6 +44,7 @@ export function RecordForm({ config, record, takenSlugs, nextOrder, onSave, onCa
     if (field.type === "slug" && !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(text)) return "Use small letters, numbers and single dashes.";
     if (field.type === "slug" && takenSlugs.includes(text)) return "Another item already uses this slug.";
     if (field.type === "url" && text && !/^https:\/\/\S+\.\S+$/.test(text)) return "Start the address with https://";
+    if (field.type === "whatsapp" && text && !/^[1-9]\d{7,14}$/.test(text)) return "Use digits only, with the country code first.";
     if (field.type === "number" && text && !/^[1-9]\d*$/.test(text)) return "Use a whole number from 1.";
     return "";
   };

@@ -49,7 +49,7 @@ export function MenuPanel({ group, open, onOpenChange, onNavigate }: MenuPanelPr
           if (open && performance.now() - openedByHover.current < 500) return;
           onOpenChange(!open);
         }}
-        className="flex min-h-11 items-center gap-[5px] rounded-lg px-[11px] text-[15px] font-semibold hover:bg-pale hover:text-deep max-[1140px]:min-h-[54px] max-[1140px]:w-full max-[1140px]:justify-between max-[1140px]:text-xl"
+        className="flex min-h-11 items-center gap-[5px] rounded-lg px-[11px] text-[15px] whitespace-nowrap min-[1141px]:max-[1240px]:px-[7px] min-[1141px]:max-[1240px]:text-[14.5px] font-semibold hover:bg-pale hover:text-deep max-[1140px]:min-h-[54px] max-[1140px]:w-full max-[1140px]:justify-between max-[1140px]:text-xl"
       >
         {group.title}
         <ChevronDown aria-hidden="true" className={cn("size-[15px] transition-transform duration-200", open && "rotate-180")} />

@@ -41,6 +41,8 @@ Newest first. Write what was decided and why.
 
 | Date | Decision | Reason |
 |---|---|---|
+| 2026-12-30 | "About us" is its own link in the top menu, before Contact, and no longer inside Company | Asked for; visitors find the team faster |
+| 2026-12-30 | Team section on the About page with cards that turn over, managed from the admin | Asked for |
 | 2026-12-30 | New Services section (Web development, SEO), separate from Solutions | Asked for; not telecom, so it has its own menu |
 | 2026-12-30 | No "Request a demo" button in the header, on computer and phone. This differs from the approved design | Asked for; the button stays on the pages and in the footer |
 | 2026-12-29 | Two folders: `frontend/` (the whole Next.js app) and `backend/` (database code, from B1). Still one website and one deployment, no Express | Asked for, easier to understand |
@@ -62,6 +64,8 @@ Newest first. Write what was decided and why.
 
 Newest first. One line for each change: date, module, what changed.
 
+- 2026-12-30, header: "About us" link added before Contact, removed from the Company menu
+- 2026-12-30, team: "Meet the team" on `/about` with placeholders, admin screen `/admin/team`; B1 must also add TeamMember and Service models, B7 real photo uploads
 - 2026-12-30, services: menu, `/services`, two detail pages, footer link, demo form choices and admin screen added; demo button removed from the header
 - 2026-12-29, structure: all website files moved into `frontend/`; start the site with `cd frontend` then `npm run dev`; on Vercel the root directory must be `frontend`
 - 2026-12-25, F11: accessibility fixes in the chat, floating buttons and admin menu; admin chart shows 10 days so bars are easy to touch
@@ -81,11 +85,11 @@ Newest first. One line for each change: date, module, what changed.
 - [ ] Pricing, FAQ, privacy policy and terms pages: wanted or not (F7)
 - [ ] Admin roles (B4)
 - [ ] Services: does the company offer web development and SEO, the full list, and approval of the draft text
+- [ ] Team: photo, name, role, details and links of each person, with their permission
 - [ ] Approval of the website text (before launch)
 
 ## Known problems
 
-- The project is not uploaded to GitHub yet: run `git push -u origin main` in the VS Code terminal and sign in
 - Drive C: is almost full, so installs and builds can fail
 - Lighthouse speed scores were not measured (no disk space to install it)
 - Forms and chatbot do not send or save anything until B3

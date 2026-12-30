@@ -19,7 +19,7 @@ export interface AdminRequest {
 }
 
 export type FieldType =
-  | "text" | "slug" | "textarea" | "url" | "number" | "date"
+  | "text" | "slug" | "textarea" | "url" | "whatsapp" | "number" | "date"
   | "select" | "icon" | "list" | "image" | "publish";
 
 export interface FieldConfig {

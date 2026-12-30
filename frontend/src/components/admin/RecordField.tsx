@@ -15,7 +15,7 @@ interface RecordFieldProps {
 }
 
 const WIDE = ["textarea", "list", "icon", "image"];
-const INPUT_TYPES: Partial<Record<FieldConfig["type"], string>> = { url: "url", date: "date", number: "number" };
+const INPUT_TYPES: Partial<Record<FieldConfig["type"], string>> = { url: "url", whatsapp: "tel", date: "date", number: "number" };
 
 export function RecordField({ field, value, error, onChange }: RecordFieldProps) {
   const id = `field-${field.name}`;

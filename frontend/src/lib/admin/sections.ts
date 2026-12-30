@@ -65,6 +65,17 @@ export const sections: SectionConfig[] = [
       { name: "photo", label: "Photo", type: "image" },
       publish, order],
   },
+  {
+    slug: "team", title: "Team", singular: "team member", icon: "team", nameField: "name", detailField: "role",
+    fields: [name,
+      { name: "role", label: "Role", type: "text", required: true },
+      { name: "photo", label: "Photo", type: "image", hint: "A square photo looks best." },
+      { name: "about", label: "Details", type: "textarea", hint: "One or two sentences, shown on the back of the card." },
+      { name: "whatsapp", label: "WhatsApp number", type: "whatsapp", hint: "Country code first, digits only. Everyone can see it." },
+      { name: "instagram", label: "Instagram link", type: "url", hint: "Starts with https://" },
+      { name: "facebook", label: "Facebook link", type: "url", hint: "Starts with https://" },
+      publish, order],
+  },
 ];
 
 export const adminNav: { title: string; icon: string; href: string }[] = [

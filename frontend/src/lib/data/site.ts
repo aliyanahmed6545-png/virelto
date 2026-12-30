@@ -1,7 +1,8 @@
 import { articles } from "@/content/articles";
 import { about, integrations, testimonials } from "@/content/company";
 import { settings } from "@/content/settings";
-import type { Article, Integration, MenuGroup, SiteSettings, Testimonial } from "@/types/content";
+import { team } from "@/content/team";
+import type { Article, Integration, MenuGroup, SiteSettings, TeamMember, Testimonial } from "@/types/content";
 import { getFeatures, getIndustries, getProducts, getServices, getSolutions, toLinks } from "./catalog";
 
 export async function getSettings(): Promise<SiteSettings> {
@@ -14,6 +15,10 @@ export async function getIntegrations(): Promise<Integration[]> {
 
 export async function getTestimonials(): Promise<Testimonial[]> {
   return testimonials;
+}
+
+export async function getTeam(): Promise<TeamMember[]> {
+  return team;
 }
 
 export async function getAbout(): Promise<typeof about> {
@@ -41,7 +46,6 @@ export async function getMenu(): Promise<MenuGroup[]> {
       icon: "company",
       text: "Who we are and how to reach us",
       items: [
-        page("about", "About us"),
         page("integrations", "Integrations"),
         page("testimonials", "Client stories"),
         page("blog", "Blog"),

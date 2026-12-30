@@ -5,7 +5,7 @@ import {
   HouseWifi, Images, Info, Laptop, ListVideo, Mail, MapPin, Megaphone, MessagesSquare, Monitor,
   MonitorCheck, MousePointerClick, PhoneOutgoing, Plane, Plug, RotateCw, Search, SearchCheck,
   Server, Settings, ShieldCheck, SlidersHorizontal, Smartphone, Sparkles, Star, Sun,
-  TrendingUp, Type, Users, Voicemail, Wrench, Zap, type LucideIcon,
+  TrendingUp, Type, Users, UsersRound, Voicemail, Wrench, Zap, type LucideIcon,
 } from "lucide-react";
 
 /**
@@ -76,6 +76,7 @@ export const icons: Record<string, LucideIcon> = {
   about: Info,
   integrations: Plug,
   testimonials: Star,
+  team: UsersRound,
   blog: FileText,
   contact: Mail,
 

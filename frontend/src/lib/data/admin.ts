@@ -1,7 +1,7 @@
 import { media, requests } from "@/content/admin-samples";
 import type { AdminRecord, AdminRequest, MediaFile } from "@/types/admin";
 import { getFeatures, getIndustries, getProducts, getServices, getSolutions } from "./catalog";
-import { getArticles, getIntegrations, getTestimonials } from "./site";
+import { getArticles, getIntegrations, getTeam, getTestimonials } from "./site";
 
 // Backend phase: these become MongoDB queries that also check the login (B4 to B7).
 
@@ -41,6 +41,10 @@ export async function getSectionRecords(section: string): Promise<AdminRecord[]>
       })));
     case "testimonials":
       return toRecords((await getTestimonials()).map(({ name, role, quote }) => ({ name, role, quote, publish: "Draft" })));
+    case "team":
+      return toRecords((await getTeam()).map(({ name, role, about, photo, whatsapp, instagram, facebook, placeholder }) => ({
+        name, role, about, photo, whatsapp, instagram, facebook, publish: placeholder ? "Draft" : "Published",
+      })));
     default:
       return [];
   }

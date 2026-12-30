@@ -95,6 +95,21 @@ export interface Testimonial {
   placeholder: boolean;
 }
 
+export interface TeamMember {
+  id: string;
+  name: string;
+  role: string;
+  about: string;
+  /** Address of the picture. Empty shows a drawing of a person. */
+  photo: string;
+  /** Country code first, digits only. */
+  whatsapp: string;
+  /** Full addresses that start with https:// */
+  instagram: string;
+  facebook: string;
+  placeholder: boolean;
+}
+
 export type BlogCover = "routes" | "lists" | "caller-id";
 
 export interface Article {

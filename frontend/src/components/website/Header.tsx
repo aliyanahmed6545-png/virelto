@@ -10,7 +10,7 @@ import { MenuPanel } from "./MenuPanel";
 import { ScrollProgress } from "./ScrollProgress";
 
 const linkClass =
-  "flex min-h-11 items-center rounded-lg px-[11px] text-[15px] font-semibold no-underline hover:bg-pale hover:text-deep max-[1140px]:min-h-[54px] max-[1140px]:text-xl";
+  "flex min-h-11 items-center rounded-lg px-[11px] text-[15px] whitespace-nowrap min-[1141px]:max-[1240px]:px-[7px] min-[1141px]:max-[1240px]:text-[14.5px] font-semibold no-underline hover:bg-pale hover:text-deep max-[1140px]:min-h-[54px] max-[1140px]:text-xl";
 
 export function Header({ menu }: { menu: MenuGroup[] }) {
   const pathname = usePathname();
@@ -97,6 +97,9 @@ export function Header({ menu }: { menu: MenuGroup[] }) {
               onNavigate={closeAll}
             />
           ))}
+          <Link href="/about" className={linkClass} onClick={closeAll}>
+            About us
+          </Link>
           <Link href="/contact" className={linkClass} onClick={closeAll}>
             Contact
           </Link>

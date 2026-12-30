@@ -3,6 +3,7 @@ import { IconTile } from "@/components/ui/IconTile";
 import { ContactSection } from "@/components/website/ContactSection";
 import { WhyVirelto } from "@/components/website/home/WhyVirelto";
 import { PageHeader } from "@/components/website/PageHeader";
+import { TeamSection } from "@/components/website/team/TeamSection";
 import { getAbout } from "@/lib/data/site";
 import { pageMetadata } from "@/lib/metadata";
 
@@ -45,6 +46,7 @@ export default async function AboutPage() {
           </ul>
         </Container>
       </section>
+      <TeamSection />
       <WhyVirelto />
       <ContactSection />
     </>
