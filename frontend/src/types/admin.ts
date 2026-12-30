@@ -5,21 +5,46 @@ export type CatalogSection = (typeof CATALOG_SECTIONS)[number];
 export const REQUEST_STATUSES = ["New", "In progress", "Contacted", "Completed", "Rejected"] as const;
 export type RequestStatus = (typeof REQUEST_STATUSES)[number];
 
+export type RequestKind = "inquiry" | "demo";
+
+/** How each kind is called on the screens, and its part of the address: /admin/... */
+export const REQUEST_NAMES: Record<RequestKind, { path: string; title: string; one: string; a: string; many: string; icon: string }> = {
+  inquiry: { path: "inquiries", title: "Inquiries", one: "inquiry", a: "an inquiry", many: "inquiries", icon: "contact" },
+  demo: { path: "demo-requests", title: "Demo requests", one: "demo request", a: "a demo request", many: "demo requests", icon: "vc-dialer" },
+};
+
 export interface AdminRequest {
   id: string;
-  kind: "inquiry" | "demo";
+  kind: RequestKind;
   name: string;
   email: string;
   phone: string;
   company: string;
   /** The subject of an inquiry, or the product a demo is for. */
   topic: string;
-  country?: string;
-  time?: string;
+  country: string;
+  time: string;
   message: string;
   source: string;
+  /** The page the visitor was on. */
+  page: string;
+  /** Date and time, as "2026-12-31T09:05:00.000Z". */
   date: string;
   status: RequestStatus;
+  archived: boolean;
+  /** Only the admin sees them. */
+  notes: string;
+}
+
+/** The parts of a request that the admin can change. */
+export type RequestChange = Partial<Pick<AdminRequest, "status" | "notes" | "archived">>;
+
+/** One line of "who changed what, and when". */
+export interface ActivityLine {
+  id: string;
+  by: string;
+  what: string;
+  at: string;
 }
 
 export type FieldType =

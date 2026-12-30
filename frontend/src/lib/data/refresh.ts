@@ -1,6 +1,9 @@
 import "server-only";
-import { updateTag } from "next/cache";
+import { revalidateTag, updateTag } from "next/cache";
+import { after } from "next/server";
 import type { ContentTag } from "./query";
+
+const SECOND_REFRESH_MS = 3000;
 
 /**
  * Call this in a Server Action after an admin saves. The next visitor gets pages with the new content,
@@ -8,4 +11,11 @@ import type { ContentTag } from "./query";
  */
 export function refreshContent(...tags: ContentTag[]) {
   for (const tag of tags) updateTag(tag);
+
+  // A page that read the database just before the save can still be stored just after the refresh above,
+  // with the old text. The second refresh removes such a page. The admin does not wait for it.
+  after(async () => {
+    await new Promise((done) => setTimeout(done, SECOND_REFRESH_MS));
+    for (const tag of tags) revalidateTag(tag, { expire: 0 });
+  });
 }

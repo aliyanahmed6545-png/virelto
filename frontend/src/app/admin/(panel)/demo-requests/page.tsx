@@ -1,11 +1,10 @@
 import type { Metadata } from "next";
-import { RequestsScreen } from "@/components/admin/RequestsScreen";
-import { getRequests } from "@/lib/data/admin";
+import { RequestsList } from "@/components/admin/RequestsList";
 import { requireAdmin } from "@/lib/auth/session";
 
 export const metadata: Metadata = { title: "Demo requests" };
 
-export default async function DemoRequestsPage() {
+export default async function DemoRequestsPage({ searchParams }: PageProps<"/admin/demo-requests">) {
   await requireAdmin();
-  return <RequestsScreen title="Demo requests" icon="vc-dialer" requests={await getRequests("demo")} />;
+  return <RequestsList kind="demo" searchParams={await searchParams} />;
 }

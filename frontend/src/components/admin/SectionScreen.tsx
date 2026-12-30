@@ -8,6 +8,7 @@ import { ConfirmDialog } from "./ConfirmDialog";
 import { RecordForm } from "./RecordForm";
 import { SectionTable, textOf } from "./SectionTable";
 import { useToast } from "./Toast";
+import { useChange } from "./use-change";
 
 /** Where the changes go: to the database, or only to this screen while a section still shows samples. */
 export interface SectionStore {
@@ -24,8 +25,6 @@ interface SectionScreenProps {
   store: SectionStore;
 }
 
-const NO_ANSWER = "The website did not answer. Check your internet connection and look whether the change was saved.";
-
 /** "A", "A and B" or "A, B and C". */
 const inWords = new Intl.ListFormat("en-GB");
 
@@ -34,26 +33,15 @@ export function SectionScreen({ config, records, links = [], store }: SectionScr
   const toast = useToast();
   const [editing, setEditing] = useState<AdminRecord | "new" | null>(null);
   const [deleting, setDeleting] = useState<AdminRecord | null>(null);
-  const [busy, setBusy] = useState(false);
+  const [busy, change] = useChange();
   const { singular, nameField, saved } = config;
   const label = singular[0].toUpperCase() + singular.slice(1);
 
-  /** Waits for the answer. A lost connection becomes a normal message. */
-  const attempt = async (work: Promise<ActionResult>): Promise<ActionResult> => {
-    setBusy(true);
-    try {
-      return await work;
-    } catch {
-      return { ok: false, message: NO_ANSWER };
-    } finally {
-      setBusy(false);
-    }
-  };
-
-  const run = async (work: Promise<ActionResult>, done: string) => {
-    const result = await attempt(work);
-    toast(result.ok ? done : result.message, result.ok ? "good" : "bad");
-  };
+  const run = (work: () => Promise<ActionResult>, done: string) =>
+    change(work, (result) => {
+      setDeleting(null);
+      toast(result.ok ? done : result.message, result.ok ? "good" : "bad");
+    });
 
   if (editing) {
     const record = editing === "new" ? null : editing;
@@ -65,17 +53,15 @@ export function SectionScreen({ config, records, links = [], store }: SectionScr
         takenSlugs={records.filter((row) => row !== editing).map((row) => textOf(row, "slug"))}
         nextOrder={records.length + 1}
         onCancel={() => setEditing(null)}
-        onSave={async (values) => {
-          const result = await attempt(store.save(record?.id ?? null, values));
-          if (!result.ok) return result;
+        onSave={(values) => change(() => store.save(record?.id ?? null, values), (result) => {
+          if (!result.ok) return;
           setEditing(null);
           toast(
             !saved ? `${label} changed on this screen. Not saved to a database yet.`
             : values.publish === "Published" ? `${label} saved. The website shows it now.`
             : `${label} saved as a draft. Publish it to show it on the website.`,
           );
-          return result;
-        }}
+        })}
       />
     );
   }
@@ -97,9 +83,9 @@ export function SectionScreen({ config, records, links = [], store }: SectionScr
         onEdit={setEditing}
         onDelete={setDeleting}
         onPublish={store.publish && ((row, publish) =>
-          run(store.publish!(row.id, publish), `${textOf(row, nameField)} is ${publish ? "on the website now" : "hidden from the website now"}.`))}
+          run(() => store.publish!(row.id, publish), `${textOf(row, nameField)} is ${publish ? "on the website now" : "hidden from the website now"}.`))}
         onMove={store.move && ((row, step) =>
-          run(store.move!(row.id, step), `${textOf(row, nameField)} moved ${step < 0 ? "up" : "down"}.`))}
+          run(() => store.move!(row.id, step), `${textOf(row, nameField)} moved ${step < 0 ? "up" : "down"}.`))}
       />
       {deleting && (
         <ConfirmDialog
@@ -113,10 +99,7 @@ export function SectionScreen({ config, records, links = [], store }: SectionScr
           confirmLabel={busy ? "Deleting..." : "Delete"}
           busy={busy}
           onCancel={() => setDeleting(null)}
-          onConfirm={async () => {
-            await run(store.remove(deleting.id), saved ? `${label} deleted.` : `${label} removed from this screen.`);
-            setDeleting(null);
-          }}
+          onConfirm={() => run(() => store.remove(deleting.id), saved ? `${label} deleted.` : `${label} removed from this screen.`)}
         />
       )}
     </>

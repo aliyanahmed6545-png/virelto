@@ -1,17 +1,42 @@
 import { cache } from "react";
 import { readCatalog, type StoredItem } from "@backend/catalog";
-import { media, requests } from "@/content/admin-samples";
+import { listRequests, readOverview, readRequest } from "@backend/admin-requests";
+import { media } from "@/content/admin-samples";
 import { requireAdmin } from "@/lib/auth/session";
-import { CATALOG_SECTIONS, type AdminRecord, type AdminRequest, type CatalogSection, type LinkOption, type MediaFile } from "@/types/admin";
+import { CATALOG_SECTIONS, type AdminRecord, type CatalogSection, type LinkOption, type MediaFile, type RequestKind } from "@/types/admin";
+import { formatDate } from "@/lib/format-date";
+import { officeDay } from "@/lib/office-time";
+import { idSchema } from "@/lib/validation/catalog";
+import { requestFilterSchema } from "@/lib/validation/request-filter";
 import { chat } from "./chat";
 import { getArticles, getIntegrations, getTeam, getTestimonials } from "./site";
 
 // Every function here checks the login itself, so no page can show this data by mistake.
-// B6 and B7 replace the sample data that is left with MongoDB queries.
+// B7 replaces the sample data that is left with MongoDB queries.
 
-export async function getRequests(kind?: AdminRequest["kind"]): Promise<AdminRequest[]> {
+/** One page of the list. The filter comes from the page address, so it is checked here. */
+export async function getRequests(kind: RequestKind, searchParams: Record<string, unknown>) {
   await requireAdmin();
-  return kind ? requests.filter((item) => item.kind === kind) : requests;
+  const filter = requestFilterSchema.parse(searchParams);
+  return { filter, ...(await listRequests(kind, filter)) };
+}
+
+export async function getRequest(kind: RequestKind, id: string) {
+  await requireAdmin();
+  return idSchema.safeParse(id).success ? readRequest(kind, id) : null;
+}
+
+/** The numbers of the dashboard, with a count for each of the last days. */
+export async function getOverview(days: number) {
+  await requireAdmin();
+  const today = Date.parse(`${officeDay(new Date())}T00:00:00Z`);
+  const dates = Array.from({ length: days }, (_, i) => new Date(today - (days - 1 - i) * 86_400_000).toISOString().slice(0, 10));
+  const { inquiry, demo, activity } = await readOverview(dates[0]);
+  const perDay = dates.map((date) => ({
+    label: formatDate(date),
+    count: [...inquiry.days, ...demo.days].filter((day) => day._id === date).reduce((sum, day) => sum + day.count, 0),
+  }));
+  return { inquiry, demo, activity, perDay };
 }
 
 export async function getMedia(): Promise<MediaFile[]> {

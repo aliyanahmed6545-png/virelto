@@ -100,7 +100,10 @@ export const sections: SectionConfig[] = [
 ];
 
 /** True for a page whose changes are really saved. */
-export const isSavedPage = (pathname: string) => sections.some((item) => item.saved && pathname === `/admin/${item.slug}`);
+export const isSavedPage = (pathname: string) =>
+  pathname === "/admin" ||
+  /^\/admin\/(inquiries|demo-requests)(\/|$)/.test(pathname) ||
+  sections.some((item) => item.saved && pathname === `/admin/${item.slug}`);
 
 export const adminNav: { title: string; icon: string; href: string }[] = [
   { title: "Dashboard", icon: "call-statistics", href: "/admin" },

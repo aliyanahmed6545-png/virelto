@@ -4,9 +4,9 @@ Claude Code reads this file at the start of every session and updates it at the 
 
 ## Now
 
-- **Current module:** B5, manage products, features, solutions and industries
-- **Status:** B2, B3, B4 (with "Forgot password") and B5 are built and checked, waiting for the owner to say they are tested
-- **Next step:** the owner tests B5, then B6, manage inquiries and demo requests
+- **Current module:** B6, manage inquiries and demo requests
+- **Status:** B2 to B6 are built and checked, waiting for the owner to say they are tested
+- **Next step:** the owner tests B6, then B7, blog, testimonials, integrations, media and settings
 
 ## Modules
 
@@ -41,6 +41,9 @@ Newest first. Write what was decided and why.
 
 | Date | Decision | Reason |
 |---|---|---|
+| 2026-12-31 | Admin dates use Pakistan time (`src/lib/office-time.ts`). | The client's office is in Pakistan, and the live server uses another clock |
+| 2026-12-31 | The record of changes keeps no visitor details, so the line "Deleted a demo request" can stay after a delete | Privacy |
+| 2026-12-31 | Private notes are one text for each request. The record says that they changed, not the old text | Simple to use |
 | 2026-12-31 | A slug is unique across products, features, solutions, services and industries together | Links between items use only the slug |
 | 2026-12-31 | A new slug changes all links to the item, but the old address gives a 404. The form says so | Redirects were not asked for |
 | 2026-12-31 | Each keypad key has one product. A product without a key is in the menu and on the products page, not on the homepage keypad | The keypad has 11 places and 11 products |
@@ -86,6 +89,8 @@ Newest first. Write what was decided and why.
 
 Newest first. One line for each change: date, module, what changed.
 
+- 2026-12-31, B6: real inquiries and demo requests in the admin: search, filters, status, private notes, archive, delete, reply buttons, CSV export and a record of changes. The dashboard shows real numbers; new part "Latest changes to requests"
+- 2026-12-31, B5 repairs: admin buttons stay locked until the new list is on the screen (a quick click could put old values back), and public pages refresh a second time 3 seconds after a save (a page could stay old for 5 minutes)
 - 2026-12-31, B5: products, features, solutions, services and industries are managed in the admin: add, edit, delete, publish, order. Public pages show a change at once. "Eleven products" in the texts now counts by itself
 - 2026-12-31, B4: "Forgot password?" on the login page, new page `/admin/forgot-password`
 - 2026-12-31, B4: real login and log out. Every admin page and data function checks the login, and the rule that hid the admin on the live site is gone. `BETTER_AUTH_SECRET` added to `.env.local`; the `AdminUser` model of B1 is replaced by Better Auth's collections
@@ -131,6 +136,5 @@ Newest first. One line for each change: date, module, what changed.
 - Lighthouse speed scores were not measured (no disk space to install it)
 - Email notifications for new requests are off until `NOTIFY_EMAIL` is in `frontend/.env.local`. All email was tested with a fake email server only
 - Without a confirmed domain, Resend delivers only to the address of the Resend account. That is enough for the password code now; confirm the domain in B8
-- New requests are visible in Atlas only; the admin still shows made-up ones until B6
 - The forms collect personal data and there is no privacy policy page yet
 - Contact details, social links, integrations and testimonials are placeholders until the client sends them

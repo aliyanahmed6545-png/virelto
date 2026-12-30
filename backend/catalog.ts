@@ -1,9 +1,11 @@
 import mongoose, { type ClientSession, type Model } from "@/lib/mongoose";
 import { CATALOG_SECTIONS, type CatalogSection } from "@/types/admin";
 import type { CatalogItem, Feature as FeatureFields, Industry as IndustryFields, Product as ProductFields } from "@/types/content";
+import { AdminProblem } from "./admin-problem";
 import { connectToDatabase } from "./connect";
 import { Feature, Industry, Product, Service, Solution } from "./models";
 import type { Publishable } from "./models/shared";
+import { together } from "./transaction";
 
 // Everything the admin can do with products, features, solutions, services and industries.
 // The Server Actions check the login and the data before they call these functions.
@@ -20,14 +22,7 @@ const models = {
 
 const inOrder = { order: 1, name: 1 } as const;
 
-/** Something the admin can put right. The message is shown on the screen, next to the field if there is one. */
-export class CatalogProblem extends Error {
-  constructor(message: string, readonly field?: string) {
-    super(message);
-  }
-}
-
-const gone = () => new CatalogProblem("This item is no longer in the database. Reload the page.");
+const gone = () => new AdminProblem("This item is no longer in the database. Reload the page.");
 
 /** All items of the five kinds in display order, drafts too. */
 export async function readCatalog(): Promise<Record<CatalogSection, (StoredItem & { _id: string })[]>> {
@@ -36,12 +31,6 @@ export async function readCatalog(): Promise<Record<CatalogSection, (StoredItem 
     CATALOG_SECTIONS.map(async (section) => [section, await models[section].find().sort(inOrder).lean()] as const),
   );
   return JSON.parse(JSON.stringify(Object.fromEntries(lists)));
-}
-
-/** A transaction: all changes inside it are saved together, or none of them. */
-async function together(work: (session: ClientSession) => Promise<void>) {
-  await connectToDatabase();
-  await mongoose.connection.transaction(work);
 }
 
 /** Writes the order numbers 1, 2, 3 and so on, but only where they changed. */
@@ -80,11 +69,11 @@ async function check(section: CatalogSection, id: string | null, fields: ItemFie
   // Links use only the slug, so it must be different from every item of all five kinds.
   for (const target of CATALOG_SECTIONS) {
     const same = catalog[target].find((item) => item.slug === fields.slug && item._id !== id);
-    if (same) throw new CatalogProblem(`"${same.name}" in ${target} already uses this slug. Choose another one.`, "slug");
+    if (same) throw new AdminProblem(`"${same.name}" in ${target} already uses this slug. Choose another one.`, "slug");
   }
   const sameKey = fields.key && catalog.products.find((item) => item.key === fields.key && item._id !== id);
   if (sameKey) {
-    throw new CatalogProblem(`Key ${fields.key} belongs to "${sameKey.name}". Choose another key, or change that product first.`, "key");
+    throw new AdminProblem(`Key ${fields.key} belongs to "${sameKey.name}". Choose another key, or change that product first.`, "key");
   }
 
   const has = (target: CatalogSection, slug: string) => catalog[target].some((item) => item.slug === slug && item._id !== id);
@@ -126,7 +115,7 @@ export async function saveItem(section: CatalogSection, id: string | null, field
   } catch (error) {
     // 11000: another save took the slug in the same moment.
     if (error instanceof Error && "code" in error && error.code === 11000) {
-      throw new CatalogProblem("Another item already uses this slug. Choose another one.", "slug");
+      throw new AdminProblem("Another item already uses this slug. Choose another one.", "slug");
     }
     throw error;
   }

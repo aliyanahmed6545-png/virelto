@@ -1,4 +1,5 @@
 import mongoose, { Schema, type Model } from "@/lib/mongoose";
+import { REQUEST_STATUSES, type RequestStatus } from "@/types/admin";
 import type { CatalogItem, Sample } from "@/types/content";
 
 export const PUBLISH_STATUSES = ["Draft", "Published"] as const;
@@ -50,6 +51,20 @@ export const catalogFields = {
   ...publishFields,
 };
 
+/** What the admin adds to an inquiry or a demo request. */
+export interface RequestAdminFields {
+  status: RequestStatus;
+  /** Only the admin sees them. */
+  notes: string;
+  archived: boolean;
+}
+
+export const requestAdminFields = {
+  status: { type: String, enum: REQUEST_STATUSES, default: "New", required: true },
+  notes: optionalText,
+  archived: { type: Boolean, default: false },
+} as const;
+
 /** A model for items that have only the shared catalog fields. */
 export function catalogSchema() {
   const schema = new Schema<CatalogItem & Publishable>(catalogFields, withDates);
@@ -58,6 +73,6 @@ export function catalogSchema() {
 }
 
 /** Mongoose refuses to create the same model twice, so after a reload the first one is used. */
-export function defineModel<T>(name: string, schema: Schema<T>): Model<T> {
-  return (mongoose.models[name] as Model<T> | undefined) ?? mongoose.model<T>(name, schema);
+export function defineModel<T>(name: string, schema: Schema<T>, collection?: string): Model<T> {
+  return (mongoose.models[name] as Model<T> | undefined) ?? mongoose.model<T>(name, schema, collection);
 }

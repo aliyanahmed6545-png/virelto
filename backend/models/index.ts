@@ -1,3 +1,4 @@
+export { Activity } from "./Activity";
 export { Blog } from "./Blog";
 export { DemoRequest } from "./DemoRequest";
 export { Feature } from "./Feature";

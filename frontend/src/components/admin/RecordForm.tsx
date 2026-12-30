@@ -89,8 +89,10 @@ export function RecordForm({ config, record, links, takenSlugs, nextOrder, onSav
         ]),
       ),
     );
+    // After a good save the form closes. Until then the button stays off, so nothing is saved twice.
+    if (result.ok) return;
     setSaving(false);
-    if (!result.ok && !showErrors(result.errors ?? {})) setProblem(result.message);
+    if (!showErrors(result.errors ?? {})) setProblem(result.message);
   };
 
   return (

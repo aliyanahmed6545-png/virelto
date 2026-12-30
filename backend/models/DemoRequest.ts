@@ -1,12 +1,10 @@
 import { Schema } from "@/lib/mongoose";
 import { TIMES, type DemoRequest as DemoFormFields } from "@/lib/validation/requests";
-import { REQUEST_STATUSES, type RequestStatus } from "@/types/admin";
-import { defineModel, optionalText, requiredText, withDates } from "./shared";
+import { defineModel, optionalText, requestAdminFields, requiredText, withDates, type RequestAdminFields } from "./shared";
 
-interface DemoRequestFields extends DemoFormFields {
+interface DemoRequestFields extends DemoFormFields, RequestAdminFields {
   /** The page the visitor was on. */
   page: string;
-  status: RequestStatus;
 }
 
 const schema = new Schema<DemoRequestFields>(
@@ -20,7 +18,7 @@ const schema = new Schema<DemoRequestFields>(
     time: { type: String, enum: TIMES, default: "Any time" },
     message: optionalText,
     page: optionalText,
-    status: { type: String, enum: REQUEST_STATUSES, default: "New", required: true },
+    ...requestAdminFields,
   },
   withDates,
 );
