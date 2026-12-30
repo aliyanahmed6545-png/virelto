@@ -35,6 +35,7 @@ Do one module at a time. I will paste each module from `MODULE-PROMPTS.md`. Stop
 | Features, feature detail | `/features`, `/features/[slug]` |
 | Industries, industry detail | `/industries`, `/industries/[slug]` |
 | Solutions, solution detail | `/solutions`, `/solutions/[slug]` |
+| Services, service detail | `/services`, `/services/[slug]` |
 | Integrations | `/integrations` |
 | Testimonials | `/testimonials` |
 | Blog, article | `/blog`, `/blog/[slug]` |
@@ -48,6 +49,8 @@ Do one module at a time. I will paste each module from `MODULE-PROMPTS.md`. Stop
 **Industries (9):** BPO, Debt collection, Solar, Real estate, Travel, Fundraising, Insurance, Home services, Facilities.
 
 **Solutions (5):** VoIP routes, VC Dialer, SIP trunking, Cloud telephony, IVR system.
+
+**Services (2):** Web development, SEO.
 
 ## 4. What we are not building
 

@@ -15,7 +15,7 @@ export async function generateMetadata({ params }: PageProps<"/admin/[section]">
   return { title: sections.find((item) => item.slug === section)?.title };
 }
 
-/** One page for products, features, solutions, industries, integrations, blog and testimonials. */
+/** One page for products, features, solutions, services, industries, integrations, blog and testimonials. */
 export default async function SectionPage({ params }: PageProps<"/admin/[section]">) {
   const { section } = await params;
   const config = sections.find((item) => item.slug === section);

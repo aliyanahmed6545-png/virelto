@@ -41,6 +41,8 @@ Newest first. Write what was decided and why.
 
 | Date | Decision | Reason |
 |---|---|---|
+| 2026-12-30 | New Services section (Web development, SEO), separate from Solutions | Asked for; not telecom, so it has its own menu |
+| 2026-12-30 | No "Request a demo" button in the header, on computer and phone. This differs from the approved design | Asked for; the button stays on the pages and in the footer |
 | 2026-12-29 | Two folders: `frontend/` (the whole Next.js app) and `backend/` (database code, from B1). Still one website and one deployment, no Express | Asked for, easier to understand |
 | 2026-12-25 | F2 to F11 built in one go, without a stop after each module | Asked for |
 | 2026-12-25 | No `/styleguide` page | F11 would delete it again |
@@ -60,6 +62,7 @@ Newest first. Write what was decided and why.
 
 Newest first. One line for each change: date, module, what changed.
 
+- 2026-12-30, services: menu, `/services`, two detail pages, footer link, demo form choices and admin screen added; demo button removed from the header
 - 2026-12-29, structure: all website files moved into `frontend/`; start the site with `cd frontend` then `npm run dev`; on Vercel the root directory must be `frontend`
 - 2026-12-25, F11: accessibility fixes in the chat, floating buttons and admin menu; admin chart shows 10 days so bars are easy to touch
 - 2026-12-25, F10: admin dashboard screens with sample data, nothing is saved
@@ -77,6 +80,7 @@ Newest first. One line for each change: date, module, what changed.
 - [ ] CRMs they really support, with logos (F7)
 - [ ] Pricing, FAQ, privacy policy and terms pages: wanted or not (F7)
 - [ ] Admin roles (B4)
+- [ ] Services: does the company offer web development and SEO, the full list, and approval of the draft text
 - [ ] Approval of the website text (before launch)
 
 ## Known problems

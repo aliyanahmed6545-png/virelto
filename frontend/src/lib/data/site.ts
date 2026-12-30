@@ -2,7 +2,7 @@ import { articles } from "@/content/articles";
 import { about, integrations, testimonials } from "@/content/company";
 import { settings } from "@/content/settings";
 import type { Article, Integration, MenuGroup, SiteSettings, Testimonial } from "@/types/content";
-import { getFeatures, getIndustries, getProducts, getSolutions, toLinks } from "./catalog";
+import { getFeatures, getIndustries, getProducts, getServices, getSolutions, toLinks } from "./catalog";
 
 export async function getSettings(): Promise<SiteSettings> {
   return settings;
@@ -35,6 +35,7 @@ export async function getMenu(): Promise<MenuGroup[]> {
     { title: "Features", icon: "features", text: "What agents and managers use on every call", href: "/features", wide: true, items: toLinks(await getFeatures(), "/features") },
     { title: "Industries", icon: "industries", text: "See a sample call for each type of business", href: "/industries", items: toLinks(await getIndustries(), "/industries") },
     { title: "Solutions", icon: "solutions", text: "Lines, routes and phone systems", href: "/solutions", items: toLinks(await getSolutions(), "/solutions") },
+    { title: "Services", icon: "services", text: "Websites and search", href: "/services", items: toLinks(await getServices(), "/services") },
     {
       title: "Company",
       icon: "company",

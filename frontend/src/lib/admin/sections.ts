@@ -28,6 +28,10 @@ export const sections: SectionConfig[] = [
     fields: [name, slug, icon, description, points, publish, order],
   },
   {
+    slug: "services", title: "Services", singular: "service", icon: "services", nameField: "name", detailField: "description",
+    fields: [name, slug, icon, description, points, publish, order],
+  },
+  {
     slug: "industries", title: "Industries", singular: "industry", icon: "industries", nameField: "name", detailField: "callTitle",
     fields: [name, slug, icon,
       { name: "callTitle", label: "Title of the sample call", type: "text" },
@@ -65,10 +69,10 @@ export const sections: SectionConfig[] = [
 
 export const adminNav: { title: string; icon: string; href: string }[] = [
   { title: "Dashboard", icon: "call-statistics", href: "/admin" },
-  ...sections.slice(0, 5).map(({ title, icon, slug }) => ({ title, icon, href: `/admin/${slug}` })),
+  ...sections.slice(0, 6).map(({ title, icon, slug }) => ({ title, icon, href: `/admin/${slug}` })),
   { title: "Inquiries", icon: "contact", href: "/admin/inquiries" },
   { title: "Demo requests", icon: "vc-dialer", href: "/admin/demo-requests" },
-  ...sections.slice(5).map(({ title, icon, slug }) => ({ title, icon, href: `/admin/${slug}` })),
+  ...sections.slice(6).map(({ title, icon, slug }) => ({ title, icon, href: `/admin/${slug}` })),
   { title: "Media", icon: "media", href: "/admin/media" },
   { title: "Settings", icon: "settings", href: "/admin/settings" },
 ];

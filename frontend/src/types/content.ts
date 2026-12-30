@@ -21,7 +21,7 @@ export type Sample =
   | { type: "recording"; title: string }
   | { type: "conversation"; messages: Message[] };
 
-/** Fields shared by products, features, solutions and industries. */
+/** Fields shared by products, features, solutions, services and industries. */
 export interface CatalogItem {
   slug: string;
   /** A key of the map in lib/icons.ts. */
@@ -50,6 +50,9 @@ export interface Feature extends CatalogItem {
 }
 
 export type Solution = CatalogItem;
+
+/** Work that is not telecom, such as web development. */
+export type Service = CatalogItem;
 
 export interface Industry extends CatalogItem {
   callTitle: string;

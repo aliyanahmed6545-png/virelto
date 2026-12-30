@@ -1,6 +1,6 @@
 import { media, requests } from "@/content/admin-samples";
 import type { AdminRecord, AdminRequest, MediaFile } from "@/types/admin";
-import { getFeatures, getIndustries, getProducts, getSolutions } from "./catalog";
+import { getFeatures, getIndustries, getProducts, getServices, getSolutions } from "./catalog";
 import { getArticles, getIntegrations, getTestimonials } from "./site";
 
 // Backend phase: these become MongoDB queries that also check the login (B4 to B7).
@@ -28,6 +28,8 @@ export async function getSectionRecords(section: string): Promise<AdminRecord[]>
       return toRecords((await getFeatures()).map(({ name, slug, icon, description, points, group }) => ({ name, slug, icon, description, points, group })));
     case "solutions":
       return toRecords((await getSolutions()).map(({ name, slug, icon, description, points }) => ({ name, slug, icon, description, points })));
+    case "services":
+      return toRecords((await getServices()).map(({ name, slug, icon, description, points }) => ({ name, slug, icon, description, points })));
     case "industries":
       return toRecords((await getIndustries()).map(({ name, slug, icon, description, points, callTitle }) => ({ name, slug, icon, description, points, callTitle })));
     case "integrations":

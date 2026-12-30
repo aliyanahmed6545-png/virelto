@@ -15,12 +15,14 @@ import { SampleScreen } from "./SampleScreen";
 interface DetailPageProps {
   item: CatalogItem;
   group: { name: string; href: string };
+  /** The orange button. Without it, the button asks for a demo of the item. */
+  action?: { label: string; href: string };
   /** Extra parts for one type of page, shown before "Often used with". */
   children?: ReactNode;
 }
 
-/** The shared page for every product, feature, industry and solution. */
-export async function DetailPage({ item, group, children }: DetailPageProps) {
+/** The shared page for every product, feature, industry, solution and service. */
+export async function DetailPage({ item, group, action, children }: DetailPageProps) {
   const [related, settings] = await Promise.all([getLinksBySlug(item.related), getSettings()]);
 
   return (
@@ -33,8 +35,8 @@ export async function DetailPage({ item, group, children }: DetailPageProps) {
             <h1 className="text-[clamp(36px,4.6vw,58px)]">{item.name}</h1>
             <p className="mb-7 mt-[18px] max-w-[50ch] text-lg text-[#dce6ff]">{item.description}</p>
             <div className="flex flex-wrap gap-3">
-              <ButtonLink href={`/request-demo?interest=${item.slug}`}>
-                Request a demo <ArrowRight aria-hidden="true" />
+              <ButtonLink href={action?.href ?? `/request-demo?interest=${item.slug}`}>
+                {action?.label ?? "Request a demo"} <ArrowRight aria-hidden="true" />
               </ButtonLink>
               <ButtonLink
                 variant="outline"

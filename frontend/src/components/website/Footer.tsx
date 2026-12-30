@@ -37,6 +37,7 @@ export async function Footer() {
         <Column title="Company">
           <Link href="/about" className={linkClass}>About us</Link>
           <Link href="/solutions" className={linkClass}>Solutions</Link>
+          <Link href="/services" className={linkClass}>Services</Link>
           <Link href="/industries" className={linkClass}>Industries</Link>
           <Link href="/integrations" className={linkClass}>Integrations</Link>
           <Link href="/blog" className={linkClass}>Blog</Link>

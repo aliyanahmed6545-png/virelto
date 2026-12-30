@@ -1,7 +1,7 @@
 import { Mail, MessageCircle, Phone } from "lucide-react";
 import type { ReactNode } from "react";
 import { SwooshTop } from "@/components/ui/Swoosh";
-import { getProducts, getSolutions } from "@/lib/data/catalog";
+import { getProducts, getServices, getSolutions } from "@/lib/data/catalog";
 import { getSettings } from "@/lib/data/site";
 import { WHATSAPP_HELLO, whatsappUrl } from "@/lib/whatsapp";
 import { RequestForms, type RequestKind } from "./forms/RequestForms";
@@ -25,7 +25,7 @@ export async function ContactSection({
   startWith = "demo",
   only,
 }: ContactSectionProps) {
-  const [settings, products, solutions] = await Promise.all([getSettings(), getProducts(), getSolutions()]);
+  const [settings, products, solutions, services] = await Promise.all([getSettings(), getProducts(), getSolutions(), getServices()]);
   const ways: { icon: ReactNode; label: string; value: ReactNode }[] = [
     {
       icon: <MessageCircle />,
@@ -71,7 +71,7 @@ export async function ContactSection({
           startWith={startWith}
           only={only}
           whatsapp={settings.whatsapp}
-          interests={[...products, ...solutions].map(({ slug, name }) => ({ slug, name }))}
+          interests={[...products, ...solutions, ...services].map(({ slug, name }) => ({ slug, name }))}
         />
       </div>
     </section>

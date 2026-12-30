@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { ButtonLink } from "@/components/ui/Button";
 import { Logo } from "@/components/ui/Logo";
 import { cn } from "@/lib/cn";
 import type { MenuGroup } from "@/types/content";
@@ -101,14 +100,8 @@ export function Header({ menu }: { menu: MenuGroup[] }) {
           <Link href="/contact" className={linkClass} onClick={closeAll}>
             Contact
           </Link>
-          <ButtonLink href="/request-demo" className="mt-6 w-full min-[1141px]:hidden">
-            Request a demo
-          </ButtonLink>
         </nav>
 
-        <ButtonLink href="/request-demo" className="min-h-[46px] whitespace-nowrap px-5 max-[1140px]:hidden">
-          Request a demo
-        </ButtonLink>
         <button
           ref={burgerRef}
           type="button"

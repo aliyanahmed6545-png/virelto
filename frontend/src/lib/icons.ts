@@ -1,9 +1,9 @@
 import {
-  AppWindow, ArrowLeftRight, Ban, Banknote, BellOff, Building, Building2,
+  AppWindow, ArrowLeftRight, Ban, Banknote, BellOff, BriefcaseBusiness, Building, Building2,
   ChartColumn, ChartNoAxesColumnIncreasing, Cloud, CodeXml, CreditCard,
   Disc, Factory, FileText, Funnel, Globe, Grid2x2Plus, Headset, Heart, House,
-  HouseWifi, Images, Info, ListVideo, Mail, MapPin, Megaphone, MessagesSquare, Monitor,
-  MonitorCheck, MousePointerClick, PhoneOutgoing, Plane, Plug, RotateCw, Search,
+  HouseWifi, Images, Info, Laptop, ListVideo, Mail, MapPin, Megaphone, MessagesSquare, Monitor,
+  MonitorCheck, MousePointerClick, PhoneOutgoing, Plane, Plug, RotateCw, Search, SearchCheck,
   Server, Settings, ShieldCheck, SlidersHorizontal, Smartphone, Sparkles, Star, Sun,
   TrendingUp, Type, Users, Voicemail, Wrench, Zap, type LucideIcon,
 } from "lucide-react";
@@ -62,11 +62,16 @@ export const icons: Record<string, LucideIcon> = {
   "cloud-telephony": Cloud,
   "ivr-system": Smartphone,
 
+  // Services
+  "web-development": Laptop,
+  seo: SearchCheck,
+
   // Menu groups and company pages
   products: Grid2x2Plus,
   features: SlidersHorizontal,
   industries: Factory,
   solutions: Globe,
+  services: BriefcaseBusiness,
   company: Info,
   about: Info,
   integrations: Plug,
