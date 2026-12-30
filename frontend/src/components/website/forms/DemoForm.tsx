@@ -1,18 +1,20 @@
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useEffect } from "react";
+import { useEffect, type RefObject } from "react";
 import { useForm } from "react-hook-form";
 import { demoSchema, NOT_SURE, TIMES, type DemoRequest } from "@/lib/validation/requests";
 import { FormField, formGrid, SendButton } from "./FormParts";
+import { SpamTrap } from "./SpamTrap";
 import type { Interest } from "./RequestForms";
 
 interface DemoFormProps {
   interests: Interest[];
+  trapRef: RefObject<HTMLInputElement | null>;
   onSend: (data: DemoRequest) => Promise<void>;
 }
 
-export function DemoForm({ interests, onSend }: DemoFormProps) {
+export function DemoForm({ interests, trapRef, onSend }: DemoFormProps) {
   const { register, handleSubmit, formState, setValue } = useForm<DemoRequest>({
     resolver: zodResolver(demoSchema),
     defaultValues: {
@@ -36,6 +38,7 @@ export function DemoForm({ interests, onSend }: DemoFormProps) {
 
   return (
     <form noValidate onSubmit={handleSubmit(onSend)} className={formGrid}>
+      <SpamTrap inputRef={trapRef} />
       <FormField {...field} name="name" label="Name" autoComplete="name" />
       <FormField {...field} name="company" label="Company" autoComplete="organization" optional />
       <FormField {...field} name="email" label="Email" type="email" autoComplete="email" />

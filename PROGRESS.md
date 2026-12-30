@@ -4,9 +4,9 @@ Claude Code reads this file at the start of every session and updates it at the 
 
 ## Now
 
-- **Current module:** B2, connect the public pages
-- **Status:** built and checked, waiting for the owner to test it
-- **Next step:** B3, forms, chatbot leads and email
+- **Current module:** B3, forms, chatbot leads and email
+- **Status:** B2 and B3 are built and checked, waiting for the owner to say both are tested
+- **Next step:** B4, admin login (roles and login library to be chosen first)
 
 ## Modules
 
@@ -41,6 +41,9 @@ Newest first. Write what was decided and why.
 
 | Date | Decision | Reason |
 |---|---|---|
+| 2026-12-31 | Requests stopped as spam get the normal "not sent" message | A real visitor must never think a lost message arrived |
+| 2026-12-31 | At most 5 requests in 10 minutes from one connection. The address is stored only as a code and deleted by itself | Stops spam and keeps visitors private |
+| 2026-12-31 | The chatbot saves the request itself; WhatsApp is offered when saving fails | Asked for in B3 |
 | 2026-12-30 | Live pages keep database content for 5 minutes; an admin save (B5) refreshes them at once. On the laptop nothing is kept | Fast pages, and changes made in Atlas still appear |
 | 2026-12-30 | Item pages no longer use `dynamicParams = false`. Unknown addresses still give a real 404 | A product added in the admin gets its page without a new deployment |
 | 2026-12-30 | A build stops when the database does not answer | Better than publishing an empty website |
@@ -74,6 +77,7 @@ Newest first. Write what was decided and why.
 
 Newest first. One line for each change: date, module, what changed.
 
+- 2026-12-31, B3: contact form, demo form and chatbot save to MongoDB (`inquiries`, `demorequests`), with spam checks. After a saved message the form is empty again. Email to the team works when the Resend settings are filled in
 - 2026-12-30, B2: public pages read from MongoDB (published items, in display order). All 76 pages compared: same as before. New error screen for when the header and footer cannot load either
 - 2026-12-30, B2: `backend/` gets Mongoose through `frontend/src/lib/mongoose.ts`, so the website has one copy and one connection
 - 2026-12-30, B2: `src/content/` is now only the source for the seed script; editing it does not change the website (chat text and admin samples are still read from there)
@@ -113,5 +117,7 @@ Newest first. One line for each change: date, module, what changed.
 - `npm audit` shows one moderate warning in `minimatch`; look at it in B8
 - Drive C: is almost full. The project and npm cache are on D:, but Windows and the browser still need space on C:
 - Lighthouse speed scores were not measured (no disk space to install it)
-- Forms and chatbot do not send or save anything until B3
+- Email notifications are off until `RESEND_API_KEY` and `NOTIFY_EMAIL` are in `frontend/.env.local`; tested with a fake email server only
+- New requests are visible in Atlas only; the admin still shows made-up ones until B6
+- The forms collect personal data and there is no privacy policy page yet
 - Contact details, social links, integrations and testimonials are placeholders until the client sends them

@@ -1,13 +1,15 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/cn";
-import { submitForm, type FormRequest, type SubmitResult } from "@/lib/submit-form";
+import { submitRequest } from "@/lib/actions/submit-request";
+import type { SubmitResult, VisitorRequest } from "@/lib/validation/requests";
 import { ContactForm } from "./ContactForm";
 import { DemoForm } from "./DemoForm";
 import { FormResult } from "./FormResult";
 
 export type RequestKind = "demo" | "contact";
+type FormRequest = Extract<VisitorRequest, { kind: RequestKind }>;
 
 export interface Interest {
   slug: string;
@@ -35,15 +37,34 @@ function toMessage({ kind, data }: FormRequest): string {
 
 export function RequestForms({ startWith, only, whatsapp, interests }: RequestFormsProps) {
   const [kind, setKind] = useState<RequestKind>(startWith);
-  const [result, setResult] = useState<{ status: SubmitResult | "failed"; message: string } | null>(null);
+  const [result, setResult] = useState<{ status: SubmitResult; message: string } | null>(null);
+  const [round, setRound] = useState(0);
+  const trapRef = useRef<HTMLInputElement>(null);
+  const openedAt = useRef(0);
+
+  useEffect(() => {
+    openedAt.current = Date.now();
+  }, []);
 
   const send = async (request: FormRequest) => {
     const message = toMessage(request);
     try {
-      setResult({ status: await submitForm(request), message });
+      const status = await submitRequest({
+        request,
+        page: window.location.pathname,
+        trap: trapRef.current?.value ?? "",
+        filledInMs: Date.now() - openedAt.current,
+      });
+      setResult({ status, message });
     } catch {
+      // The server could not be reached.
       setResult({ status: "failed", message });
     }
+  };
+
+  const goBack = () => {
+    if (result?.status === "saved") setRound((n) => n + 1); // An empty form, so nothing is sent twice.
+    setResult(null);
   };
 
   return (
@@ -64,14 +85,14 @@ export function RequestForms({ startWith, only, whatsapp, interests }: RequestFo
         </div>
       )}
       {result && (
-        <FormResult status={result.status} message={result.message} whatsapp={whatsapp} onBack={() => setResult(null)} />
+        <FormResult status={result.status} message={result.message} whatsapp={whatsapp} onBack={goBack} />
       )}
-      {/* The form stays in the page behind the result, so nothing the visitor typed is lost. */}
-      <div hidden={Boolean(result)}>
+      {/* The form stays in the page behind the result, so nothing is lost when sending fails. */}
+      <div key={round} hidden={Boolean(result)}>
         {kind === "demo" ? (
-          <DemoForm interests={interests} onSend={(data) => send({ kind: "demo", data })} />
+          <DemoForm interests={interests} trapRef={trapRef} onSend={(data) => send({ kind: "demo", data })} />
         ) : (
-          <ContactForm onSend={(data) => send({ kind: "contact", data })} />
+          <ContactForm trapRef={trapRef} onSend={(data) => send({ kind: "contact", data })} />
         )}
       </div>
     </div>

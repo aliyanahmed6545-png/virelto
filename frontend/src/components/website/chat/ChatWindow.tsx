@@ -5,11 +5,12 @@ import { motion, MotionConfig } from "motion/react";
 import { useEffect, useRef, useState, type SubmitEvent } from "react";
 import { Logo } from "@/components/ui/Logo";
 import { Input } from "@/components/ui/Fields";
+import { submitRequest } from "@/lib/actions/submit-request";
 import { cn } from "@/lib/cn";
 import { chat } from "@/lib/data/chat";
 import { useReducedMotion } from "@/lib/use-reduced-motion";
 import { ChatOptions } from "./ChatOptions";
-import { read, run, startState, type ChatData, type Option, type Reply } from "./engine";
+import { read, run, startState, type ChatData, type Option, type Reply, type SaveStep } from "./engine";
 
 interface Line {
   id: number;
@@ -33,8 +34,12 @@ export default function ChatWindow({ data, open, onClose }: ChatWindowProps) {
   const logRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
+  const openedAt = useRef(0);
 
-  useEffect(() => () => clearTimeout(timer.current), []);
+  useEffect(() => {
+    openedAt.current = Date.now();
+    return () => clearTimeout(timer.current);
+  }, []);
 
   useEffect(() => {
     if (open && window.matchMedia("(hover: hover)").matches) inputRef.current?.focus();
@@ -53,10 +58,27 @@ export default function ChatWindow({ data, open, onClose }: ChatWindowProps) {
     logRef.current?.scrollTo({ top: logRef.current.scrollHeight });
   }, [lines, typing]);
 
-  const answer = (mine: string, reply: Reply) => {
+  /** Saves a finished request. The visitor reads "we have it" only when the server says so. */
+  const save = async ({ request, saved, failed }: SaveStep): Promise<Reply> => {
+    try {
+      const result = await submitRequest({
+        request: { kind: "chat", data: request },
+        page: window.location.pathname,
+        trap: "",
+        filledInMs: Date.now() - openedAt.current,
+      });
+      return result === "saved" ? saved : failed;
+    } catch {
+      return failed;
+    }
+  };
+
+  const answer = async (mine: string, next: Reply | SaveStep) => {
     setLines((all) => [...all, { id: all.length, mine: true, text: mine }]);
-    setState({ ...reply.state, options: [] });
+    setState((now) => ({ ...now, options: [] }));
     setTyping(true);
+    const reply = "request" in next ? await save(next) : next;
+    setState({ ...reply.state, options: [] });
     timer.current = setTimeout(
       () => {
         setTyping(false);

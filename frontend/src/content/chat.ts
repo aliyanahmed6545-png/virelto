@@ -17,7 +17,7 @@ export const chat = {
     "VIRELTO offers VoIP routes, VC Dialer, SIP trunking, cloud telephony and IVR systems. Would you like someone to explain the options?",
   price:
     "Prices depend on the number of agents and the countries you call. Share a few details and the team can send a quote.",
-  person: "You can reach the team on WhatsApp, or leave your details here to send them on WhatsApp.",
+  person: "You can reach the team on WhatsApp, or leave your details here and the team will contact you.",
   inbound:
     "VIRELTO focuses on outbound calling. For menus that route callers, there is an IVR system. Would you like to talk to someone about it?",
   unknown:
@@ -27,8 +27,10 @@ export const chat = {
     contact: (name: string) => `Thanks, ${name}. What phone number or email should the team use?`,
     contactAgain: "That does not look like a full phone number or email. Could you type it again?",
     need: "How many agents do you have, and who do you call?",
-    summary: (lines: string[]) =>
-      `Here is your request:\n\n${lines.join("\n")}\n\nIt has not been sent yet. Tap the button to send it on WhatsApp.`,
+    saved: (lines: string[]) =>
+      `Thank you, we have your request:\n\n${lines.join("\n")}\n\nThe team will contact you using these details.`,
+    failed: (lines: string[]) =>
+      `Sorry, your request was not sent:\n\n${lines.join("\n")}\n\nTap the button to send it on WhatsApp instead.`,
   },
   quiz: {
     size: "How many agents will be calling?",

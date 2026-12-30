@@ -1,4 +1,5 @@
 import { chat } from "@/lib/data/chat";
+import { isPhoneOrEmail, type ChatRequest } from "@/lib/validation/requests";
 import { whatsappUrl } from "@/lib/whatsapp";
 
 export interface ChatProduct {
@@ -42,6 +43,13 @@ export interface ChatState {
 export interface Reply {
   text: string;
   state: ChatState;
+}
+
+/** A finished request. The answer depends on whether the server could save it. */
+export interface SaveStep {
+  request: ChatRequest;
+  saved: Reply;
+  failed: Reply;
 }
 
 export const startState: ChatState = {
@@ -127,16 +135,14 @@ export function run(action: Action, state: ChatState, data: ChatData): Reply {
   }
 }
 
-const isEmail = (text: string) => /^\S+@\S+\.\S{2,}$/.test(text);
-const isPhone = (text: string) => /^[+\d\s().-]+$/.test(text) && text.replace(/\D/g, "").length >= 7;
-
 /** The next question while we are taking details for a demo. */
-function takeDetails(text: string, state: ChatState, data: ChatData): Reply {
+function takeDetails(text: string, state: ChatState, data: ChatData): Reply | SaveStep {
   if (state.asking === "name") {
-    return { text: chat.lead.contact(text), state: { ...state, asking: "contact", lead: { ...state.lead, name: text }, options: [] } };
+    const name = text.slice(0, 100);
+    return { text: chat.lead.contact(name), state: { ...state, asking: "contact", lead: { ...state.lead, name }, options: [] } };
   }
   if (state.asking === "contact") {
-    if (!isEmail(text) && !isPhone(text)) return { text: chat.lead.contactAgain, state };
+    if (!isPhoneOrEmail(text)) return { text: chat.lead.contactAgain, state };
     return { text: chat.lead.need, state: { ...state, asking: "need", lead: { ...state.lead, contact: text }, options: [] } };
   }
   const { name, contact, product } = state.lead;
@@ -145,14 +151,19 @@ function takeDetails(text: string, state: ChatState, data: ChatData): Reply {
     product && `Interested in: ${product}`,
     `Contact: ${contact}`,
   ].filter(Boolean).join("\n");
+  const lines = [name, contact, text, product].filter(Boolean);
   return {
-    text: chat.lead.summary([name, contact, text, product].filter(Boolean)),
-    state: { ...startState, options: [{ ...onWhatsapp(data, message), label: "Send on WhatsApp" }, back] },
+    request: { name, contact, product, message: text },
+    saved: { text: chat.lead.saved(lines), state: { ...startState, options: [back] } },
+    failed: {
+      text: chat.lead.failed(lines),
+      state: { ...startState, options: [{ ...onWhatsapp(data, message), label: "Send on WhatsApp" }, back] },
+    },
   };
 }
 
 /** What the assistant says after the visitor types something. */
-export function read(input: string, state: ChatState, data: ChatData): Reply {
+export function read(input: string, state: ChatState, data: ChatData): Reply | SaveStep {
   const text = input.trim().slice(0, 500);
   const lower = text.toLowerCase();
   const { words } = chat;

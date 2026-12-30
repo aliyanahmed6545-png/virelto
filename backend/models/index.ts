@@ -7,6 +7,7 @@ export { Inquiry } from "./Inquiry";
 export { Integration } from "./Integration";
 export { Media } from "./Media";
 export { Product } from "./Product";
+export { RateLimit } from "./RateLimit";
 export { SeedRecord } from "./SeedRecord";
 export { Service } from "./Service";
 export { Solution } from "./Solution";
