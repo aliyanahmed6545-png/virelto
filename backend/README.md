@@ -1,4 +1,17 @@
 # VIRELTO backend
 
-Empty for now. The database models and the code that saves and reads data go here, starting with module B1.
-The website in `../frontend` will use this code. There is no separate Express server.
+The database code. The website in `../frontend` uses it. There is no separate server.
+
+- `connect.ts` opens one connection to MongoDB and uses it again.
+- `models/` has one file for each kind of data: its fields and rules.
+- `seed.ts` copies the content files into the database.
+
+Run every command inside `frontend/`:
+
+```
+npm run db:seed
+```
+
+It is safe to run again. It adds only what it has never added before, so edits, new slugs and deleted items stay as they are.
+
+The database address is `MONGODB_URI` in `frontend/.env.local`. That file is never committed.

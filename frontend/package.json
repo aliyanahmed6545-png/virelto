@@ -6,11 +6,13 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "db:seed": "tsx --env-file=.env.local --tsconfig ../backend/tsconfig.json ../backend/seed.ts"
   },
   "dependencies": {
     "@hookform/resolvers": "^7.0.29",
     "lucide-react": "^1.96.0",
+    "mongoose": "^9.14.2",
     "motion": "^15.0.3",
     "next": "16.5.3",
     "react": "19.3.1",
@@ -26,6 +28,7 @@
     "eslint": "^10",
     "eslint-config-next": "16.5.3",
     "tailwindcss": "4.3.3",
+    "tsx": "^4.23.18",
     "typescript": "^5"
   }
 }

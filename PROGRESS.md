@@ -4,9 +4,9 @@ Claude Code reads this file at the start of every session and updates it at the 
 
 ## Now
 
-- **Current module:** F11, frontend check
-- **Status:** F2 to F11 are built and checked by Claude, waiting for the owner to test them
-- **Next step:** owner tests the frontend and approves it, then B1 (MongoDB)
+- **Current module:** B2, connect the public pages
+- **Status:** not started. B1 is tested and approved
+- **Next step:** paste the B2 prompt.
 
 ## Modules
 
@@ -14,19 +14,19 @@ Mark a module done only after I have tested it.
 
 **Frontend**
 - [x] F1 Project setup
-- [ ] F2 Design system
-- [ ] F3 Header with icon menus, footer, WhatsApp button
-- [ ] F4 Homepage, first half
-- [ ] F5 Homepage, second half
-- [ ] F6 Product, feature, industry and solution pages
-- [ ] F7 Other public pages
-- [ ] F8 Contact and demo forms
-- [ ] F9 Chatbot
-- [ ] F10 Admin dashboard screens
-- [ ] F11 Frontend check
+- [x] F2 Design system
+- [x] F3 Header with icon menus, footer, WhatsApp button
+- [x] F4 Homepage, first half
+- [x] F5 Homepage, second half
+- [x] F6 Product, feature, industry and solution pages
+- [x] F7 Other public pages
+- [x] F8 Contact and demo forms
+- [x] F9 Chatbot
+- [x] F10 Admin dashboard screens
+- [x] F11 Frontend check
 
 **Backend**
-- [ ] B1 MongoDB and models
+- [x] B1 MongoDB and models
 - [ ] B2 Connect the public pages
 - [ ] B3 Forms, chatbot leads and email
 - [ ] B4 Admin login
@@ -41,6 +41,12 @@ Newest first. Write what was decided and why.
 
 | Date | Decision | Reason |
 |---|---|---|
+| 2026-12-30 | The database is in the client's own Atlas account from the start (free plan, Mumbai). Cloudinary still moves before launch | The client was present, and nothing has to be moved later |
+| 2026-12-30 | Placeholder team members, placeholder quotes and sample articles are saved as Published | The site looks the same after B2; they are removed in B8 |
+| 2026-12-30 | Made-up admin requests and the media list are not copied to the database | Only real requests and uploads belong there |
+| 2026-12-30 | Indexes are made by `npm run db:seed`, not by the website | The website starts faster; run it again after a model changes |
+| 2026-12-30 | The project lives in `D:\virelto`. The Desktop copy is old and must not be edited | Drive C: is full |
+| 2026-12-30 | Frontend approved, backend started. Build on the owner's Atlas and Cloudinary accounts, move to the client's accounts before launch (changed for Atlas, see above) | Easy to work now, and the client owns the data later |
 | 2026-12-30 | "About us" is its own link in the top menu, before Contact, and no longer inside Company | Asked for; visitors find the team faster |
 | 2026-12-30 | Team section on the About page with cards that turn over, managed from the admin | Asked for |
 | 2026-12-30 | New Services section (Web development, SEO), separate from Solutions | Asked for; not telecom, so it has its own menu |
@@ -64,6 +70,9 @@ Newest first. Write what was decided and why.
 
 Newest first. One line for each change: date, module, what changed.
 
+- 2026-12-30, B1: `backend/` has the connection, 14 models, a seed record and the seed script; content copied to Atlas with `npm run db:seed`. The website still shows the content files until B2
+- 2026-12-30, B1: `next.config.ts` and `tsconfig.json` let the website use `backend/`; `mongoose` and `tsx` installed
+- 2026-12-30, setup: project copied to `D:\virelto`, npm cache moved to `D:\npm-cache`, `package-lock.json` repaired (small helper packages only)
 - 2026-12-30, team: cards show a "View profile" button and lift a little on hover, so visitors see they can be clicked
 - 2026-12-30, header: "About us" link added before Contact, removed from the Company menu
 - 2026-12-30, team: "Meet the team" on `/about` with placeholders, admin screen `/admin/team`; B1 must also add TeamMember and Service models, B7 real photo uploads
@@ -91,7 +100,9 @@ Newest first. One line for each change: date, module, what changed.
 
 ## Known problems
 
-- Drive C: is almost full, so installs and builds can fail
+- Node.js on this computer cannot read the DNS settings; `backend/connect.ts` works around it on Windows only
+- `npm audit` shows one moderate warning in `minimatch`; look at it in B8
+- Drive C: is almost full. The project and npm cache are on D:, but Windows and the browser still need space on C:
 - Lighthouse speed scores were not measured (no disk space to install it)
 - Forms and chatbot do not send or save anything until B3
 - Contact details, social links, integrations and testimonials are placeholders until the client sends them
