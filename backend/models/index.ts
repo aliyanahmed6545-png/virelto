@@ -1,4 +1,3 @@
-export { AdminUser } from "./AdminUser";
 export { Blog } from "./Blog";
 export { DemoRequest } from "./DemoRequest";
 export { Feature } from "./Feature";

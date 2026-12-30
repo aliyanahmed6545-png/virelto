@@ -7,10 +7,12 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
+    "admin:create": "tsx --env-file=.env.local --tsconfig ../backend/tsconfig.json ../backend/create-admin.ts",
     "db:seed": "tsx --env-file=.env.local --tsconfig ../backend/tsconfig.json ../backend/seed.ts"
   },
   "dependencies": {
     "@hookform/resolvers": "^7.0.29",
+    "better-auth": "^1.7.32",
     "lucide-react": "^1.96.0",
     "mongoose": "^9.14.2",
     "motion": "^15.0.3",

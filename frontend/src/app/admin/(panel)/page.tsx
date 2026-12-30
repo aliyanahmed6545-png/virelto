@@ -7,6 +7,7 @@ import { cn } from "@/lib/cn";
 import { getRequests, getSectionRecords } from "@/lib/data/admin";
 import { formatDate } from "@/lib/format-date";
 import type { AdminRequest } from "@/types/admin";
+import { requireAdmin } from "@/lib/auth/session";
 
 export const metadata: Metadata = { title: "Dashboard" };
 
@@ -51,6 +52,7 @@ function RecentList({ title, href, items }: { title: string; href: string; items
 }
 
 export default async function DashboardPage() {
+  await requireAdmin();
   const [requests, products, articles] = await Promise.all([
     getRequests(),
     getSectionRecords("products"),

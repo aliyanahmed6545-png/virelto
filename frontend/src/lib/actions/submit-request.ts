@@ -1,19 +1,16 @@
 "use server";
 
-import { headers } from "next/headers";
 import { after } from "next/server";
-import { isUnderLimit, saveRequest } from "@backend/requests";
+import { countAttempt } from "@backend/rate-limit";
+import { saveRequest } from "@backend/requests";
 import { notifyTeam } from "@/lib/notify";
 import { submissionSchema, type Submission, type SubmitResult } from "@/lib/validation/requests";
+import { visitorAddress } from "@/lib/visitor-address";
 
 /** Nobody fills in a form this fast, but a spam program does. */
 const MIN_FILL_MS = 2500;
-
-/** Vercel writes the visitor's address in these headers itself, so it cannot be faked there. */
-async function visitorAddress(): Promise<string> {
-  const list = await headers();
-  return list.get("x-real-ip") ?? list.get("x-forwarded-for")?.split(",")[0].trim() ?? "unknown";
-}
+/** Requests from one connection in ten minutes. */
+const MAX_REQUESTS = 5;
 
 /**
  * Receives the contact form, the demo form and the chatbot. The browser has checked the data
@@ -27,7 +24,7 @@ export async function submitRequest(submission: Submission): Promise<SubmitResul
   if (trap || filledInMs < MIN_FILL_MS) return "failed";
 
   try {
-    if (!(await isUnderLimit(await visitorAddress()))) return "too-many";
+    if (!(await countAttempt(`request:${await visitorAddress()}`, MAX_REQUESTS))) return "too-many";
     await saveRequest(request, page);
   } catch (error) {
     // Only the kind of error: the full text could contain the visitor's details.

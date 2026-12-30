@@ -4,9 +4,9 @@ Claude Code reads this file at the start of every session and updates it at the 
 
 ## Now
 
-- **Current module:** B3, forms, chatbot leads and email
-- **Status:** B2 and B3 are built and checked, waiting for the owner to say both are tested
-- **Next step:** B4, admin login (roles and login library to be chosen first)
+- **Current module:** B4, admin login
+- **Status:** B2, B3 and B4 are built and checked, waiting for the owner to say they are tested
+- **Next step:** the owner makes the admin with `npm run admin:create`, then B5, manage products, features, solutions and industries
 
 ## Modules
 
@@ -41,6 +41,10 @@ Newest first. Write what was decided and why.
 
 | Date | Decision | Reason |
 |---|---|---|
+| 2026-12-31 | One admin only, no other roles | Chosen by the owner; the simplest and safest |
+| 2026-12-31 | Login with Better Auth. No public sign-up and no public login address, only our own server code can call it | Supports Next.js 16 and MongoDB; less to attack |
+| 2026-12-31 | The admin is made, or replaced after a lost password, with `npm run admin:create` | The password is never in the code or in a chat |
+| 2026-12-31 | A login lasts 12 hours. 5 wrong tries from one connection mean a wait of ten minutes | One login per working day; stops guessing |
 | 2026-12-31 | Requests stopped as spam get the normal "not sent" message | A real visitor must never think a lost message arrived |
 | 2026-12-31 | At most 5 requests in 10 minutes from one connection. The address is stored only as a code and deleted by itself | Stops spam and keeps visitors private |
 | 2026-12-31 | The chatbot saves the request itself; WhatsApp is offered when saving fails | Asked for in B3 |
@@ -77,6 +81,7 @@ Newest first. Write what was decided and why.
 
 Newest first. One line for each change: date, module, what changed.
 
+- 2026-12-31, B4: real login and log out. Every admin page and data function checks the login, and the rule that hid the admin on the live site is gone. `BETTER_AUTH_SECRET` added to `.env.local`; the `AdminUser` model of B1 is replaced by Better Auth's collections
 - 2026-12-31, B3: contact form, demo form and chatbot save to MongoDB (`inquiries`, `demorequests`), with spam checks. After a saved message the form is empty again. Email to the team works when the Resend settings are filled in
 - 2026-12-30, B2: public pages read from MongoDB (published items, in display order). All 76 pages compared: same as before. New error screen for when the header and footer cannot load either
 - 2026-12-30, B2: `backend/` gets Mongoose through `frontend/src/lib/mongoose.ts`, so the website has one copy and one connection
@@ -104,14 +109,14 @@ Newest first. One line for each change: date, module, what changed.
 - [ ] What "VC Dialer" is: a product or a solution (F6)
 - [ ] CRMs they really support, with logos (F7)
 - [ ] Pricing, FAQ, privacy policy and terms pages: wanted or not (F7)
-- [ ] Admin roles (B4)
+- [x] Admin roles (B4): one admin
 - [ ] Services: does the company offer web development and SEO, the full list, and approval of the draft text
 - [ ] Team: photo, name, role, details and links of each person, with their permission
 - [ ] Approval of the website text (before launch)
 
 ## Known problems
 
-- Vercel needs `MONGODB_URI`, and Atlas must allow its addresses, before the first deployment (B8)
+- Vercel needs `MONGODB_URI`, its own `BETTER_AUTH_SECRET` and `SITE_URL`, and Atlas must allow its addresses, before the first deployment (B8)
 - Admin screens list published items only and save nothing until B5
 - Node.js on this computer cannot read the DNS settings; `backend/connect.ts` works around it on Windows only
 - `npm audit` shows one moderate warning in `minimatch`; look at it in B8

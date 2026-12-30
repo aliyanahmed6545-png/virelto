@@ -3,12 +3,7 @@ import { notFound } from "next/navigation";
 import { SectionScreen } from "@/components/admin/SectionScreen";
 import { sections } from "@/lib/admin/sections";
 import { getSectionRecords } from "@/lib/data/admin";
-
-export const dynamicParams = false;
-
-export function generateStaticParams() {
-  return sections.map(({ slug }) => ({ section: slug }));
-}
+import { requireAdmin } from "@/lib/auth/session";
 
 export async function generateMetadata({ params }: PageProps<"/admin/[section]">): Promise<Metadata> {
   const { section } = await params;
@@ -17,6 +12,7 @@ export async function generateMetadata({ params }: PageProps<"/admin/[section]">
 
 /** One page for products, features, solutions, services, industries, integrations, blog, testimonials and team. */
 export default async function SectionPage({ params }: PageProps<"/admin/[section]">) {
+  await requireAdmin();
   const { section } = await params;
   const config = sections.find((item) => item.slug === section);
   if (!config) notFound();

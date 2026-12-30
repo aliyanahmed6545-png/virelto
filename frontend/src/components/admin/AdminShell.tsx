@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { createElement, useEffect, useRef, useState, type ReactNode } from "react";
 import { Badge } from "@/components/ui/Badge";
 import { Logo } from "@/components/ui/Logo";
+import { logout } from "@/lib/actions/login";
 import { adminNav } from "@/lib/admin/sections";
 import { cn } from "@/lib/cn";
 import { getIcon } from "@/lib/icons";
@@ -69,10 +70,12 @@ export function AdminShell({ children }: { children: ReactNode }) {
               );
             })}
           </nav>
-          <Link href="/admin/login" className={cn(row, "mt-auto text-[#dce6ff] hover:bg-white/10")}>
-            <LogOut aria-hidden="true" strokeWidth={1.8} />
-            Log out
-          </Link>
+          <form action={logout} className="mt-auto">
+            <button type="submit" className={cn(row, "w-full text-[#dce6ff] hover:bg-white/10")}>
+              <LogOut aria-hidden="true" strokeWidth={1.8} />
+              Log out
+            </button>
+          </form>
         </aside>
 
         <header className="sticky top-0 z-20 flex min-h-16 items-center gap-3 border-b border-line bg-white px-[clamp(16px,3vw,36px)]">

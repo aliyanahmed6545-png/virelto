@@ -1,20 +1,25 @@
 import { media, requests } from "@/content/admin-samples";
+import { requireAdmin } from "@/lib/auth/session";
 import type { AdminRecord, AdminRequest, MediaFile } from "@/types/admin";
 import { getFeatures, getIndustries, getProducts, getServices, getSolutions } from "./catalog";
 import { getArticles, getIntegrations, getTeam, getTestimonials } from "./site";
 
-// Backend phase: these become MongoDB queries that also check the login (B4 to B7).
+// Every function here checks the login itself, so no page can show this data by mistake.
+// B5 to B7 replace the sample data with MongoDB queries.
 
 export async function getRequests(kind?: AdminRequest["kind"]): Promise<AdminRequest[]> {
+  await requireAdmin();
   return kind ? requests.filter((item) => item.kind === kind) : requests;
 }
 
 export async function getMedia(): Promise<MediaFile[]> {
+  await requireAdmin();
   return media;
 }
 
 /** Turns the items of one section into the simple shape the admin forms use. */
 export async function getSectionRecords(section: string): Promise<AdminRecord[]> {
+  await requireAdmin();
   const toRecords = (items: Record<string, string | string[]>[]): AdminRecord[] =>
     items.map((values, i) => ({
       id: `${section}-${i + 1}`,
