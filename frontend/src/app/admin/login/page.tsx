@@ -1,20 +1,26 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { redirect } from "next/navigation";
+import { AuthCard } from "@/components/admin/AuthCard";
 import { LoginForm } from "@/components/admin/LoginForm";
-import { Logo } from "@/components/ui/Logo";
 import { getAdmin } from "@/lib/auth/session";
 
 export const metadata: Metadata = { title: "Log in" };
 
-export default async function LoginPage() {
+export default async function LoginPage({ searchParams }: PageProps<"/admin/login">) {
   if (await getAdmin()) redirect("/admin");
+  const { changed } = await searchParams;
   return (
-    <main className="grid min-h-dvh place-items-center bg-navy p-5">
-      <div className="w-full max-w-[420px] rounded-panel bg-white p-8 shadow-panel">
-        <Logo className="mx-auto mb-7 w-[210px]" />
-        <h1 className="mb-5 text-[28px]">Admin login</h1>
-        <LoginForm />
-      </div>
-    </main>
+    <AuthCard title="Admin login">
+      {changed && (
+        <p role="status" className="mb-4 rounded-control bg-pale px-4 py-3 font-semibold">
+          Your password is changed. Log in with the new one.
+        </p>
+      )}
+      <LoginForm />
+      <Link href="/admin/forgot-password" className="mt-3 flex min-h-11 items-center justify-center font-bold text-deep underline underline-offset-4">
+        Forgot password?
+      </Link>
+    </AuthCard>
   );
 }

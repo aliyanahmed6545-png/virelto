@@ -4,9 +4,9 @@ Claude Code reads this file at the start of every session and updates it at the 
 
 ## Now
 
-- **Current module:** B4, admin login
-- **Status:** B2, B3 and B4 are built and checked, waiting for the owner to say they are tested
-- **Next step:** the owner makes the admin with `npm run admin:create`, then B5, manage products, features, solutions and industries
+- **Current module:** B5, manage products, features, solutions and industries
+- **Status:** in progress. B2, B3 and B4 (with "Forgot password") are built and checked, waiting for the owner to say they are tested
+- **Next step:** finish B5
 
 ## Modules
 
@@ -41,6 +41,7 @@ Newest first. Write what was decided and why.
 
 | Date | Decision | Reason |
 |---|---|---|
+| 2026-12-31 | "Forgot password?" sends a 6-digit code by email. It works once, for 10 minutes, with 3 tries; a new password ends every open login | Asked for |
 | 2026-12-31 | One admin only, no other roles | Chosen by the owner; the simplest and safest |
 | 2026-12-31 | Login with Better Auth. No public sign-up and no public login address, only our own server code can call it | Supports Next.js 16 and MongoDB; less to attack |
 | 2026-12-31 | The admin is made, or replaced after a lost password, with `npm run admin:create` | The password is never in the code or in a chat |
@@ -81,6 +82,7 @@ Newest first. Write what was decided and why.
 
 Newest first. One line for each change: date, module, what changed.
 
+- 2026-12-31, B4: "Forgot password?" on the login page, new page `/admin/forgot-password`
 - 2026-12-31, B4: real login and log out. Every admin page and data function checks the login, and the rule that hid the admin on the live site is gone. `BETTER_AUTH_SECRET` added to `.env.local`; the `AdminUser` model of B1 is replaced by Better Auth's collections
 - 2026-12-31, B3: contact form, demo form and chatbot save to MongoDB (`inquiries`, `demorequests`), with spam checks. After a saved message the form is empty again. Email to the team works when the Resend settings are filled in
 - 2026-12-30, B2: public pages read from MongoDB (published items, in display order). All 76 pages compared: same as before. New error screen for when the header and footer cannot load either
@@ -122,7 +124,8 @@ Newest first. One line for each change: date, module, what changed.
 - `npm audit` shows one moderate warning in `minimatch`; look at it in B8
 - Drive C: is almost full. The project and npm cache are on D:, but Windows and the browser still need space on C:
 - Lighthouse speed scores were not measured (no disk space to install it)
-- Email notifications are off until `RESEND_API_KEY` and `NOTIFY_EMAIL` are in `frontend/.env.local`; tested with a fake email server only
+- Email notifications for new requests are off until `NOTIFY_EMAIL` is in `frontend/.env.local`. All email was tested with a fake email server only
+- Without a confirmed domain, Resend delivers only to the address of the Resend account. That is enough for the password code now; confirm the domain in B8
 - New requests are visible in Atlas only; the admin still shows made-up ones until B6
 - The forms collect personal data and there is no privacy policy page yet
 - Contact details, social links, integrations and testimonials are placeholders until the client sends them

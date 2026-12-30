@@ -5,6 +5,7 @@ import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { clearAttempts, countAttempt } from "@backend/rate-limit";
 import { getAuth } from "@/lib/auth/session";
+import { sameTime } from "@/lib/same-time";
 import { loginSchema } from "@/lib/validation/login";
 import { visitorAddress } from "@/lib/visitor-address";
 
@@ -18,16 +19,13 @@ const WRONG = "The email or the password is not correct.";
 const TOO_MANY = "Too many tries. Please wait ten minutes and try again.";
 const UNAVAILABLE = "Login is not possible right now. Please try again in a moment.";
 
-/** Every failed login takes this long. A faster answer for unknown emails would give them away. */
-const FAILED_LOGIN_MS = 1200;
-
 export async function login(_: LoginState, form: FormData): Promise<LoginState> {
   const started = Date.now();
   const typed = form.get("email");
   const fail = (error: string): LoginState => ({ error, email: typeof typed === "string" ? typed.slice(0, 200) : "" });
 
   const wrong = async () => {
-    await new Promise((resolve) => setTimeout(resolve, FAILED_LOGIN_MS - (Date.now() - started)));
+    await sameTime(started);
     return fail(WRONG);
   };
 

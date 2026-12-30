@@ -2,12 +2,26 @@ import "server-only";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { cache } from "react";
+import { sendEmail } from "@/lib/email";
 import { createAuth } from "./config";
+
+const sendResetCode = (email: string, code: string) =>
+  sendEmail({
+    to: email,
+    subject: `${code} is your VIRELTO admin code`,
+    text: [
+      `Your code is ${code}. It works once, for 10 minutes.`,
+      "",
+      "Type it on the \"Forgot password\" page to choose a new password.",
+      "Nobody from VIRELTO will ever ask you for this code.",
+      "If you did not ask for it, you can ignore this email. Your password stays the same.",
+    ].join("\n"),
+  });
 
 let auth: ReturnType<typeof createAuth> | undefined;
 
 export function getAuth() {
-  auth ??= createAuth().catch((error: unknown) => {
+  auth ??= createAuth({ sendResetCode }).catch((error: unknown) => {
     auth = undefined; // Let the next call try again.
     throw error;
   });
