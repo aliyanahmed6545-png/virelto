@@ -17,6 +17,6 @@ Run every command inside `frontend/`:
 npm run db:seed
 ```
 
-It is safe to run again. It adds only what it has never added before, so edits, new slugs and deleted items stay as they are.
+Examples start as drafts. It is safe to run again. It adds only what it has never added before, so edits, new slugs and deleted items stay as they are.
 
 The database address is `MONGODB_URI` in `frontend/.env.local`. That file is never committed.

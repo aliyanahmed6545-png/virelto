@@ -1,4 +1,5 @@
 import { Container } from "@/components/ui/Container";
+import { EmptyState } from "@/components/ui/EmptyState";
 import { PageHeader } from "@/components/website/PageHeader";
 import { TestimonialCard } from "@/components/website/TestimonialCard";
 import { getTestimonials, getTexts } from "@/lib/data/site";
@@ -15,7 +16,10 @@ export default async function TestimonialsPage() {
       <PageHeader icon="testimonials" name="Client stories" title={texts.testimonialsTitle} text={texts.testimonialsText} />
       <section className="band pt-[clamp(24px,3vw,44px)]!">
         <Container>
-          {testimonials.every((item) => item.placeholder) && (
+          {testimonials.length === 0 && (
+            <EmptyState icon="testimonials" title="No client stories yet" text="New stories will appear here." />
+          )}
+          {testimonials.some((item) => item.placeholder) && testimonials.every((item) => item.placeholder) && (
             <p className="mb-8 max-w-[60ch] text-[17px] text-muted">
               Real quotes, names and logos go here once VIRELTO&apos;s clients agree to them.
             </p>

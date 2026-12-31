@@ -38,7 +38,9 @@ async function seedList(modelName: string, items: Item[], done: Set<string>) {
     items.map((item, i) => {
       const { id, ...values } = { id: "", ...item };
       const key = "slug" in item ? item.slug : id;
-      return addOnce(modelName, key, idFor(`${modelName}:${key}`), { ...values, order: i + 1, status: "Published" }, done);
+      // Examples start hidden, so a new database never shows them to visitors.
+      const example = ("isSample" in item && item.isSample) || ("placeholder" in item && item.placeholder);
+      return addOnce(modelName, key, idFor(`${modelName}:${key}`), { ...values, order: i + 1, status: example ? "Draft" : "Published" }, done);
     }),
   );
   report(modelName, results);

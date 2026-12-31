@@ -4,9 +4,9 @@ Claude Code reads this file at the start of every session and updates it at the 
 
 ## Now
 
-- **Current module:** B7, blog, testimonials, integrations, team, media, settings and page texts
-- **Status:** B2 to B7 are built and checked, waiting for the owner to say they are tested
-- **Next step:** the owner tests B7 with one real picture, then B8, security review and launch
+- **Current module:** B8, final review and launch
+- **Status:** review, automated tests, checklist and client guide are finished. Nothing is deployed yet. B2 to B8 wait for the owner to say they are tested
+- **Next step:** the owner follows `LAUNCH-CHECKLIST.md`; after the first deployment the live site is tested again
 
 ## Modules
 
@@ -41,6 +41,10 @@ Newest first. Write what was decided and why.
 
 | Date | Decision | Reason |
 |---|---|---|
+| 2026-12-31 | Examples (articles, quotes, team) are drafts, not deleted. A new database starts the same way | Visitors never see them, and the client can still use them as a pattern |
+| 2026-12-31 | Security headers without a code for each page view, so small scripts inside the page are allowed | A code for each view would make every page slow, because no page could be stored |
+| 2026-12-31 | `npm test` uses its own database, made for the test and deleted after it | A test can never change real content or send an email |
+| 2026-12-31 | The server runs in Mumbai (`frontend/vercel.json`) | The database is there |
 | 2026-12-31 | The GitHub repository is public. Security notes are in `PRIVATE-NOTES.md`, which git ignores | Chosen by the owner |
 | 2026-12-31 | Pictures go straight from the browser to Cloudinary, with a permission for one file from our server. The server then asks Cloudinary for the real type and size | Large files never pass through our server, and nobody else can upload |
 | 2026-12-31 | JPG, PNG and WebP up to 10 MB. No SVG | An SVG file can contain code |
@@ -96,6 +100,12 @@ Newest first. Write what was decided and why.
 
 Newest first. One line for each change: date, module, what changed.
 
+- 2026-12-31, B8: `npm test` checks login, permissions, forms and security headers (18 tests). Run `npm run build` first
+- 2026-12-31, B8: the ten minutes for too many tries start at the first try. Before, they followed the clock, so 10 quick tries were possible around a full ten minutes
+- 2026-12-31, B8: security headers on every page; uploads and pictures work only with Cloudinary
+- 2026-12-31, B8: sample articles, quotes and team members are hidden. Client stories and Blog say that they are empty
+- 2026-12-31, B8: the buttons for pictures in the admin have a better name for voice control; the homepage picture loads first
+- 2026-12-31, B8: `LAUNCH-CHECKLIST.md` and `docs/VIRELTO-admin-guide.pdf` (made from `docs/admin-guide.html`)
 - 2026-12-31, B7: integrations, blog, testimonials and team are saved in the database. New article editor, tags and search engine texts. `npm run db:seed` changed the three sample articles to the new text format
 - 2026-12-31, B7: picture library with Cloudinary, and a window to choose a picture in every form
 - 2026-12-31, B7: settings are saved; new admin screen "Page texts" for the homepage, About page, other pages and chatbot. The badge "Sample data" is gone from the admin
@@ -142,14 +152,14 @@ Newest first. One line for each change: date, module, what changed.
 
 ## Known problems
 
-- **Before launch (B8), do not skip:** the steps in `PRIVATE-NOTES.md`, a file that is only on the owner's computer
-- Vercel needs `MONGODB_URI`, its own `BETTER_AUTH_SECRET`, `SITE_URL` and the three `CLOUDINARY` keys, and Atlas must allow its addresses, before the first deployment (B8)
+- **Before launch, do not skip:** the steps in `PRIVATE-NOTES.md`, a file that is only on the owner's computer
+- Placeholders that visitors can still see are listed in part 9 of `LAUNCH-CHECKLIST.md`
 - The menu questions of the chatbot, the drawings and the labels of buttons and form fields are still in the code
 - Node.js on this computer cannot read the DNS settings; `backend/connect.ts` works around it on Windows only
-- `npm audit` shows one moderate warning in `minimatch`; look at it in B8
+- The build needs about 1.5 GB of free memory on this computer. If it stops without a clear message, close some browser tabs and run it again
 - Drive C: is almost full. The project and npm cache are on D:, but Windows and the browser still need space on C:
-- Lighthouse speed scores were not measured (no disk space to install it)
+- Speed on a slow phone is 79 to 91 of 100 in Lighthouse (computer: 100), measured on the owner's computer. Measure again on the live site
 - Email notifications for new requests are off until `NOTIFY_EMAIL` is in `frontend/.env.local`. All email was tested with a fake email server only
-- Without a confirmed domain, Resend delivers only to the address of the Resend account. That is enough for the password code now; confirm the domain in B8
+- Without a confirmed domain, Resend delivers only to the address of the Resend account. That is enough for the password code now; confirm the domain before launch
 - The forms collect personal data and there is no privacy policy page yet
 - Contact details, social links, integrations and testimonials are placeholders until the client sends them

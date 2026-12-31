@@ -19,6 +19,7 @@ export async function Hero() {
           alt={picture.alt}
           fill
           preload
+          fetchPriority="high"
           sizes="(max-width: 760px) 100vw, 73vw"
           className="animate-zoom-slow object-cover object-[60%_30%] max-[760px]:object-[52%_20%]"
         />

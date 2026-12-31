@@ -20,6 +20,8 @@ export function ImageField({ id, label, value, onChange }: ImageFieldProps) {
   const buttonRef = useRef<HTMLButtonElement>(null);
   const [choosing, setChoosing] = useState(false);
 
+  const action = value ? "Change picture" : "Choose picture";
+
   const close = () => {
     setChoosing(false);
     buttonRef.current?.focus();
@@ -32,8 +34,8 @@ export function ImageField({ id, label, value, onChange }: ImageFieldProps) {
           <Image src={value} alt="The chosen picture" fill sizes="200px" className="object-contain" />
         </span>
       )}
-      <Button ref={buttonRef} id={id} variant="outline" className="text-deep" aria-label={`Choose a picture: ${label}`} aria-describedby={`${id}-error`} onClick={() => setChoosing(true)}>
-        <Images aria-hidden="true" /> {value ? "Change picture" : "Choose picture"}
+      <Button ref={buttonRef} id={id} variant="outline" className="text-deep" aria-label={`${action}: ${label}`} aria-describedby={`${id}-error`} onClick={() => setChoosing(true)}>
+        <Images aria-hidden="true" /> {action}
       </Button>
       {value && (
         <ActionButton danger aria-label={`Remove picture: ${label}`} onClick={() => { onChange(""); buttonRef.current?.focus(); }}>

@@ -2,7 +2,7 @@ import { Schema } from "@/lib/mongoose";
 import { defineModel } from "./shared";
 
 interface RateLimitFields {
-  /** A coded visitor address and a time window. The real address is not kept. */
+  /** A coded visitor address. The real address is not kept. */
   _id: string;
   count: number;
   expiresAt: Date;

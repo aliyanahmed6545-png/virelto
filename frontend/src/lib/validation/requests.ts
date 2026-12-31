@@ -2,6 +2,9 @@ import { z } from "zod";
 
 // The browser and the server use the same rules.
 
+// Our security headers do not allow code made while the page runs, so Zod must not try it.
+z.config({ jitless: true });
+
 const text = (max: number) => z.string().trim().max(max, `Use ${max} characters or fewer.`);
 const required = (message: string, max: number) =>
   z.string().trim().min(1, message).max(max, `Use ${max} characters or fewer.`);
