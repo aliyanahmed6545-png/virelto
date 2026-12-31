@@ -5,8 +5,27 @@ Claude Code reads this file at the start of every session and updates it at the 
 ## Now
 
 - **Current module:** B8, final review and launch
-- **Status:** review, automated tests, checklist and client guide are finished. Nothing is deployed yet. B2 to B8 wait for the owner to say they are tested
-- **Next step:** the owner follows `LAUNCH-CHECKLIST.md`; after the first deployment the live site is tested again
+- **Status:** live since 2026-12-31 at https://vireltotelecomsolutions.com (Vercel, branch `main`). Pages, https and admin protection were tested on the live site
+- **Next step:** paused by the owner on 2026-12-31. Go on with "Work that is left" below, from the top
+
+## Work that is left
+
+Done: Vercel, domain, https, `www` forwarding, Google Search Console (domain verified, sitemap read, 56 pages). Do the rest in this order.
+
+- [ ] **Homepage canonical tag.** Small code change by Claude. It changes the live site, so it waits for the owner's yes
+- [ ] **Resend domain.** On 2026-12-31 its records were not in the DNS yet
+  1. resend.com, Domains, Add Domain: `vireltotelecomsolutions.com`
+  2. Copy the records it shows to Hostinger (Domains, DNS). Keep the old records. The domain has `v=spf1 -all` and DMARC `p=reject`, so email is refused until the Resend records are right
+  3. When Resend says "Verified": in Vercel, Environment Variables, set `EMAIL_FROM` (example: `VIRELTO <website@vireltotelecomsolutions.com>`) and check `NOTIFY_EMAIL`, then deploy again
+  4. Send one request and try "Forgot password?" to see that both emails arrive
+- [ ] **Owner tests the live site:** admin login, contact form, demo form, chatbot, one change in the admin. Then delete the test requests
+- [ ] **Owner says if B2 to B8 are tested**, then they are ticked below
+- [ ] **Google:** search `site:vireltotelecomsolutions.com` from 2027-01-03. If it is still empty on 2027-01-07, open Search Console, Pages, and read the reason. Do not send the sitemap again
+- [ ] **Search Console:** add the client as Owner (Settings, Users and permissions). It is in the owner's Google account now
+- [ ] **Vercel Pro** plan
+- [ ] **Cloudinary:** move to the client's own account before many pictures are uploaded
+- [ ] **Client's answers:** see "Waiting for the client"
+- [ ] The last steps in `PRIVATE-NOTES.md`
 
 ## Modules
 
@@ -41,6 +60,7 @@ Newest first. Write what was decided and why.
 
 | Date | Decision | Reason |
 |---|---|---|
+| 2026-12-31 | The main address is without www. Code changes go to `backend` first and to `main` only after a test | Every push to `main` changes the live website by itself |
 | 2026-12-31 | Examples (articles, quotes, team) are drafts, not deleted. A new database starts the same way | Visitors never see them, and the client can still use them as a pattern |
 | 2026-12-31 | Security headers without a code for each page view, so small scripts inside the page are allowed | A code for each view would make every page slow, because no page could be stored |
 | 2026-12-31 | `npm test` uses its own database, made for the test and deleted after it | A test can never change real content or send an email |
@@ -100,6 +120,7 @@ Newest first. Write what was decided and why.
 
 Newest first. One line for each change: date, module, what changed.
 
+- 2026-12-31, B8: deployed on Vercel, domain connected through Hostinger DNS. `www` forwards to the address without www (308). Google Search Console: domain verified, sitemap read (56 pages)
 - 2026-12-31, B8: `npm test` checks login, permissions, forms and security headers (18 tests). Run `npm run build` first
 - 2026-12-31, B8: the ten minutes for too many tries start at the first try. Before, they followed the clock, so 10 quick tries were possible around a full ten minutes
 - 2026-12-31, B8: security headers on every page; uploads and pictures work only with Cloudinary
@@ -141,18 +162,22 @@ Newest first. One line for each change: date, module, what changed.
 
 ## Waiting for the client
 
-- [ ] WhatsApp number, phone, email, address, social links (needed in F3)
+- [x] WhatsApp number, phone, email and address: filled in on the live site
+- [ ] Social links
 - [ ] What "VC Dialer" is: a product or a solution (F6)
 - [ ] CRMs they really support, with logos (F7)
 - [ ] Pricing, FAQ, privacy policy and terms pages: wanted or not (F7)
 - [x] Admin roles (B4): one admin
 - [ ] Services: does the company offer web development and SEO, the full list, and approval of the draft text
 - [ ] Team: photo, name, role, details and links of each person, with their permission
-- [ ] Approval of the website text (before launch)
+- [ ] Approval of the website text
+- [ ] The name: Google also shows "VIRELTO LTD" (UK) and "Virelto Solutions". Are they the client's? If not, always use the full name and check for a trademark
 
 ## Known problems
 
-- **Before launch, do not skip:** the steps in `PRIVATE-NOTES.md`, a file that is only on the owner's computer
+- The homepage has no canonical tag (the line that tells Google the main address); the other pages have one
+- The website is on the free Vercel plan, which is for non-commercial use only. Move to Pro
+- **Do not skip:** the steps in `PRIVATE-NOTES.md`, a file that is only on the owner's computer
 - Placeholders that visitors can still see are listed in part 9 of `LAUNCH-CHECKLIST.md`
 - The menu questions of the chatbot, the drawings and the labels of buttons and form fields are still in the code
 - Node.js on this computer cannot read the DNS settings; `backend/connect.ts` works around it on Windows only
@@ -162,4 +187,4 @@ Newest first. One line for each change: date, module, what changed.
 - Email notifications for new requests are off until `NOTIFY_EMAIL` is in `frontend/.env.local`. All email was tested with a fake email server only
 - Without a confirmed domain, Resend delivers only to the address of the Resend account. That is enough for the password code now; confirm the domain before launch
 - The forms collect personal data and there is no privacy policy page yet
-- Contact details, social links, integrations and testimonials are placeholders until the client sends them
+- Social links and integrations are placeholders, and there are no testimonials, articles or team members yet, until the client sends them

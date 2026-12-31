@@ -7,7 +7,7 @@ Do the steps in this order. Never write a password or a key in this file or in a
 - [ ] Do every step in `PRIVATE-NOTES.md` (only on the owner's computer).
 - [ ] Keep a safe copy of `frontend/.env.local`, for example in a password manager. It is not on GitHub.
 - [ ] Look at every page once and let the client approve the text.
-- [ ] Merge the branch `backend` into `main`. Vercel publishes `main`.
+- [x] Merge the branch `backend` into `main`. Vercel publishes `main`.
 
 ## 2. MongoDB Atlas
 
@@ -17,8 +17,8 @@ Do the steps in this order. Never write a password or a key in this file or in a
 ## 3. Vercel
 
 - [ ] Choose the plan. The free Hobby plan is only for personal, non-commercial use. A company website needs **Pro**.
-- [ ] Import the GitHub repository. **Root Directory: `frontend`**. Keep "Include source files outside of the Root Directory" switched on, because the website uses `backend/`.
-- [ ] Framework: Next.js. The other build settings stay as they are. The server runs in Mumbai, near the database (`frontend/vercel.json`).
+- [x] Import the GitHub repository. **Root Directory: `frontend`**. Keep "Include source files outside of the Root Directory" switched on, because the website uses `backend/`.
+- [x] Framework: Next.js. The other build settings stay as they are. The server runs in Mumbai, near the database (`frontend/vercel.json`).
 - [ ] Add the environment variables below for **Production**, then deploy.
 
 | Name | Value |
@@ -50,9 +50,9 @@ A changed variable works only after a new deployment.
 
 ## 6. The client's domain
 
-- [ ] In Vercel: Project, Settings, Domains, add the domain. Copy the DNS records that Vercel shows to the company where the domain was bought.
-- [ ] Choose one main address (with or without `www`). Vercel forwards the other one.
-- [ ] Put the same address in `SITE_URL` and deploy again.
+- [x] In Vercel: Project, Settings, Domains, add the domain. Copy the DNS records that Vercel shows to the company where the domain was bought.
+- [x] Choose one main address (with or without `www`). Vercel forwards the other one. Chosen: without `www`.
+- [x] Put the same address in `SITE_URL` and deploy again.
 
 ## 7. Admin
 
@@ -67,7 +67,7 @@ A changed variable works only after a new deployment.
 - [ ] The WhatsApp button opens the right number.
 - [ ] Change a text in the admin and see it on the website. Upload one picture and delete it.
 - [ ] Delete the test requests.
-- [ ] `/sitemap.xml` and `/robots.txt` show the real address. Add the sitemap in Google Search Console.
+- [x] `/sitemap.xml` and `/robots.txt` show the real address. Add the sitemap in Google Search Console.
 
 If something is wrong after a deployment: Vercel, Deployments, "Instant Rollback" brings back the version before it.
 
@@ -75,8 +75,8 @@ If something is wrong after a deployment: Vercel, Deployments, "Instant Rollback
 
 Visitors can see these:
 
-- [ ] Phone and email: "Company number to be added", "Company email to be added". Address and social links are hidden until they are filled in. (Admin, Settings)
-- [ ] About page: the note "Draft text: company facts to be confirmed by VIRELTO". It goes away when the texts are saved. (Admin, Page texts)
+- [ ] Social links: "Social links to be added" on the contact page. Phone, email, address and WhatsApp are filled in. (Admin, Settings)
+- [x] About page: the note "Draft text: company facts to be confirmed by VIRELTO". It goes away when the texts are saved. (Admin, Page texts)
 - [ ] Integrations: "The list is being confirmed". (Admin, Integrations)
 - [ ] Client stories and Blog are empty and say so. The homepage hides these two parts.
 
