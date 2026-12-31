@@ -4,9 +4,9 @@ Claude Code reads this file at the start of every session and updates it at the 
 
 ## Now
 
-- **Current module:** B6, manage inquiries and demo requests
-- **Status:** B2 to B6 are built and checked, waiting for the owner to say they are tested
-- **Next step:** the owner tests B6, then B7, blog, testimonials, integrations, media and settings
+- **Current module:** B7, blog, testimonials, integrations, team, media, settings and page texts
+- **Status:** B2 to B7 are built and checked, waiting for the owner to say they are tested
+- **Next step:** the owner tests B7 with one real picture, then B8, security review and launch
 
 ## Modules
 
@@ -41,6 +41,12 @@ Newest first. Write what was decided and why.
 
 | Date | Decision | Reason |
 |---|---|---|
+| 2026-12-31 | Pictures go straight from the browser to Cloudinary, with a permission for one file from our server. The server then asks Cloudinary for the real type and size | Large files never pass through our server, and nobody else can upload |
+| 2026-12-31 | JPG, PNG and WebP up to 10 MB. No SVG | An SVG file can contain code |
+| 2026-12-31 | Forms accept only pictures from the library. Deleting a used picture shows where it is used, then the standard look comes back there | No broken pictures on the website |
+| 2026-12-31 | Standard page texts are in `content/site-texts.ts`; the database has only the forms that were saved | The site looked the same after B7, and nothing had to be copied |
+| 2026-12-31 | Articles are stored as simple HTML, cleaned when saved and again when shown. Pictures inside the text are not possible, only a cover | Safe and simple to write |
+| 2026-12-31 | Quotes, team members and articles have the choice "Real or example" | An example can never look real by accident |
 | 2026-12-31 | Admin dates use Pakistan time (`src/lib/office-time.ts`). | The client's office is in Pakistan, and the live server uses another clock |
 | 2026-12-31 | The record of changes keeps no visitor details, so the line "Deleted a demo request" can stay after a delete | Privacy |
 | 2026-12-31 | Private notes are one text for each request. The record says that they changed, not the old text | Simple to use |
@@ -89,6 +95,13 @@ Newest first. Write what was decided and why.
 
 Newest first. One line for each change: date, module, what changed.
 
+- 2026-12-31, B7: integrations, blog, testimonials and team are saved in the database. New article editor, tags and search engine texts. `npm run db:seed` changed the three sample articles to the new text format
+- 2026-12-31, B7: picture library with Cloudinary, and a window to choose a picture in every form
+- 2026-12-31, B7: settings are saved; new admin screen "Page texts" for the homepage, About page, other pages and chatbot. The badge "Sample data" is gone from the admin
+- 2026-12-31, login: eye button to show or hide the password, on the login page and for a new password (asked for)
+- 2026-12-31, B7: Cloudinary is connected. A real test picture was uploaded, shown and deleted again
+- 2026-12-31, B7: the WhatsApp number is shown as text in the footer and the contact section, when it is filled in (asked for)
+- 2026-12-31, B7: footer shows phone and email when they are filled in, and the year counts by itself; sections without testimonials or articles are hidden on the homepage
 - 2026-12-31, B6: real inquiries and demo requests in the admin: search, filters, status, private notes, archive, delete, reply buttons, CSV export and a record of changes. The dashboard shows real numbers; new part "Latest changes to requests"
 - 2026-12-31, B5 repairs: admin buttons stay locked until the new list is on the screen (a quick click could put old values back), and public pages refresh a second time 3 seconds after a save (a page could stay old for 5 minutes)
 - 2026-12-31, B5: products, features, solutions, services and industries are managed in the admin: add, edit, delete, publish, order. Public pages show a change at once. "Eleven products" in the texts now counts by itself
@@ -128,8 +141,8 @@ Newest first. One line for each change: date, module, what changed.
 
 ## Known problems
 
-- Vercel needs `MONGODB_URI`, its own `BETTER_AUTH_SECRET` and `SITE_URL`, and Atlas must allow its addresses, before the first deployment (B8)
-- Integrations, blog, testimonials, team, media and settings in the admin are still samples until B7
+- Vercel needs `MONGODB_URI`, its own `BETTER_AUTH_SECRET`, `SITE_URL` and the three `CLOUDINARY` keys, and Atlas must allow its addresses, before the first deployment (B8)
+- The menu questions of the chatbot, the drawings and the labels of buttons and form fields are still in the code
 - Node.js on this computer cannot read the DNS settings; `backend/connect.ts` works around it on Windows only
 - `npm audit` shows one moderate warning in `minimatch`; look at it in B8
 - Drive C: is almost full. The project and npm cache are on D:, but Windows and the browser still need space on C:

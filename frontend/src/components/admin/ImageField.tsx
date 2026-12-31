@@ -1,33 +1,54 @@
 "use client";
 
-import { useState, type ComponentProps } from "react";
-import { Input } from "@/components/ui/Fields";
+import { Images } from "lucide-react";
+import Image from "next/image";
+import { useRef, useState } from "react";
+import { Button } from "@/components/ui/Button";
+import { ActionButton } from "./ActionButton";
+import { PicturePicker } from "./PicturePicker";
 
-interface ImageFieldProps extends Omit<ComponentProps<"input">, "value" | "onChange"> {
+interface ImageFieldProps {
+  id: string;
+  label: string;
+  /** The address of the picture, or an empty text. */
   value: string;
-  onChange: (name: string) => void;
+  onChange: (src: string) => void;
 }
 
-/** Chooses a picture and shows its name. Uploading to Cloudinary comes in B7. */
-export function ImageField({ value, onChange, ...rest }: ImageFieldProps) {
-  const [note, setNote] = useState("");
+/** Shows the chosen picture, with buttons to choose another one or to take it away. */
+export function ImageField({ id, label, value, onChange }: ImageFieldProps) {
+  const buttonRef = useRef<HTMLButtonElement>(null);
+  const [choosing, setChoosing] = useState(false);
+
+  const close = () => {
+    setChoosing(false);
+    buttonRef.current?.focus();
+  };
+
   return (
-    <>
-      <Input
-        {...rest}
-        type="file"
-        accept="image/png,image/jpeg,image/webp"
-        onChange={(event) => {
-          const file = event.target.files?.[0];
-          if (!file) return;
-          onChange(file.name);
-          setNote("Chosen, but not uploaded. Uploads start in module B7.");
-        }}
-      />
-      <p className="mt-1 text-sm text-muted">
-        {value ? `Now: ${value}. ` : "No picture yet. "}
-        {note}
-      </p>
-    </>
+    <div className="flex flex-wrap items-center gap-4">
+      {value && (
+        <span className="relative block h-[100px] w-[150px] overflow-hidden rounded-card border border-line bg-pale">
+          <Image src={value} alt="The chosen picture" fill sizes="200px" className="object-contain" />
+        </span>
+      )}
+      <Button ref={buttonRef} id={id} variant="outline" className="text-deep" aria-label={`Choose a picture: ${label}`} aria-describedby={`${id}-error`} onClick={() => setChoosing(true)}>
+        <Images aria-hidden="true" /> {value ? "Change picture" : "Choose picture"}
+      </Button>
+      {value && (
+        <ActionButton danger aria-label={`Remove picture: ${label}`} onClick={() => { onChange(""); buttonRef.current?.focus(); }}>
+          Remove
+        </ActionButton>
+      )}
+      {choosing && (
+        <PicturePicker
+          onClose={close}
+          onChoose={(src) => {
+            onChange(src);
+            close();
+          }}
+        />
+      )}
+    </div>
   );
 }

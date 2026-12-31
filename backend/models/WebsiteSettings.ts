@@ -1,13 +1,11 @@
 import { Schema } from "@/lib/mongoose";
-import type { AboutContent, SiteSettings } from "@/types/content";
+import type { SiteSettings, StoredTexts } from "@/types/content";
 import { defineModel, optionalText, requiredText, withDates } from "./shared";
 
 interface WebsiteSettingsFields extends SiteSettings {
   _id: string;
-  logo: string;
-  seoTitle: string;
-  seoDescription: string;
-  about: AboutContent;
+  /** Only the texts that the admin has saved. The others come from content/site-texts.ts. */
+  texts?: StoredTexts;
 }
 
 /** The website has one settings document, and this is always its id. */
@@ -26,12 +24,8 @@ const schema = new Schema<WebsiteSettingsFields>(
     social: [{ _id: false, name: requiredText, url: requiredText }],
     seoTitle: optionalText,
     seoDescription: optionalText,
-    about: {
-      intro: optionalText,
-      mission: optionalText,
-      vision: optionalText,
-      values: [{ _id: false, icon: requiredText, title: requiredText, text: requiredText }],
-    },
+    seoImage: optionalText,
+    texts: Schema.Types.Mixed,
   },
   withDates,
 );

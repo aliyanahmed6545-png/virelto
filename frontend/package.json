@@ -12,6 +12,10 @@
   },
   "dependencies": {
     "@hookform/resolvers": "^7.0.29",
+    "@tiptap/core": "^3.35.3",
+    "@tiptap/pm": "^3.35.3",
+    "@tiptap/react": "^3.35.3",
+    "@tiptap/starter-kit": "^3.35.3",
     "better-auth": "^1.7.32",
     "lucide-react": "^1.96.0",
     "mongoose": "^9.14.2",
@@ -21,6 +25,7 @@
     "react-dom": "19.3.1",
     "react-hook-form": "^7.94.0",
     "resend": "^6.51.2",
+    "sanitize-html": "^2.19.0",
     "zod": "^4.6.7"
   },
   "devDependencies": {
@@ -28,6 +33,7 @@
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "@types/sanitize-html": "^2.16.2",
     "eslint": "^10",
     "eslint-config-next": "16.5.3",
     "tailwindcss": "4.3.3",

@@ -8,13 +8,15 @@ import { KeypadSection } from "@/components/website/home/KeypadSection";
 import { SolutionsRow } from "@/components/website/home/SolutionsRow";
 import { TestimonialsSection } from "@/components/website/home/TestimonialsSection";
 import { WhyVirelto } from "@/components/website/home/WhyVirelto";
+import { getArticles, getTexts } from "@/lib/data/site";
 import { SimulationSection } from "@/components/website/simulation/SimulationSection";
 
-export default function HomePage() {
+export default async function HomePage() {
+  const [{ simulationTitle }, articles] = await Promise.all([getTexts("home"), getArticles()]);
   return (
     <>
       <Hero />
-      <SimulationSection />
+      <SimulationSection title={simulationTitle} />
       <SolutionsRow />
       <KeypadSection />
       <WhyVirelto />
@@ -23,7 +25,7 @@ export default function HomePage() {
       <CrmSection />
       <TestimonialsSection />
       <BlogSection />
-      <ContactSection above="#E7EFFF" />
+      <ContactSection above={articles.length ? "#E7EFFF" : "#fff"} />
     </>
   );
 }

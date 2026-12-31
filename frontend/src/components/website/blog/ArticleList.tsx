@@ -2,10 +2,9 @@
 
 import { useState } from "react";
 import { cn } from "@/lib/cn";
-import type { Article } from "@/types/content";
-import { ArticleCard } from "./ArticleCard";
+import { ArticleCard, type ArticleSummary } from "./ArticleCard";
 
-export function ArticleList({ articles }: { articles: Article[] }) {
+export function ArticleList({ articles }: { articles: ArticleSummary[] }) {
   const [category, setCategory] = useState("All");
   const categories = ["All", ...new Set(articles.map((article) => article.category))];
 

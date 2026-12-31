@@ -1,3 +1,5 @@
+import type { siteTexts } from "@/content/site-texts";
+
 export type Tone = "good" | "attention" | "stopped";
 
 export interface Message {
@@ -92,6 +94,8 @@ export interface Testimonial {
   quote: string;
   name: string;
   role: string;
+  /** Address of the picture, or empty. */
+  photo: string;
   placeholder: boolean;
 }
 
@@ -110,30 +114,36 @@ export interface TeamMember {
   placeholder: boolean;
 }
 
-export type BlogCover = "routes" | "lists" | "caller-id";
+/** The drawings an article can show in place of a photo. */
+export const BLOG_DRAWINGS = ["routes", "lists", "caller-id"] as const;
 
 export interface Article {
   slug: string;
   title: string;
   excerpt: string;
   category: string;
-  cover: BlogCover;
+  tags: string[];
+  /** The name of a drawing, or the address of an uploaded picture. */
+  cover: string;
   author: string;
   date: string;
-  body: { heading?: string; text: string }[];
+  /** HTML with only the few tags that lib/clean-html.ts allows. */
+  body: string;
+  /** For search engines. Empty means: use the title and the short summary. */
+  seoTitle: string;
+  seoDescription: string;
   isSample: boolean;
 }
 
-/** The text of the About page. */
-export interface AboutContent {
-  intro: string;
-  mission: string;
-  vision: string;
-  values: { icon: string; title: string; text: string }[];
-}
+/** The texts that the admin can change, one group for each form. */
+export type SiteTexts = typeof siteTexts;
+export type TextGroup = keyof SiteTexts;
+export type StoredTexts = { [Group in TextGroup]?: Partial<SiteTexts[Group]> };
 
 export interface SiteSettings {
   companyName: string;
+  /** Address of an uploaded logo. Empty shows the drawn VIRELTO logo. */
+  logo: string;
   footerText: string;
   /** Country code first, digits only. Empty until the client sends it. */
   whatsapp: string;
@@ -141,4 +151,8 @@ export interface SiteSettings {
   email: string;
   address: string;
   social: { name: string; url: string }[];
+  /** Title, description and sharing picture of the homepage. */
+  seoTitle: string;
+  seoDescription: string;
+  seoImage: string;
 }

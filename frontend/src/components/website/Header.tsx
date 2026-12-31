@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { Logo } from "@/components/ui/Logo";
+import { BrandLogo } from "@/components/ui/BrandLogo";
 import { cn } from "@/lib/cn";
 import type { MenuGroup } from "@/types/content";
 import { MenuPanel } from "./MenuPanel";
@@ -12,7 +12,13 @@ import { ScrollProgress } from "./ScrollProgress";
 const linkClass =
   "flex min-h-11 items-center rounded-lg px-[11px] text-[15px] whitespace-nowrap min-[1141px]:max-[1240px]:px-[7px] min-[1141px]:max-[1240px]:text-[14.5px] font-semibold no-underline hover:bg-pale hover:text-deep max-[1140px]:min-h-[54px] max-[1140px]:text-xl";
 
-export function Header({ menu }: { menu: MenuGroup[] }) {
+interface HeaderProps {
+  menu: MenuGroup[];
+  logo: string;
+  companyName: string;
+}
+
+export function Header({ menu, logo, companyName }: HeaderProps) {
   const pathname = usePathname();
   const headerRef = useRef<HTMLElement>(null);
   const burgerRef = useRef<HTMLButtonElement>(null);
@@ -70,8 +76,8 @@ export function Header({ menu }: { menu: MenuGroup[] }) {
       }}
     >
       <div className="relative mx-auto flex h-[78px] max-w-[1380px] items-center gap-[26px] px-[max(3vw,16px)] max-[480px]:h-[68px]">
-        <Link href="/" aria-label="VIRELTO home" onClick={closeAll}>
-          <Logo animated className="block h-[52px] w-auto max-[480px]:h-[42px]" />
+        <Link href="/" aria-label={`${companyName} home`} onClick={closeAll}>
+          <BrandLogo src={logo} name={companyName} animated className="block h-[52px] w-auto max-[480px]:h-[42px]" />
         </Link>
 
         <nav

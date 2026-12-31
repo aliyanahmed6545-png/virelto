@@ -1,6 +1,8 @@
-/** Everything the assistant says, and the words it listens for. Change text here. */
+/**
+ * The menu and questions of the assistant, and the words it listens for.
+ * Its longer answers are in site-texts.ts, because the admin can change them.
+ */
 export const chat = {
-  hello: "Hello, this is the VIRELTO assistant. Press a number, or type your question.",
   helloAgain: "Hello! What can I help you with?",
   menuAgain: "What else can I help with?",
   menuBack: "Back at the main menu. Choose an option.",
@@ -13,15 +15,6 @@ export const chat = {
     back: "Main menu",
   },
   whichProduct: "Which product would you like to know about?",
-  solutions:
-    "VIRELTO offers VoIP routes, VC Dialer, SIP trunking, cloud telephony and IVR systems. Would you like someone to explain the options?",
-  price:
-    "Prices depend on the number of agents and the countries you call. Share a few details and the team can send a quote.",
-  person: "You can reach the team on WhatsApp, or leave your details here and the team will contact you.",
-  inbound:
-    "VIRELTO focuses on outbound calling. For menus that route callers, there is an IVR system. Would you like to talk to someone about it?",
-  unknown:
-    "I don't have an answer for that one. The team can help on WhatsApp, or you can go back to the menu.",
   lead: {
     name: "I'll take a few details. What is your name?",
     contact: (name: string) => `Thanks, ${name}. What phone number or email should the team use?`,

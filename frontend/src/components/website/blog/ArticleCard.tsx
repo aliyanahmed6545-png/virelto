@@ -2,7 +2,9 @@ import Link from "next/link";
 import type { Article } from "@/types/content";
 import { ArticleCover } from "./ArticleCover";
 
-export function ArticleCard({ article }: { article: Article }) {
+export type ArticleSummary = Pick<Article, "slug" | "title" | "excerpt" | "cover" | "category">;
+
+export function ArticleCard({ article }: { article: ArticleSummary }) {
   return (
     <Link href={`/blog/${article.slug}`} className="group block no-underline">
       <ArticleCover

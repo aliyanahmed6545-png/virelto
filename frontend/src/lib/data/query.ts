@@ -6,7 +6,7 @@ import { connectToDatabase } from "@backend/connect";
 /** The name of each kind of content in the cache. Admin saves use it to refresh the right pages. */
 export type ContentTag =
   | "products" | "features" | "solutions" | "services" | "industries"
-  | "integrations" | "blog" | "testimonials" | "team" | "settings";
+  | "integrations" | "blog" | "testimonials" | "team" | "media" | "settings";
 
 /** Changes made directly in Atlas appear on the live site after this many seconds. */
 const MAX_AGE = 300;

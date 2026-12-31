@@ -3,14 +3,15 @@ import { Container } from "@/components/ui/Container";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { getSolutions } from "@/lib/data/catalog";
+import { getTexts } from "@/lib/data/site";
 import { SolutionPicture } from "./SolutionPicture";
 
 export async function SolutionsRow() {
-  const solutions = await getSolutions();
+  const [solutions, texts] = await Promise.all([getSolutions(), getTexts("home")]);
   return (
     <section className="band pt-[clamp(28px,4vw,56px)]!">
       <Container>
-        <SectionHeading title="Everything between your agents and the phone network" />
+        <SectionHeading title={texts.solutionsTitle} />
         <Reveal>
           <ul className="grid grid-cols-5 max-[1000px]:grid-cols-1">
             {solutions.map((item) => (

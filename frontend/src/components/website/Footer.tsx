@@ -1,9 +1,9 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { Logo } from "@/components/ui/Logo";
+import { BrandLogo } from "@/components/ui/BrandLogo";
 import { getProducts } from "@/lib/data/catalog";
 import { getSettings } from "@/lib/data/site";
-import { WHATSAPP_HELLO, whatsappUrl } from "@/lib/whatsapp";
+import { phoneUrl, WHATSAPP_HELLO, whatsappUrl } from "@/lib/whatsapp";
 
 const linkClass = "flex min-h-11 items-center text-[15px] text-on-navy no-underline hover:text-white";
 
@@ -24,7 +24,7 @@ export async function Footer() {
     <footer className="bg-navy px-[max(5vw,18px)] pb-[110px] text-white">
       <div className="mx-auto grid max-w-[1240px] grid-cols-[minmax(0,2fr)_repeat(3,minmax(0,1fr))] gap-[34px] border-t border-line-dark pt-12 max-[800px]:grid-cols-2">
         <div className="max-[800px]:col-span-full">
-          <Logo tone="white" className="mb-4 block w-[230px]" />
+          <BrandLogo src={settings.logo} name={settings.companyName} tone="white" className="mb-4 block w-[230px]" />
           <p className="max-w-[36ch] text-[15px] text-on-navy">{settings.footerText}</p>
         </div>
         <Column title="Products">
@@ -45,10 +45,12 @@ export async function Footer() {
         <Column title="Contact">
           <Link href="/request-demo" className={linkClass}>Request a demo</Link>
           <a href={whatsappUrl(settings.whatsapp, WHATSAPP_HELLO)} target="_blank" rel="noopener noreferrer" className={linkClass}>
-            WhatsApp
+            WhatsApp{settings.whatsapp && `: +${settings.whatsapp}`}
           </a>
           <Link href="/contact" className={linkClass}>Send an inquiry</Link>
-          {settings.address && <p className="text-[15px] text-on-navy">{settings.address}</p>}
+          {settings.phone && <a href={phoneUrl(settings.phone)} className={linkClass}>{settings.phone}</a>}
+          {settings.email && <a href={`mailto:${settings.email}`} className={`${linkClass} [overflow-wrap:anywhere]`}>{settings.email}</a>}
+          {settings.address && <p className="whitespace-pre-line text-[15px] text-on-navy">{settings.address}</p>}
           {settings.social.map((item) => (
             <a key={item.name} href={item.url} target="_blank" rel="noopener noreferrer" className={linkClass}>
               {item.name}
@@ -56,7 +58,7 @@ export async function Footer() {
           ))}
           {missing.length > 0 && <p className="text-[15px] text-on-navy">{missing.join(" and ").replace(/^s/, "S")} to be added</p>}
         </Column>
-        <p className="col-span-full text-[15px] text-on-navy">© 2026 {settings.companyName}</p>
+        <p className="col-span-full text-[15px] text-on-navy">© {new Date().getFullYear()} {settings.companyName}</p>
       </div>
     </footer>
   );

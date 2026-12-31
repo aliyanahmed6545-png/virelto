@@ -4,6 +4,7 @@ import { ArrowLeft } from "lucide-react";
 import { useRef, useState, type SubmitEvent } from "react";
 import { Button } from "@/components/ui/Button";
 import type { ActionResult, AdminRecord, FieldConfig, LinkOption, SectionConfig } from "@/types/admin";
+import { checkField } from "@/lib/validation/fields";
 import { RecordField } from "./RecordField";
 
 type Values = AdminRecord["values"];
@@ -45,14 +46,8 @@ export function RecordForm({ config, record, links, takenSlugs, nextOrder, onSav
   const [autoSlug, setAutoSlug] = useState(!record);
 
   const check = (field: FieldConfig, value: string | string[]): string => {
-    const text = Array.isArray(value) ? value.join("") : value.trim();
-    if (field.required && !text) return `${field.label} is needed.`;
-    if (field.type === "slug" && !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(text)) return "Use small letters, numbers and single dashes.";
-    if (field.type === "slug" && takenSlugs.includes(text)) return "Another item already uses this slug.";
-    if (field.type === "url" && text && !/^https:\/\/\S+\.\S+$/.test(text)) return "Start the address with https://";
-    if (field.type === "whatsapp" && text && !/^[1-9]\d{7,14}$/.test(text)) return "Use digits only, with the country code first.";
-    if (field.type === "number" && text && !/^[1-9]\d*$/.test(text)) return "Use a whole number from 1.";
-    return "";
+    if (field.type === "slug" && takenSlugs.includes(String(value).trim())) return "Another item already uses this slug.";
+    return checkField(field, value);
   };
 
   const change = (field: FieldConfig, value: string | string[]) => {

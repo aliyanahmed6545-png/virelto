@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { cn } from "@/lib/cn";
 import type { Testimonial } from "@/types/content";
 
@@ -14,7 +15,11 @@ export function TestimonialCard({ item }: { item: Testimonial }) {
       </svg>
       <blockquote>{item.quote}</blockquote>
       <figcaption className="flex items-center gap-3 text-[15px]">
-        <span aria-hidden="true" className="size-11 shrink-0 rounded-full bg-pale" />
+        {item.photo ? (
+          <Image src={item.photo} alt="" width={88} height={88} className="size-11 shrink-0 rounded-full object-cover" />
+        ) : (
+          <span aria-hidden="true" className="size-11 shrink-0 rounded-full bg-pale" />
+        )}
         <span>
           {item.name}
           {item.role && <span className="block text-muted">{item.role}</span>}

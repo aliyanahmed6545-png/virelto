@@ -3,7 +3,7 @@ import type { Testimonial as TestimonialFields } from "@/types/content";
 import { defineModel, optionalText, publishFields, requiredText, withDates, type Publishable } from "./shared";
 
 /** Real quotes need written permission. "placeholder" marks the ones that are not real. */
-const schema = new Schema<Omit<TestimonialFields, "id"> & { photo: string } & Publishable>(
+const schema = new Schema<Omit<TestimonialFields, "id"> & Publishable>(
   {
     quote: requiredText,
     name: requiredText,

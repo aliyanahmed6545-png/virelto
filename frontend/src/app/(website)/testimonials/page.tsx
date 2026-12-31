@@ -1,18 +1,18 @@
 import { Container } from "@/components/ui/Container";
 import { PageHeader } from "@/components/website/PageHeader";
 import { TestimonialCard } from "@/components/website/TestimonialCard";
-import { getTestimonials } from "@/lib/data/site";
+import { getTestimonials, getTexts } from "@/lib/data/site";
 import { pageMetadata } from "@/lib/metadata";
 
-const TEXT = "What call centers say about working with VIRELTO.";
-
-export const metadata = pageMetadata("Client stories", TEXT, "/testimonials");
+export async function generateMetadata() {
+  return pageMetadata("Client stories", (await getTexts("pages")).testimonialsText, "/testimonials");
+}
 
 export default async function TestimonialsPage() {
-  const testimonials = await getTestimonials();
+  const [testimonials, texts] = await Promise.all([getTestimonials(), getTexts("pages")]);
   return (
     <>
-      <PageHeader icon="testimonials" name="Client stories" title="What clients say" text={TEXT} />
+      <PageHeader icon="testimonials" name="Client stories" title={texts.testimonialsTitle} text={texts.testimonialsText} />
       <section className="band pt-[clamp(24px,3vw,44px)]!">
         <Container>
           {testimonials.every((item) => item.placeholder) && (

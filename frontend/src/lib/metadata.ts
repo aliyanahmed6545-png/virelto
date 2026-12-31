@@ -1,22 +1,35 @@
 import type { Metadata } from "next";
+import { getSettings } from "@/lib/data/site";
+import type { SiteSettings } from "@/types/content";
 
-/** The public address of the site. Set SITE_URL in Vercel when the domain is known. */
-export const siteUrl =
-  process.env.SITE_URL ??
-  (process.env.VERCEL_PROJECT_PRODUCTION_URL
-    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-    : "http://localhost:3000");
+const SIZE = { width: 1200, height: 630 };
 
-/** The picture shown when a page is shared. */
-export const socialImage = {
-  url: "/images/social.jpg",
-  width: 1200,
-  height: 630,
-  alt: "VIRELTO: dialers and phone lines for outbound call centers",
-};
+/** Asks Cloudinary for the size and the file type that social networks expect. */
+const toSharingSize = (src: string) => src.replace("/image/upload/", "/image/upload/c_fill,f_jpg,h_630,w_1200/");
+
+/** The picture shown when a page is shared: its own one, the one from the settings, or the standard one. */
+function sharingImage(settings: SiteSettings, own?: string) {
+  const src = own || settings.seoImage;
+  return src
+    ? { url: toSharingSize(src), ...SIZE, alt: settings.companyName }
+    : { url: "/images/social.jpg", ...SIZE, alt: "VIRELTO: dialers and phone lines for outbound call centers" };
+}
+
+/** Title, description and sharing data of the homepage. The other pages replace them with their own. */
+export async function siteMetadata(): Promise<Metadata> {
+  const settings = await getSettings();
+  const { seoTitle: title, seoDescription: description, companyName } = settings;
+  return {
+    // "absolute" is the title of the homepage itself, "template" is for the pages below it.
+    title: { absolute: title, template: "%s | VIRELTO" },
+    description,
+    openGraph: { title, description, siteName: companyName, type: "website", images: [sharingImage(settings)] },
+  };
+}
 
 /** Title, description and sharing data for one page. */
-export function pageMetadata(title: string, description: string, path: string): Metadata {
+export async function pageMetadata(title: string, description: string, path: string, picture?: string): Promise<Metadata> {
+  const settings = await getSettings();
   return {
     title,
     description,
@@ -25,9 +38,9 @@ export function pageMetadata(title: string, description: string, path: string): 
       title: `${title} | VIRELTO`,
       description,
       url: path,
-      siteName: "VIRELTO Telecom Solutions",
+      siteName: settings.companyName,
       type: "website",
-      images: [socialImage],
+      images: [sharingImage(settings, picture)],
     },
   };
 }

@@ -3,11 +3,10 @@
 import { ArrowRight, X } from "lucide-react";
 import { motion, MotionConfig } from "motion/react";
 import { useEffect, useRef, useState, type SubmitEvent } from "react";
-import { Logo } from "@/components/ui/Logo";
+import { BrandLogo } from "@/components/ui/BrandLogo";
 import { Input } from "@/components/ui/Fields";
 import { submitRequest } from "@/lib/actions/submit-request";
 import { cn } from "@/lib/cn";
-import { chat } from "@/lib/data/chat";
 import { useReducedMotion } from "@/lib/use-reduced-motion";
 import { ChatOptions } from "./ChatOptions";
 import { read, run, startState, type ChatData, type Option, type Reply, type SaveStep } from "./engine";
@@ -26,7 +25,7 @@ interface ChatWindowProps {
 
 export default function ChatWindow({ data, open, onClose }: ChatWindowProps) {
   const calm = useReducedMotion();
-  const [first] = useState<Reply>(() => run({ type: "menu", text: chat.hello }, startState, data));
+  const [first] = useState<Reply>(() => run({ type: "menu", text: data.texts.hello }, startState, data));
   const [state, setState] = useState(first.state);
   const [lines, setLines] = useState<Line[]>([{ id: 0, mine: false, text: first.text }]);
   const [typing, setTyping] = useState(false);
@@ -116,7 +115,7 @@ export default function ChatWindow({ data, open, onClose }: ChatWindowProps) {
         className="fixed bottom-[88px] right-[18px] z-50 flex h-[min(590px,calc(100dvh-110px))] w-[min(384px,calc(100vw-24px))] origin-bottom-right flex-col overflow-hidden rounded-3xl bg-white shadow-[0_30px_80px_#0b153066] max-[480px]:inset-0 max-[480px]:h-dvh max-[480px]:w-full max-[480px]:rounded-none"
       >
         <div className="flex items-center gap-3 bg-deep px-4 py-3.5 text-white">
-          <Logo shape="mark" className="h-[38px] w-[46px] rounded-[10px] bg-white p-1" />
+          <BrandLogo src={data.logo} name="" shape="mark" className="h-[38px] w-[46px] rounded-[10px] bg-white p-1" />
           <div>
             <b>VIRELTO assistant</b>
             <small className="block text-[13.5px]">Automated replies</small>

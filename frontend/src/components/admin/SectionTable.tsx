@@ -18,9 +18,8 @@ interface SectionTableProps {
   busy: boolean;
   onEdit: (row: AdminRecord) => void;
   onDelete: (row: AdminRecord) => void;
-  /** Left out on the sample screens. */
-  onPublish?: (row: AdminRecord, publish: boolean) => void;
-  onMove?: (row: AdminRecord, step: -1 | 1) => void;
+  onPublish: (row: AdminRecord, publish: boolean) => void;
+  onMove: (row: AdminRecord, step: -1 | 1) => void;
 }
 
 /** The table of products, features, articles and so on, with a button for each action. */
@@ -39,16 +38,12 @@ export function SectionTable({ config, rows, busy, onEdit, onDelete, onPublish, 
     cell: (row) => (
       <span className="flex items-center">
         <span className="min-w-6">{textOf(row, "order")}</span>
-        {onMove && (
-          <>
-            <ActionButton className="min-w-11" aria-label={`Move ${nameOf(row)} up`} disabled={busy || row === rows[0]} onClick={() => onMove(row, -1)}>
-              <ArrowUp aria-hidden="true" className="mx-auto size-5" />
-            </ActionButton>
-            <ActionButton className="min-w-11" aria-label={`Move ${nameOf(row)} down`} disabled={busy || row === rows.at(-1)} onClick={() => onMove(row, 1)}>
-              <ArrowDown aria-hidden="true" className="mx-auto size-5" />
-            </ActionButton>
-          </>
-        )}
+        <ActionButton className="min-w-11" aria-label={`Move ${nameOf(row)} up`} disabled={busy || row === rows[0]} onClick={() => onMove(row, -1)}>
+          <ArrowUp aria-hidden="true" className="mx-auto size-5" />
+        </ActionButton>
+        <ActionButton className="min-w-11" aria-label={`Move ${nameOf(row)} down`} disabled={busy || row === rows.at(-1)} onClick={() => onMove(row, 1)}>
+          <ArrowDown aria-hidden="true" className="mx-auto size-5" />
+        </ActionButton>
       </span>
     ),
   };
@@ -91,17 +86,15 @@ export function SectionTable({ config, rows, busy, onEdit, onDelete, onPublish, 
       ]}
       actions={(row) => (
         <>
-          {onPublish && (
-            <ActionButton
-              // On a phone there is no room for it. The edit form has the same choice under "Visibility".
-              className="min-w-[98px] max-[760px]:hidden"
-              aria-label={`${isPublished(row) ? "Unpublish" : "Publish"} ${nameOf(row)}`}
-              disabled={busy}
-              onClick={() => onPublish(row, !isPublished(row))}
-            >
-              {isPublished(row) ? "Unpublish" : "Publish"}
-            </ActionButton>
-          )}
+          <ActionButton
+            // On a phone there is no room for it. The edit form has the same choice under "Visibility".
+            className="min-w-[98px] max-[760px]:hidden"
+            aria-label={`${isPublished(row) ? "Unpublish" : "Publish"} ${nameOf(row)}`}
+            disabled={busy}
+            onClick={() => onPublish(row, !isPublished(row))}
+          >
+            {isPublished(row) ? "Unpublish" : "Publish"}
+          </ActionButton>
           <ActionButton aria-label={`Edit ${nameOf(row)}`} disabled={busy} onClick={() => onEdit(row)}>
             Edit
           </ActionButton>

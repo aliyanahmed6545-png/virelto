@@ -2,17 +2,21 @@ import { ArrowRight, Phone } from "lucide-react";
 import Image from "next/image";
 import { ButtonLink } from "@/components/ui/Button";
 import { SoundWave } from "@/components/ui/SoundWave";
+import { getAlt, getTexts } from "@/lib/data/site";
 import { CallTimer } from "./CallTimer";
 
-const HEADLINE = ["Dialers and phone", "lines for outbound", "call centers"];
+const STANDARD = { src: "/images/hero-call-center.jpg", alt: "Call center agents wearing headsets at a shared desk" };
 
-export function Hero() {
+export async function Hero() {
+  const { heroTitle, heroText, heroImage } = await getTexts("home");
+  const picture = heroImage ? { src: heroImage, alt: await getAlt(heroImage) } : STANDARD;
+  const lines = heroTitle.split("\n").filter((line) => line.trim());
   return (
     <section className="relative grid min-h-[clamp(520px,72vh,690px)] items-center overflow-clip bg-navy px-[max(4vw,18px)] py-[clamp(40px,5vw,72px)] text-white max-[760px]:min-h-0 max-[760px]:pt-[min(66vw,330px)]">
       <div className="absolute inset-y-0 left-[27%] right-0 overflow-hidden [mask-image:linear-gradient(90deg,transparent,#000_38%)] max-[760px]:inset-x-0 max-[760px]:bottom-auto max-[760px]:h-[min(80vw,400px)] max-[760px]:[mask-image:none]">
         <Image
-          src="/images/hero-call-center.jpg"
-          alt="Call center agents wearing headsets at a shared desk"
+          src={picture.src}
+          alt={picture.alt}
           fill
           preload
           sizes="(max-width: 760px) 100vw, 73vw"
@@ -24,8 +28,8 @@ export function Hero() {
       <div className="relative mx-auto w-full max-w-[1320px]">
         <div className="max-w-[560px]">
           <h1 className="text-[clamp(36px,4.5vw,58px)]">
-            {HEADLINE.map((line, i) => (
-              <span key={line} className="block overflow-hidden pb-[.1em]">
+            {lines.map((line, i) => (
+              <span key={i} className="block overflow-hidden pb-[.1em]">
                 <span className="block animate-line-up" style={{ animationDelay: `${i * 0.1}s` }}>
                   {line}{" "}
                 </span>
@@ -33,8 +37,7 @@ export function Hero() {
             ))}
           </h1>
           <p className="mb-7 mt-5 max-w-[44ch] text-lg">
-            VIRELTO sets up the dialer, the voice routes and the reporting, so your agents spend the
-            shift talking to people instead of listening to it ring.
+            {heroText}
           </p>
           <div className="flex flex-wrap gap-3 max-[760px]:[&>a]:flex-auto max-[760px]:[&>a]:whitespace-nowrap max-[760px]:[&>a]:px-4">
             <ButtonLink href="/request-demo">

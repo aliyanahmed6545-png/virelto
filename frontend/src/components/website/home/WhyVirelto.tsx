@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { Container } from "@/components/ui/Container";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import { getTexts } from "@/lib/data/site";
 
 function Picture({ color, children }: { color: string; children: ReactNode }) {
   return (
@@ -12,10 +13,11 @@ function Picture({ color, children }: { color: string; children: ReactNode }) {
   );
 }
 
+/** The pictures are fixed. The titles and texts are names of texts in content/site-texts.ts. */
 const benefits = [
   {
-    title: "Reliability",
-    text: "Lines are watched while your campaigns run, not after someone complains.",
+    title: "why1Title",
+    text: "why1Text",
     picture: (
       <Picture color="#1E5EF3">
         <path className="animate-draw-loop" pathLength="1" strokeDasharray="1" d="M0 70h60l10-34 16 60 12-40 8 14h134" fill="none" stroke="#fff" strokeWidth="5" strokeLinejoin="round" />
@@ -23,8 +25,8 @@ const benefits = [
     ),
   },
   {
-    title: "Productivity",
-    text: "Busy signals, dead numbers and voicemail are handled before an agent hears them.",
+    title: "why2Title",
+    text: "why2Text",
     picture: (
       <Picture color="#0B1530">
         <rect x="24" y="34" width="192" height="20" rx="10" fill="#2A4386" />
@@ -35,8 +37,8 @@ const benefits = [
     ),
   },
   {
-    title: "Scalability",
-    text: "Add agents and lines for a busy season, then take them away again.",
+    title: "why3Title",
+    text: "why3Text",
     picture: (
       <Picture color="#FF8A35">
         {Array.from({ length: 21 }, (_, i) => {
@@ -50,8 +52,8 @@ const benefits = [
     ),
   },
   {
-    title: "Customer support",
-    text: "Reach a person by phone, chat or WhatsApp, and they will know your setup.",
+    title: "why4Title",
+    text: "why4Text",
     picture: (
       <Picture color="#CFE0FF">
         <path d="M30 28h110a12 12 0 0 1 12 12v18a12 12 0 0 1-12 12H56L38 84V70h-8a12 12 0 0 1-12-12V40a12 12 0 0 1 12-12z" fill="#1546C4" />
@@ -61,22 +63,23 @@ const benefits = [
       </Picture>
     ),
   },
-];
+] as const;
 
-export function WhyVirelto() {
+export async function WhyVirelto() {
+  const texts = await getTexts("home");
   return (
     <section className="band">
       <Container>
         <SectionHeading
-          title="Why call centers work with VIRELTO"
-          text="One team looks after the dialer and the lines it runs on, so there is one place to call when something needs fixing."
+          title={texts.whyTitle}
+          text={texts.whyText}
         />
         <Reveal className="grid grid-cols-4 gap-[clamp(20px,3vw,44px)] max-[1000px]:grid-cols-2 max-[520px]:grid-cols-1">
           {benefits.map((item) => (
             <div key={item.title}>
               {item.picture}
-              <h3>{item.title}</h3>
-              <p className="mt-1.5 text-muted">{item.text}</p>
+              <h3>{texts[item.title]}</h3>
+              <p className="mt-1.5 text-muted">{texts[item.text]}</p>
             </div>
           ))}
         </Reveal>

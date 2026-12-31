@@ -4,7 +4,8 @@
 import { createHash } from "node:crypto";
 import mongoose from "@/lib/mongoose";
 import { articles } from "@/content/articles";
-import { about, integrations, testimonials } from "@/content/company";
+import { partsToHtml } from "@/content/parts-to-html";
+import { integrations, testimonials } from "@/content/company";
 import { features } from "@/content/features";
 import { industries } from "@/content/industries";
 import { products } from "@/content/products";
@@ -13,7 +14,7 @@ import { settings } from "@/content/settings";
 import { solutions } from "@/content/solutions";
 import { team } from "@/content/team";
 import { connectToDatabase } from "./connect";
-import { SeedRecord, SETTINGS_ID } from "./models";
+import { Blog, SeedRecord, SETTINGS_ID } from "./models";
 
 type Item = { slug: string } | { id: string };
 
@@ -48,6 +49,16 @@ function report(name: string, results: boolean[]) {
   console.log(`${name.padEnd(16)} ${String(added).padStart(3)} added ${String(results.length - added).padStart(4)} skipped`);
 }
 
+/** Before module B7 an article was a list of parts. Now it is one HTML text. */
+async function updateOldArticles() {
+  const old = await Blog.collection.find({ body: { $type: "array" } }).toArray();
+  for (const article of old) {
+    const body = partsToHtml(article.body);
+    await Blog.collection.updateOne({ _id: article._id }, { $set: { body } });
+  }
+  if (old.length) console.log(`${old.length} articles changed to the new text format.\n`);
+}
+
 async function seed() {
   await connectToDatabase();
   console.log(`Connected to the database "${mongoose.connection.name}".\n`);
@@ -57,6 +68,8 @@ async function seed() {
     await model.createCollection();
     await model.createIndexes();
   }
+
+  await updateOldArticles();
 
   const done = new Set((await SeedRecord.find().lean()).map((record) => record._id));
 
@@ -70,7 +83,7 @@ async function seed() {
   await seedList("Testimonial", testimonials, done);
   await seedList("TeamMember", team, done);
 
-  const added = await addOnce("WebsiteSettings", SETTINGS_ID, SETTINGS_ID, { ...settings, about }, done);
+  const added = await addOnce("WebsiteSettings", SETTINGS_ID, SETTINGS_ID, settings, done);
   report("WebsiteSettings", [added]);
   console.log("\nDone.");
 }

@@ -8,11 +8,12 @@ interface ListFieldProps {
   onChange: (value: string[]) => void;
   /** A sample call: the lines belong to the agent and the customer in turn. */
   conversation?: boolean;
+  /** What one line is called. */
+  word?: string;
 }
 
 /** Short lines of text that can be added and removed. */
-export function ListField({ id, items, onChange, conversation }: ListFieldProps) {
-  const word = conversation ? "line" : "point";
+export function ListField({ id, items, onChange, conversation, word = conversation ? "line" : "point" }: ListFieldProps) {
   return (
     <>
       <div className="grid gap-2">
@@ -23,7 +24,7 @@ export function ListField({ id, items, onChange, conversation }: ListFieldProps)
               {conversation && <span aria-hidden="true" className="w-[84px] shrink-0 text-sm font-semibold text-muted">{speaker}</span>}
               <Input
                 id={i === 0 ? id : undefined}
-                aria-label={conversation ? `Line ${i + 1}, ${speaker.toLowerCase()}` : `Point ${i + 1}`}
+                aria-label={conversation ? `Line ${i + 1}, ${speaker.toLowerCase()}` : `${word[0].toUpperCase()}${word.slice(1)} ${i + 1}`}
                 aria-describedby={`${id}-error`}
                 value={item}
                 onChange={(event) => onChange(items.map((old, n) => (n === i ? event.target.value : old)))}

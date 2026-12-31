@@ -1,10 +1,12 @@
 import { ContactSection } from "@/components/website/ContactSection";
+import { getTexts } from "@/lib/data/site";
 import { pageMetadata } from "@/lib/metadata";
 
-const TEXT = "Say how many agents you have and who you call. We will show you a setup that fits.";
+export async function generateMetadata() {
+  return pageMetadata("Request a demo", (await getTexts("pages")).demoText, "/request-demo");
+}
 
-export const metadata = pageMetadata("Request a demo", TEXT, "/request-demo");
-
-export default function RequestDemoPage() {
-  return <ContactSection heading="h1" title="Request a demo" text={TEXT} startWith="demo" only />;
+export default async function RequestDemoPage() {
+  const texts = await getTexts("pages");
+  return <ContactSection heading="h1" title={texts.demoTitle} text={texts.demoText} startWith="demo" only />;
 }

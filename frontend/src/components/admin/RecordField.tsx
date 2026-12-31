@@ -1,5 +1,6 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import type { ReactNode } from "react";
 import { Field, FieldError, Input, Select, Textarea } from "@/components/ui/Fields";
 import type { FieldConfig, LinkOption } from "@/types/admin";
@@ -7,6 +8,12 @@ import { IconPicker } from "./IconPicker";
 import { ImageField } from "./ImageField";
 import { LinkPicker } from "./LinkPicker";
 import { ListField } from "./ListField";
+
+// The text editor is large, so it is downloaded only for a form that needs it.
+const RichTextField = dynamic(() => import("./RichTextField"), {
+  ssr: false,
+  loading: () => <div className="min-h-[420px] rounded-[11px] border-2 border-field bg-white" />,
+});
 
 interface RecordFieldProps {
   field: FieldConfig;
@@ -17,8 +24,8 @@ interface RecordFieldProps {
   onChange: (value: string | string[]) => void;
 }
 
-const WIDE = ["textarea", "image"];
-const INPUT_TYPES: Partial<Record<FieldConfig["type"], string>> = { url: "url", whatsapp: "tel", date: "date", number: "number" };
+const WIDE = ["textarea"];
+const INPUT_TYPES: Partial<Record<FieldConfig["type"], string>> = { url: "url", email: "email", phone: "tel", whatsapp: "tel", date: "date", number: "number" };
 
 export function RecordField({ field, value, error, links, onChange }: RecordFieldProps) {
   const id = `field-${field.name}`;
@@ -31,7 +38,11 @@ export function RecordField({ field, value, error, links, onChange }: RecordFiel
   switch (field.type) {
     case "list":
     case "conversation":
-      return group(<ListField id={id} items={items} onChange={onChange} conversation={field.type === "conversation"} />);
+      return group(<ListField id={id} items={items} onChange={onChange} conversation={field.type === "conversation"} word={field.word} />);
+    case "image":
+      return group(<ImageField id={id} label={field.label} value={text} onChange={onChange} />);
+    case "richtext":
+      return group(<RichTextField id={id} label={field.label} value={text} onChange={onChange} />);
     case "icon":
       return group(<IconPicker id={id} value={text} onChange={onChange} />);
     case "links":
@@ -53,15 +64,13 @@ export function RecordField({ field, value, error, links, onChange }: RecordFiel
       className={WIDE.includes(field.type) ? "col-span-full" : undefined}
     >
       {field.type === "textarea" ? (
-        <Textarea {...shared} rows={field.name === "body" ? 14 : 4} value={text} onChange={(event) => onChange(event.target.value)} />
+        <Textarea {...shared} rows={4} value={text} onChange={(event) => onChange(event.target.value)} />
       ) : field.type === "select" || field.type === "publish" || field.type === "link" ? (
         <Select {...shared} value={text} onChange={(event) => onChange(event.target.value)}>
           {choices.map((choice) => (
             <option key={choice.value} value={choice.value}>{choice.label}</option>
           ))}
         </Select>
-      ) : field.type === "image" ? (
-        <ImageField {...shared} value={text} onChange={onChange} />
       ) : (
         <Input
           {...shared}

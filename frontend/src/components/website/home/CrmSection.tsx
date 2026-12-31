@@ -2,7 +2,7 @@ import { Phone } from "lucide-react";
 import Image from "next/image";
 import { Container } from "@/components/ui/Container";
 import { Reveal } from "@/components/ui/Reveal";
-import { getIntegrations } from "@/lib/data/site";
+import { getIntegrations, getTexts } from "@/lib/data/site";
 
 const RECORD = [
   ["Last call", "Asked for a callback"],
@@ -12,20 +12,20 @@ const RECORD = [
 ];
 
 export async function CrmSection() {
-  const integrations = await getIntegrations();
+  const [integrations, texts] = await Promise.all([getIntegrations(), getTexts("home")]);
   return (
     <section id="integrations" className="band">
       <Container className="grid grid-cols-2 items-center gap-[clamp(28px,6vw,96px)] max-[860px]:grid-cols-1">
         <Reveal>
-          <h2>The customer&apos;s record opens as the call connects</h2>
+          <h2>{texts.crmTitle}</h2>
           <p className="mt-4 text-[17px] text-muted">
-            Link your CRM and agents see who they are talking to, what was said last time, and where to save the result.
+            {texts.crmText}
           </p>
           <ul className="mb-3.5 mt-[26px] grid grid-cols-3 gap-2.5">
             {integrations.length > 0
               ? integrations.slice(0, 6).map((item) => (
-                  <li key={item.slug} className="relative h-16 rounded-control border-2 border-line">
-                    <Image src={item.logo} alt={item.name} fill sizes="180px" className="object-contain p-3" />
+                  <li key={item.slug} className="relative grid h-16 place-items-center rounded-control border-2 border-line px-2 text-center text-sm font-semibold">
+                    {item.logo ? <Image src={item.logo} alt={item.name} fill sizes="180px" className="object-contain p-3" /> : item.name}
                   </li>
                 ))
               : Array.from({ length: 6 }, (_, i) => (

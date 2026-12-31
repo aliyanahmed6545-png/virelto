@@ -16,3 +16,6 @@ export function internationalNumber(phone: string): string {
   if (digits.startsWith("00")) return digits.slice(2);
   return digits.startsWith("0") || digits.length < 11 ? "" : digits;
 }
+
+/** A link that calls the number. Spaces and brackets are left out. */
+export const phoneUrl = (phone: string) => `tel:${phone.replace(/[^\d+]/g, "")}`;

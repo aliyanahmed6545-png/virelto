@@ -10,12 +10,12 @@ import { SectionTable, textOf } from "./SectionTable";
 import { useToast } from "./Toast";
 import { useChange } from "./use-change";
 
-/** Where the changes go: to the database, or only to this screen while a section still shows samples. */
+/** The Server Actions of a section. */
 export interface SectionStore {
   save: (id: string | null, values: AdminRecord["values"]) => Promise<ActionResult>;
   remove: (id: string) => Promise<ActionResult>;
-  publish?: (id: string, publish: boolean) => Promise<ActionResult>;
-  move?: (id: string, step: -1 | 1) => Promise<ActionResult>;
+  publish: (id: string, publish: boolean) => Promise<ActionResult>;
+  move: (id: string, step: -1 | 1) => Promise<ActionResult>;
 }
 
 interface SectionScreenProps {
@@ -34,7 +34,8 @@ export function SectionScreen({ config, records, links = [], store }: SectionScr
   const [editing, setEditing] = useState<AdminRecord | "new" | null>(null);
   const [deleting, setDeleting] = useState<AdminRecord | null>(null);
   const [busy, change] = useChange();
-  const { singular, nameField, saved } = config;
+  const { singular, nameField } = config;
+  const hasPage = config.fields.some((field) => field.type === "slug");
   const label = singular[0].toUpperCase() + singular.slice(1);
 
   const run = (work: () => Promise<ActionResult>, done: string) =>
@@ -57,9 +58,9 @@ export function SectionScreen({ config, records, links = [], store }: SectionScr
           if (!result.ok) return;
           setEditing(null);
           toast(
-            !saved ? `${label} changed on this screen. Not saved to a database yet.`
-            : values.publish === "Published" ? `${label} saved. The website shows it now.`
-            : `${label} saved as a draft. Publish it to show it on the website.`,
+            values.publish === "Published"
+              ? `${label} saved. The website shows it now.`
+              : `${label} saved as a draft. Publish it to show it on the website.`,
           );
         })}
       />
@@ -82,24 +83,20 @@ export function SectionScreen({ config, records, links = [], store }: SectionScr
         busy={busy}
         onEdit={setEditing}
         onDelete={setDeleting}
-        onPublish={store.publish && ((row, publish) =>
-          run(() => store.publish!(row.id, publish), `${textOf(row, nameField)} is ${publish ? "on the website now" : "hidden from the website now"}.`))}
-        onMove={store.move && ((row, step) =>
-          run(() => store.move!(row.id, step), `${textOf(row, nameField)} moved ${step < 0 ? "up" : "down"}.`))}
+        onPublish={(row, publish) =>
+          run(() => store.publish(row.id, publish), `${textOf(row, nameField)} is ${publish ? "on the website now" : "hidden from the website now"}.`)}
+        onMove={(row, step) =>
+          run(() => store.move(row.id, step), `${textOf(row, nameField)} moved ${step < 0 ? "up" : "down"}.`)}
       />
       {deleting && (
         <ConfirmDialog
           title={`Delete this ${singular}?`}
-          text={
-            saved
-              ? `"${textOf(deleting, nameField)}" and its page will be deleted. You cannot undo this. To hide it for a while, use Unpublish.`
-              : `"${textOf(deleting, nameField)}" will be removed from this list. This is sample data, so it comes back when you reload the page.`
-          }
+          text={`"${textOf(deleting, nameField)}" ${hasPage ? "and its page " : ""}will be deleted. You cannot undo this. To hide it for a while, use Unpublish.`}
           warning={usedBy.length ? `Linked from: ${inWords.format(usedBy)}. These links will be removed too.` : undefined}
           confirmLabel={busy ? "Deleting..." : "Delete"}
           busy={busy}
           onCancel={() => setDeleting(null)}
-          onConfirm={() => run(() => store.remove(deleting.id), saved ? `${label} deleted.` : `${label} removed from this screen.`)}
+          onConfirm={() => run(() => store.remove(deleting.id), `${label} deleted.`)}
         />
       )}
     </>

@@ -1,10 +1,12 @@
 import { ContactSection } from "@/components/website/ContactSection";
+import { getTexts } from "@/lib/data/site";
 import { pageMetadata } from "@/lib/metadata";
 
-const TEXT = "Ask a question or tell us about your call center.";
+export async function generateMetadata() {
+  return pageMetadata("Contact us", (await getTexts("pages")).contactText, "/contact");
+}
 
-export const metadata = pageMetadata("Contact us", TEXT, "/contact");
-
-export default function ContactPage() {
-  return <ContactSection heading="h1" title="Contact us" text={TEXT} startWith="contact" />;
+export default async function ContactPage() {
+  const texts = await getTexts("pages");
+  return <ContactSection heading="h1" title={texts.contactTitle} text={texts.contactText} startWith="contact" />;
 }

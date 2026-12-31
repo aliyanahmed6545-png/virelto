@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Plus_Jakarta_Sans } from "next/font/google";
-import { siteUrl, socialImage } from "@/lib/metadata";
+import { siteUrl } from "@/lib/site-url";
 import "./globals.css";
 
 const jakarta = Plus_Jakarta_Sans({
@@ -9,14 +9,10 @@ const jakarta = Plus_Jakarta_Sans({
   display: "swap",
 });
 
-const TITLE = "VIRELTO Telecom Solutions";
-const DESCRIPTION = "Outbound dialers, voice routes and cloud telephony for call centers.";
-
+// The public pages replace this with the texts from the settings, in app/(website)/layout.tsx.
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: { default: TITLE, template: "%s | VIRELTO" },
-  description: DESCRIPTION,
-  openGraph: { title: TITLE, description: DESCRIPTION, siteName: TITLE, type: "website", images: [socialImage] },
+  title: { default: "VIRELTO Telecom Solutions", template: "%s | VIRELTO" },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

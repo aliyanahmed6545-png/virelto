@@ -1,8 +1,9 @@
-import mongoose, { type ClientSession, type Model } from "@/lib/mongoose";
+import type { ClientSession, Model } from "@/lib/mongoose";
 import { CATALOG_SECTIONS, type CatalogSection } from "@/types/admin";
 import type { CatalogItem, Feature as FeatureFields, Industry as IndustryFields, Product as ProductFields } from "@/types/content";
 import { AdminProblem } from "./admin-problem";
 import { connectToDatabase } from "./connect";
+import { gone, inOrder, isDouble, placeItem, setOrder, stepItem } from "./items";
 import { Feature, Industry, Product, Service, Solution } from "./models";
 import type { Publishable } from "./models/shared";
 import { together } from "./transaction";
@@ -20,9 +21,8 @@ const models = {
   products: Product, features: Feature, solutions: Solution, services: Service, industries: Industry,
 } as unknown as Record<CatalogSection, Model<StoredItem>>;
 
-const inOrder = { order: 1, name: 1 } as const;
-
-const gone = () => new AdminProblem("This item is no longer in the database. Reload the page.");
+/** The same model, for the helpers that only need the order and the visibility. */
+const listOf = (section: CatalogSection) => models[section] as unknown as Model<Publishable>;
 
 /** All items of the five kinds in display order, drafts too. */
 export async function readCatalog(): Promise<Record<CatalogSection, (StoredItem & { _id: string })[]>> {
@@ -31,18 +31,6 @@ export async function readCatalog(): Promise<Record<CatalogSection, (StoredItem 
     CATALOG_SECTIONS.map(async (section) => [section, await models[section].find().sort(inOrder).lean()] as const),
   );
   return JSON.parse(JSON.stringify(Object.fromEntries(lists)));
-}
-
-/** Writes the order numbers 1, 2, 3 and so on, but only where they changed. */
-async function setOrder(section: CatalogSection, session: ClientSession, arrange: (ids: string[]) => string[]) {
-  const items = await models[section].find().sort(inOrder).select("order").session(session).lean();
-  const now = new Map(items.map((item) => [String(item._id), item.order]));
-  const writes = arrange([...now.keys()]).flatMap((id, i) =>
-    now.get(id) === i + 1
-      ? []
-      : { updateOne: { filter: { _id: new mongoose.Types.ObjectId(id) }, update: { $set: { order: i + 1 } }, timestamps: false } },
-  );
-  if (writes.length) await models[section].bulkWrite(writes, { session });
 }
 
 /** Other items keep the slugs of the items they link to. This changes such a slug, or removes it. */
@@ -104,17 +92,11 @@ export async function saveItem(section: CatalogSection, id: string | null, field
       await item.save({ session });
       if (renamed) await changeLinks(section, oldSlug, fields.slug, session);
 
-      const own = String(item._id);
-      if (place === undefined && id) return;
-      await setOrder(section, session, (ids) => {
-        const rest = ids.filter((other) => other !== own);
-        rest.splice(place === undefined ? rest.length : place - 1, 0, own);
-        return rest;
-      });
+      if (place !== undefined || !id) await placeItem(listOf(section), session, String(item._id), place);
     });
   } catch (error) {
-    // 11000: another save took the slug in the same moment.
-    if (error instanceof Error && "code" in error && error.code === 11000) {
+    // Another save took the slug in the same moment.
+    if (isDouble(error)) {
       throw new AdminProblem("Another item already uses this slug. Choose another one.", "slug");
     }
     throw error;
@@ -128,7 +110,7 @@ export async function deleteItem(section: CatalogSection, id: string) {
     const item = await models[section].findByIdAndDelete(id, { session });
     if (!item) throw gone();
     await changeLinks(section, item.slug, null, session);
-    await setOrder(section, session, (ids) => ids);
+    await setOrder(listOf(section), session, (ids) => ids);
   });
 }
 
@@ -140,15 +122,5 @@ export async function setItemStatus(section: CatalogSection, id: string, status:
 
 /** Moves an item one place up (-1) or down (1). */
 export async function moveItem(section: CatalogSection, id: string, step: -1 | 1) {
-  await together((session) =>
-    setOrder(section, session, (ids) => {
-      const from = ids.indexOf(id);
-      if (from < 0) throw gone();
-      const to = from + step;
-      if (to < 0 || to >= ids.length) return ids;
-      const next = [...ids];
-      [next[from], next[to]] = [next[to], next[from]];
-      return next;
-    }),
-  );
+  await together((session) => stepItem(listOf(section), session, id, step));
 }

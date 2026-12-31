@@ -1,7 +1,9 @@
 import type { ReactNode } from "react";
-import type { BlogCover } from "@/types/content";
+import Image from "next/image";
+import { cn } from "@/lib/cn";
+import { BLOG_DRAWINGS } from "@/types/content";
 
-const covers: Record<BlogCover, ReactNode> = {
+const covers: Record<(typeof BLOG_DRAWINGS)[number], ReactNode> = {
   routes: (
     <>
       <path fill="#1E5EF3" d="M0 0h360v210H0z" />
@@ -37,10 +39,32 @@ const covers: Record<BlogCover, ReactNode> = {
   ),
 };
 
-export function ArticleCover({ cover, className }: { cover: BlogCover; className?: string }) {
+interface ArticleCoverProps {
+  /** The name of a drawing, or the address of an uploaded picture. */
+  cover: string;
+  alt?: string;
+  /** True on the page of the article, where the picture is wide. */
+  large?: boolean;
+  className?: string;
+}
+
+export function ArticleCover({ cover, alt = "", large, className }: ArticleCoverProps) {
+  const drawing = BLOG_DRAWINGS.find((name) => name === cover) ?? (cover ? null : BLOG_DRAWINGS[0]);
+  if (!drawing) {
+    return (
+      <Image
+        src={cover}
+        alt={alt}
+        width={720}
+        height={420}
+        sizes={large ? "(max-width: 860px) 100vw, 820px" : "(max-width: 860px) 100vw, 400px"}
+        className={cn("aspect-[360/210] object-cover", className)}
+      />
+    );
+  }
   return (
     <svg viewBox="0 0 360 210" aria-hidden="true" className={className}>
-      {covers[cover]}
+      {covers[drawing]}
     </svg>
   );
 }

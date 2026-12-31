@@ -2,6 +2,10 @@
 export const CATALOG_SECTIONS = ["products", "features", "solutions", "services", "industries"] as const;
 export type CatalogSection = (typeof CATALOG_SECTIONS)[number];
 
+/** Content without links to other items. The names are also the page addresses in the admin. */
+export const CONTENT_SECTIONS = ["integrations", "blog", "testimonials", "team"] as const;
+export type ContentSection = (typeof CONTENT_SECTIONS)[number];
+
 export const REQUEST_STATUSES = ["New", "In progress", "Contacted", "Completed", "Rejected"] as const;
 export type RequestStatus = (typeof REQUEST_STATUSES)[number];
 
@@ -48,7 +52,7 @@ export interface ActivityLine {
 }
 
 export type FieldType =
-  | "text" | "slug" | "textarea" | "url" | "whatsapp" | "number" | "date"
+  | "text" | "slug" | "textarea" | "richtext" | "url" | "email" | "phone" | "whatsapp" | "number" | "date"
   | "select" | "icon" | "list" | "image" | "publish"
   /** A list of lines: the agent speaks first, then both take turns. */
   | "conversation"
@@ -65,6 +69,10 @@ export interface FieldConfig {
   from?: readonly CatalogSection[];
   required?: boolean;
   hint?: string;
+  /** The most characters it may have. Without it, a sensible limit for its type is used. */
+  max?: number;
+  /** What one line of a list is called. "point" when it is left out. */
+  word?: string;
 }
 
 /** A product, article and so on, as the admin forms see it. */
@@ -99,8 +107,15 @@ export interface SectionConfig {
   /** A second column in the table. */
   detailField: string;
   fields: FieldConfig[];
-  /** Its changes are saved in the database. The other screens still show samples. */
-  saved?: boolean;
+}
+
+/** A form with groups of fields that always exists once, such as the settings. */
+export interface FormConfig {
+  title: string;
+  text?: string;
+  /** The pages where the visitor sees these texts. */
+  href: string;
+  groups: { title: string; fields: FieldConfig[] }[];
 }
 
 export interface MediaFile {
@@ -108,6 +123,7 @@ export interface MediaFile {
   name: string;
   src: string;
   alt: string;
-  size: string;
-  usedOn: string;
+  bytes: number;
+  /** The places on the website that show it. */
+  usedOn: string[];
 }

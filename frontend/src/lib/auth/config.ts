@@ -4,7 +4,7 @@ import { mongodbAdapter } from "better-auth/adapters/mongodb";
 import { nextCookies } from "better-auth/next-js";
 import { emailOTP } from "better-auth/plugins/email-otp";
 import { connectToDatabase } from "@backend/connect";
-import { siteUrl } from "@/lib/metadata";
+import { siteUrl } from "@/lib/site-url";
 import { MAX_PASSWORD, MIN_PASSWORD } from "@/lib/validation/login";
 
 interface AuthOptions {

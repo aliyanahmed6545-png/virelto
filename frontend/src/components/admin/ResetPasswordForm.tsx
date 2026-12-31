@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/Button";
 import { Field, Input } from "@/components/ui/Fields";
 import { requestCode, resetPassword } from "@/lib/actions/reset-password";
 import { MIN_PASSWORD } from "@/lib/validation/login";
+import { PasswordInput } from "./PasswordInput";
 
 /** Step 1 asks for the email address. Step 2 asks for the code from the email and a new password. */
 export function ResetPasswordForm() {
@@ -52,10 +53,10 @@ function CodeForm({ email }: { email: string }) {
         <Input id="reset-code" name="code" inputMode="numeric" autoComplete="one-time-code" maxLength={6} required />
       </Field>
       <Field id="reset-password" label="New password" hint={`At least ${MIN_PASSWORD} characters.`}>
-        <Input id="reset-password" name="password" type="password" autoComplete="new-password" required />
+        <PasswordInput id="reset-password" name="password" autoComplete="new-password" required />
       </Field>
       <Field id="reset-again" label="New password again">
-        <Input id="reset-again" name="again" type="password" autoComplete="new-password" required />
+        <PasswordInput id="reset-again" name="again" autoComplete="new-password" required />
       </Field>
       <Button type="submit" variant="blue" disabled={saving}>
         {saving ? "Please wait..." : "Save the new password"}

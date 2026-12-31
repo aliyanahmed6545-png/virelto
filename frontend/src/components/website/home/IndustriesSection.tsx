@@ -1,17 +1,18 @@
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { getIndustries, getProducts } from "@/lib/data/catalog";
+import { getTexts } from "@/lib/data/site";
 import { IndustryTabs } from "./IndustryTabs";
 
 export async function IndustriesSection() {
-  const [industries, products] = await Promise.all([getIndustries(), getProducts()]);
+  const [industries, products, texts] = await Promise.all([getIndustries(), getProducts(), getTexts("home")]);
   if (industries.length === 0) return null;
   return (
     <section id="industries" className="band bg-orange text-navy">
       <Container>
         <SectionHeading
-          title="What a call sounds like in your industry"
-          text="Sample conversations, written to show where the software helps the agent."
+          title={texts.industriesTitle}
+          text={texts.industriesText}
           textClass="text-navy"
         />
         <IndustryTabs

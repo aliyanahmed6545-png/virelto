@@ -1,6 +1,7 @@
 import { chat } from "@/lib/data/chat";
 import { isPhoneOrEmail, type ChatRequest } from "@/lib/validation/requests";
 import { whatsappUrl } from "@/lib/whatsapp";
+import type { SiteTexts } from "@/types/content";
 
 export interface ChatProduct {
   slug: string;
@@ -11,6 +12,9 @@ export interface ChatProduct {
 
 export interface ChatData {
   whatsapp: string;
+  logo: string;
+  /** The answers that the admin can change. */
+  texts: SiteTexts["chat"];
   products: ChatProduct[];
   features: { slug: string; name: string }[];
 }
@@ -122,7 +126,7 @@ export function run(action: Action, state: ChatState, data: ChatData): Reply {
         })),
       );
     case "solutions":
-      return say(chat.solutions, [
+      return say(data.texts.solutions, [
         { key: "1", label: "See the solutions", href: "/solutions" },
         demo,
         back,
@@ -176,7 +180,7 @@ export function read(input: string, state: ChatState, data: ChatData): Reply | S
   if (option?.action) return run(option.action, state, data);
   if (option) return say(`Tap "${option.label}" to open it.`, state.options);
 
-  if (words.inbound.test(text)) return say(chat.inbound, [demo, back]);
+  if (words.inbound.test(text)) return say(data.texts.inbound, [demo, back]);
 
   const product =
     data.products.find((item) => lower.includes(item.name.toLowerCase())) ??
@@ -186,7 +190,7 @@ export function read(input: string, state: ChatState, data: ChatData): Reply | S
   if (product) return run({ type: "product", slug: product.slug }, state, data);
 
   if (words.price.test(text)) {
-    return say(chat.price, [
+    return say(data.texts.price, [
       { key: "3", label: "Get a quote", action: { type: "lead" } },
       onWhatsapp(data, "Hello VIRELTO, I would like a price for my call center."),
       back,
@@ -209,8 +213,8 @@ export function read(input: string, state: ChatState, data: ChatData): Reply | S
     ]);
   }
   if (words.person.test(text)) {
-    return say(chat.person, [{ key: "3", label: "Leave my details", action: { type: "lead" } }, onWhatsapp(data), back]);
+    return say(data.texts.person, [{ key: "3", label: "Leave my details", action: { type: "lead" } }, onWhatsapp(data), back]);
   }
   if (words.hello.test(text)) return run({ type: "menu", text: chat.helloAgain }, state, data);
-  return say(chat.unknown, [onWhatsapp(data, `Hello VIRELTO, I have a question: ${text}`), back]);
+  return say(data.texts.unknown, [onWhatsapp(data, `Hello VIRELTO, I have a question: ${text}`), back]);
 }

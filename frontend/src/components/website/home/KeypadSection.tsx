@@ -1,11 +1,12 @@
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { countOf } from "@/lib/count-of";
+import { fillCount } from "@/lib/count-of";
 import { getProducts } from "@/lib/data/catalog";
+import { getTexts } from "@/lib/data/site";
 import { Keypad } from "./Keypad";
 
 export async function KeypadSection() {
-  const products = await getProducts();
+  const [products, texts] = await Promise.all([getProducts(), getTexts("home")]);
   // A product without a key is in the menu and on the products page, but not here.
   const onKeypad = products.filter((product) => product.key);
   if (onKeypad.length === 0) return null;
@@ -13,8 +14,8 @@ export async function KeypadSection() {
     <section id="products" className="band bg-pale">
       <Container>
         <SectionHeading
-          title="Press a key to see each product"
-          text={`${countOf(products.length, "product")}, all built for calling out. Use the keypad, or type the number on your keyboard while it's selected.`}
+          title={texts.keypadTitle}
+          text={fillCount(texts.keypadText, products.length)}
         />
         <Keypad
           products={onKeypad.map(({ slug, icon, name, key, description, points, goodFor, usedIn }) => ({

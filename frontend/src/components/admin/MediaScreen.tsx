@@ -1,77 +1,104 @@
 "use client";
 
-import { Upload } from "lucide-react";
 import Image from "next/image";
 import { useState } from "react";
-import { Button } from "@/components/ui/Button";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { Field, Input } from "@/components/ui/Fields";
-import type { MediaFile } from "@/types/admin";
+import { removePicture, savePictureAlt } from "@/lib/actions/media";
+import { fileSize } from "@/lib/admin/pictures";
+import type { ActionResult, MediaFile } from "@/types/admin";
 import { ActionButton } from "./ActionButton";
 import { ConfirmDialog } from "./ConfirmDialog";
 import { useToast } from "./Toast";
+import { UploadForm } from "./UploadForm";
+import { useChange } from "./use-change";
 
-/** The picture library. Uploading starts in B7, when Cloudinary is connected. */
-export function MediaScreen({ files }: { files: MediaFile[] }) {
+const inWords = new Intl.ListFormat("en-GB");
+
+/** The picture library: upload, describe and delete. */
+export function MediaScreen({ files, ready }: { files: MediaFile[]; ready: boolean }) {
   const toast = useToast();
-  const [items, setItems] = useState(files);
   const [deleting, setDeleting] = useState<MediaFile | null>(null);
+  const [busy, change] = useChange();
+
+  const run = (work: () => Promise<ActionResult>, done: string) =>
+    change(work, (result) => {
+      setDeleting(null);
+      toast(result.ok ? done : result.message, result.ok ? "good" : "bad");
+    });
 
   return (
     <>
-      <div className="mb-2 flex flex-wrap items-center justify-between gap-4">
-        <h1 className="text-[clamp(28px,3vw,36px)]">Media</h1>
-        <Button variant="blue" disabled aria-describedby="upload-note">
-          <Upload aria-hidden="true" /> Upload picture
-        </Button>
-      </div>
-      <p id="upload-note" className="mb-6 text-muted">
-        Uploading works after picture storage is connected (module B7).
-      </p>
-      {items.length === 0 ? (
+      <h1 className="mb-5 text-[clamp(28px,3vw,36px)]">Media</h1>
+      {!ready && (
+        <p className="mb-5 rounded-control bg-[#fff0e4] p-3.5 font-semibold text-navy">
+          Uploading does not work yet. Fill in the three CLOUDINARY lines in .env.local, then start the website again.
+        </p>
+      )}
+      <UploadForm onDone={() => toast("Picture added to the library.")} />
+      <h2 className="mb-4 mt-8 text-xl tracking-normal">Library</h2>
+      {files.length === 0 ? (
         <EmptyState icon="media" title="No pictures yet" text="Uploaded pictures will be listed here." />
       ) : (
         <ul className="grid grid-cols-[repeat(auto-fill,minmax(min(270px,100%),1fr))] gap-4">
-          {items.map((file) => (
-            <li key={file.id} className="overflow-hidden rounded-card border border-line">
-              <div className="relative h-[170px] bg-pale">
-                <Image src={file.src} alt={file.alt} fill sizes="320px" className={file.src.endsWith(".svg") ? "object-contain p-6" : "object-cover"} />
-              </div>
-              <div className="grid gap-3 p-4">
-                <div>
-                  <h2 className="text-base tracking-normal [overflow-wrap:anywhere]">{file.name}</h2>
-                  <p className="text-sm text-muted">
-                    {file.size}, used on: {file.usedOn}
-                  </p>
-                </div>
-                <Field id={`alt-${file.id}`} label="Description for screen readers">
-                  <Input
-                    id={`alt-${file.id}`}
-                    value={file.alt}
-                    onChange={(event) => setItems(items.map((item) => (item.id === file.id ? { ...item, alt: event.target.value } : item)))}
-                  />
-                </Field>
-                <ActionButton danger aria-label={`Delete ${file.name}`} className="justify-self-start" onClick={() => setDeleting(file)}>
-                  Delete
-                </ActionButton>
-              </div>
-            </li>
+          {files.map((file) => (
+            <MediaCard key={file.id} file={file} busy={busy} onSave={(alt) => run(() => savePictureAlt(file.id, alt), "Description saved.")} onDelete={() => setDeleting(file)} />
           ))}
         </ul>
       )}
       {deleting && (
         <ConfirmDialog
           title="Delete this picture?"
-          text={`${deleting.name} is used on: ${deleting.usedOn}. This is sample data, so it comes back when you reload the page.`}
-          confirmLabel="Delete"
+          text={`"${deleting.name}" will be deleted from the library and from Cloudinary. You cannot undo this.`}
+          warning={
+            deleting.usedOn.length
+              ? `The website uses it: ${inWords.format(deleting.usedOn)}. It disappears there too, and the standard look comes back.`
+              : undefined
+          }
+          confirmLabel={busy ? "Deleting..." : "Delete"}
+          busy={busy}
           onCancel={() => setDeleting(null)}
-          onConfirm={() => {
-            setItems(items.filter((item) => item.id !== deleting.id));
-            setDeleting(null);
-            toast("Picture removed from this screen.");
-          }}
+          onConfirm={() => run(() => removePicture(deleting.id), "Picture deleted.")}
         />
       )}
     </>
+  );
+}
+
+interface MediaCardProps {
+  file: MediaFile;
+  busy: boolean;
+  onSave: (alt: string) => void;
+  onDelete: () => void;
+}
+
+function MediaCard({ file, busy, onSave, onDelete }: MediaCardProps) {
+  const [alt, setAlt] = useState(file.alt);
+  const id = `alt-${file.id}`;
+  return (
+    <li className="overflow-hidden rounded-card border border-line">
+      <div className="relative h-[170px] bg-pale">
+        <Image src={file.src} alt={file.alt} fill sizes="320px" className="object-contain" />
+      </div>
+      <div className="grid gap-3 p-4">
+        <div>
+          <h3 className="text-base [overflow-wrap:anywhere]">{file.name}</h3>
+          <p className="text-sm text-muted">
+            {fileSize(file.bytes)}. {file.usedOn.length ? `Used on: ${file.usedOn.join(", ")}` : "Not used yet"}
+          </p>
+        </div>
+        <Field id={id} label="Description for screen readers">
+          <Input id={id} value={alt} maxLength={200} aria-describedby={`${id}-error`} onChange={(event) => setAlt(event.target.value)} />
+        </Field>
+        <div className="flex justify-between">
+          <ActionButton aria-label={`Save the description of ${file.name}`} disabled={busy || alt.trim() === file.alt || !alt.trim()} onClick={() => onSave(alt)}>
+            Save description
+          </ActionButton>
+          <ActionButton danger aria-label={`Delete ${file.name}`} disabled={busy} onClick={onDelete}>
+            Delete
+          </ActionButton>
+        </div>
+      </div>
+    </li>
   );
 }

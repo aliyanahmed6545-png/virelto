@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 import { getFeatures, getIndustries, getProducts, getServices, getSolutions, toLinks } from "@/lib/data/catalog";
 import { getArticles } from "@/lib/data/site";
-import { siteUrl } from "@/lib/metadata";
+import { siteUrl } from "@/lib/site-url";
 
 const PAGES = [
   "", "/products", "/features", "/industries", "/solutions", "/services", "/integrations",
