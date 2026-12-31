@@ -41,6 +41,7 @@ Newest first. Write what was decided and why.
 
 | Date | Decision | Reason |
 |---|---|---|
+| 2026-12-31 | The GitHub repository is public. Security notes are in `PRIVATE-NOTES.md`, which git ignores | Chosen by the owner |
 | 2026-12-31 | Pictures go straight from the browser to Cloudinary, with a permission for one file from our server. The server then asks Cloudinary for the real type and size | Large files never pass through our server, and nobody else can upload |
 | 2026-12-31 | JPG, PNG and WebP up to 10 MB. No SVG | An SVG file can contain code |
 | 2026-12-31 | Forms accept only pictures from the library. Deleting a used picture shows where it is used, then the standard look comes back there | No broken pictures on the website |
@@ -141,6 +142,7 @@ Newest first. One line for each change: date, module, what changed.
 
 ## Known problems
 
+- **Before launch (B8), do not skip:** the steps in `PRIVATE-NOTES.md`, a file that is only on the owner's computer
 - Vercel needs `MONGODB_URI`, its own `BETTER_AUTH_SECRET`, `SITE_URL` and the three `CLOUDINARY` keys, and Atlas must allow its addresses, before the first deployment (B8)
 - The menu questions of the chatbot, the drawings and the labels of buttons and form fields are still in the code
 - Node.js on this computer cannot read the DNS settings; `backend/connect.ts` works around it on Windows only
